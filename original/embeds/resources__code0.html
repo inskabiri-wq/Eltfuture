@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Need to Know</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'navy': '#0f172a', // slate-900
+              'light-navy': '#1e293b', // slate-800
+              'cyan-accent': '#22d3ee', // cyan-400
+            }
+          }
+        }
+      }
+    </script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      const infoItems = [
+        {
+          id: 1,
+          title: 'Our Mission',
+          description: 'Our goal is to prepare our teachers as future technology leaders by providing them with practical experience alongside theoretical knowledge.',
+          icon: (
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          ),
+        },
+        {
+          id: 2,
+          title: 'Our Approach',
+          description: 'We follow an agile, iterative process focused on collaboration, user feedback, and continuous improvement to deliver impactful results.',
+          icon: (
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          ),
+        },
+        {
+          id: 3,
+          title: 'Get Involved',
+          description: 'Interested in collaborating or learning more? Reach out to our team to discover how you can contribute to our innovative projects.',
+          icon: (
+             <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+          ),
+        },
+      ];
+
+      const InfoCard = ({ item }) => {
+        return (
+          <div className="bg-light-navy rounded-lg p-8 flex flex-col items-center text-center h-full">
+            <div className="text-cyan-accent mb-4">
+              {item.icon}
+            </div>
+            <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
+            <p className="text-slate-400 text-base">{item.description}</p>
+          </div>
+        );
+      };
+
+      const App = () => {
+        return (
+          <div className="bg-navy min-h-screen antialiased flex items-center justify-center">
+            <main className="container mx-auto px-4 py-16 sm:py-24">
+              <div className="text-center">
+                <h2 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+                  Need to Know
+                </h2>
+                <div className="mt-4 mb-12 w-24 h-1.5 bg-cyan-accent mx-auto rounded-full"></div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {infoItems.map((item) => (
+                  <InfoCard key={item.id} item={item} />
+                ))}
+              </div>
+            </main>
+          </div>
+        );
+      };
+
+      const rootElement = document.getElementById('root');
+      const root = ReactDOM.createRoot(rootElement);
+      root.render(
+        <App />
+      );
+    </script>
+  </body>
+</html>

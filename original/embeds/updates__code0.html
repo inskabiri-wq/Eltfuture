@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nice to Know</title>
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        
+        /* CORRECTED & ROBUST IMPLEMENTATION */
+        /* Applying the background to the root <html> element is the most reliable method. */
+        html {
+            background-image: 
+                /* The overlay is now more transparent to make the image stand out. */
+                linear-gradient(rgba(17, 24, 39, 0.75), rgba(17, 24, 39, 0.75)), 
+                url('https://images.unsplash.com/photo-1528722828814-77b9b83aafb2?q=80&w=2070&auto-format&fit-crop&ixlib-rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            /* The body must be transparent to allow the html background to show through. */
+            background: transparent;
+        }
+
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const niceToKnowItems = [
+            {
+                title: 'Articles',
+                imageUrl: 'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=2070&auto=format&fit=crop&ixlib-rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+            },
+            {
+                title: 'Roadmap',
+                imageUrl: 'https://plus.unsplash.com/premium_photo-1661962469106-dff58e62f235?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1171',
+            },
+            {
+                title: 'News',
+                imageUrl: 'https://images.unsplash.com/photo-1495020689067-958852a7765e?q=80&w=2069&auto=format&fit=crop&ixlib-rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+            },
+            {
+                title: 'Events',
+                imageUrl: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=2012&auto-format&fit=crop&ixlib-rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+            },
+            {
+                title: 'Need Analysis',
+                imageUrl: 'https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?q=80&w=1974&auto-format&fit=crop&ixlib-rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+            },
+        ];
+
+        function NiceToKnowCard({ title, imageUrl }) {
+            return (
+                <div className="relative overflow-hidden rounded-lg shadow-lg group h-48">
+                    <img src={imageUrl} alt={title} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+                        <h3 className="text-xl font-bold text-white text-center">{title}</h3>
+                    </div>
+                </div>
+            );
+        }
+
+        function App() {
+            return (
+                <div className="main-container text-white">
+                    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                        <div className="text-center mb-12">
+                            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl" style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.5)' }}>
+                                Nice to Know
+                            </h2>
+                            <div className="mt-4 h-1.5 w-24 bg-cyan-400 mx-auto rounded"></div>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+                            {niceToKnowItems.map((item, index) => (
+                                <NiceToKnowCard key={index} title={item.title} imageUrl={item.imageUrl} />
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>

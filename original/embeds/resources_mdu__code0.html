@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Language Learning Toolkits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #111827;
+      --bg-card: #1f2937;
+      --text-primary: #f9fafb;
+      --text-secondary: #9ca3af;
+      --accent-primary: #8ab4f8;
+      --accent-secondary: #a855f7;
+      --border-color: #374151;
+      --button-bg: var(--accent-primary);
+      --button-text: #111827;
+      --shadow-light: rgba(0, 0, 0, 0.2);
+      --shadow-heavy: rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes glow-border {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* --- Base & Reset --- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 50% 0, rgba(138, 180, 248, 0.1), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(168, 85, 247, 0.08), transparent 30%);
+    }
+
+    /* --- Layout --- */
+    .main-content {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 2rem 2.5rem;
+    }
+
+    /* --- Header --- */
+    .content-header {
+      margin-bottom: 2.5rem;
+      text-align: center;
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    .content-title {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #a5c3f7, #c6a7ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .content-subtitle {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 1.5rem auto;
+    }
+
+    .search-container {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    #searchInput {
+      flex-grow: 1;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    #searchInput::placeholder {
+      color: #9ca3af;
+    }
+
+    #searchInput:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(138, 180, 248, 0.2);
+    }
+
+    .btn-clear {
+      padding: 0.75rem 1.25rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-weight: 600;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .btn-clear:hover {
+      background-color: #374151;
+      color: var(--text-primary);
+    }
+
+    /* --- Stats Bar --- */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      background-color: rgba(31, 41, 55, 0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      margin-bottom: 3rem;
+      animation: fadeIn 0.7s 0.1s ease-out forwards;
+      opacity: 0;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    
+    /* --- Category Section --- */
+    .category-section {
+      margin-bottom: 3rem;
+      animation: fadeIn 0.7s 0.2s ease-out forwards;
+      opacity: 0;
+    }
+
+    .category-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.75rem;
+    }
+
+    .category-icon {
+      font-size: 1.5rem;
+      background-color: var(--bg-main);
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 0.5rem;
+    }
+
+    /* --- Platforms Grid & Cards --- */
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .platform-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeIn 0.5s ease-out forwards;
+      animation-delay: var(--animation-delay, 0s);
+    }
+    
+    .platform-card::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px;
+      width: calc(100% + 4px);
+      height: calc(100% + 4px);
+      background: linear-gradient(115deg, transparent 30%, var(--accent-secondary), var(--accent-primary), transparent 70%);
+      background-size: 200% 100%;
+      border-radius: inherit;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s ease-out;
+    }
+
+    .platform-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px var(--shadow-heavy);
+    }
+    
+    .platform-card:hover::before {
+      opacity: 1;
+      animation: glow-border 2s linear infinite;
+    }
+
+    .platform-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      gap: 1rem;
+    }
+
+    .platform-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .platform-type {
+      background-color: #374151;
+      color: var(--accent-primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .platform-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .btn-launch {
+      width: 100%;
+      background-color: var(--button-bg);
+      color: var(--button-text);
+      font-weight: 700;
+      text-align: center;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 0.5rem;
+      transition: background-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-launch:hover {
+      background-color: #a5c3f7;
+      transform: scale(1.02);
+    }
+
+    /* --- Notification --- */
+    .notification {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      z-index: 1000;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      color: white;
+      box-shadow: 0 4px 12px var(--shadow-heavy);
+      transform: translateX(calc(100% + 1.25rem));
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .notification.show {
+      transform: translateX(0);
+    }
+    
+    .notification.info { background-color: #2e7d32; }
+    .notification.warn { background-color: #1565c0; }
+
+    /* --- Responsive --- */
+    @media (max-width: 640px) {
+      .main-content {
+        padding: 1.5rem 1rem;
+      }
+      .search-container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <main class="main-content">
+      <header class="content-header">
+        <h1 class="content-title">🎓 AI Language Learning Toolkits</h1>
+        <p class="content-subtitle">Discover powerful AI tools designed to enhance every aspect of language learning and teaching.</p>
+        <div class="search-container">
+          <input id="searchInput" type="text" placeholder="Search platforms… (Ctrl/Cmd+K)">
+          <button id="clearBtn" class="btn-clear">Clear</button>
+        </div>
+      </header>
+
+      <section class="stats-bar" aria-label="Statistics">
+        <div class="stat-item">
+          <div class="stat-number" data-stat="total">—</div>
+          <div class="stat-label">Total Platforms</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-stat="interactive">—</div>
+          <div class="stat-label">Interactive Tools</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-stat="publisher">—</div>
+          <div class="stat-label">Publisher Platforms</div>
+        </div>
+      </section>
+
+      <div id="platforms-container"></div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const CATEGORIES = [
+        { id: 'interactive', title: 'Interactive Learning & Games', icon: '🎮' },
+        { id: 'publishers', title: 'Publisher Platforms', icon: '📚' },
+        { id: 'institutional', title: 'Institutional Platform', icon: '🏛️' },
+      ];
+
+      const PLATFORMS = [
+        { id: 'wordwall', title: 'Wordwall', type: 'Interactive', description: 'Create interactive games, quizzes, and activities for classroom use. Perfect for engaging students with customizable content.', url: 'https://www.wordwall.net', category: 'interactive' },
+        { id: 'wayground', title: 'Wayground', type: 'Quiz Platform', description: 'Interactive quiz platform (formerly Quizizz) for engaging student assessments and real-time feedback.', url: 'https://wayground.com/', category: 'interactive' },
+        { id: 'quizizz', title: 'Quizizz', type: 'Gamified', description: 'Gamified quizzes and interactive learning activities that make assessment fun and engaging for students.', url: 'https://www.quizizz.com', category: 'interactive' },
+        { id: 'gimkit', title: 'Gimkit', type: 'Live Gaming', description: 'Live learning game platform with student-created content and competitive gameplay elements.', url: 'https://www.gimkit.com', category: 'interactive' },
+        { id: 'teach-this', title: 'Teach This', type: 'ESL Resources', description: 'Comprehensive ESL worksheets, activities, and teaching resources for English language instruction.', url: 'https://www.teach-this.com', category: 'interactive' },
+        { id: 'blooket', title: 'Blooket', type: 'Gamified', description: 'Engaging game-based learning platform where students compete in various game modes while reviewing content.', url: 'https://www.blooket.com/', category: 'interactive' },
+        { id: 'cambridge-one', title: 'Cambridge One', type: 'Publisher', description: 'Cambridge University Press digital learning platform with comprehensive coursebooks and resources.', url: 'https://www.cambridgeone.org/login', category: 'publishers' },
+        { id: 'macmillan', title: 'Macmillan Education', type: 'Digital Books', description: "Macmillan's comprehensive digital textbooks and interactive resources platform.", url: 'https://www.macmillaneducationeverywhere.com/', category: 'publishers' },
+        { id: 'oxford-bookshelf', title: 'Oxford Bookshelf', type: 'Oxford Press', description: 'Oxford University Press digital textbooks and comprehensive learning resources.', url: 'https://www.oxfordlearnersbookshelf.com/', category: 'publishers' },
+        { id: 'natgeo', title: 'National Geographic', type: 'Content Rich', description: "National Geographic Learning's digital resources with authentic content and coursebooks.", url: 'https://learn.eltngl.com/', category: 'publishers' },
+        { id: 'efs-plus', title: 'EFS+', type: 'Institutional', description: 'EFS+ placement & exam platform access for institutional use.', url: 'https://learn.elltechnologies.com/login', category: 'institutional' },
+      ];
+
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearBtn');
+      const platformsContainer = document.getElementById('platforms-container');
+      const statTotal = document.querySelector('[data-stat="total"]');
+      const statInteractive = document.querySelector('[data-stat="interactive"]');
+      const statPublisher = document.querySelector('[data-stat="publisher"]');
+
+      const renderPlatforms = (filteredPlatforms) => {
+        let content = '';
+        let cardIndex = 0;
+        CATEGORIES.forEach(category => {
+          const categoryPlatforms = filteredPlatforms.filter(p => p.category === category.id);
+          if (categoryPlatforms.length > 0) {
+            content += `
+              <section class="category-section">
+                <h2 class="category-title">
+                  <div class="category-icon">${category.icon}</div>
+                  ${category.title}
+                </h2>
+                <div class="platforms-grid">
+                  ${categoryPlatforms.map(platform => {
+                    const delay = (cardIndex++ * 0.05).toFixed(2);
+                    return `
+                    <div class="platform-card" data-url="${platform.url}" role="button" tabindex="0" aria-label="Launch ${platform.title}" style="--animation-delay: ${delay}s;">
+                      <div class="platform-header">
+                        <h3 class="platform-title">${platform.title}</h3>
+                        <span class="platform-type">${platform.type}</span>
+                      </div>
+                      <p class="platform-description">${platform.description}</p>
+                      <div class="platform-footer">
+                         <button class="btn-launch" data-url="${platform.url}">🚀 Launch Platform</button>
+                      </div>
+                    </div>
+                  `}).join('')}
+                </div>
+              </section>
+            `;
+          }
+        });
+        platformsContainer.innerHTML = content;
+        updateStats(filteredPlatforms);
+      };
+
+      const updateStats = (currentPlatforms) => {
+        statTotal.textContent = currentPlatforms.length;
+        statInteractive.textContent = currentPlatforms.filter(p => p.category === 'interactive').length;
+        statPublisher.textContent = currentPlatforms.filter(p => p.category === 'publishers').length;
+      };
+      
+      const showNotification = (message, type = 'info') => {
+        const existing = document.querySelector('.notification');
+        if (existing) existing.remove();
+        
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+
+        setTimeout(() => notification.classList.add('show'), 50);
+        setTimeout(() => {
+          notification.classList.remove('show');
+          setTimeout(() => notification.remove(), 500);
+        }, 3000);
+      };
+
+      const handleSearch = () => {
+        const term = searchInput.value.toLowerCase().trim();
+        const filtered = term
+          ? PLATFORMS.filter(p =>
+              p.title.toLowerCase().includes(term) ||
+              p.description.toLowerCase().includes(term) ||
+              p.type.toLowerCase().includes(term)
+            )
+          : PLATFORMS;
+        
+        renderPlatforms(filtered);
+        
+        if (term && filtered.length === 0) {
+            showNotification(`🔍 No platforms found for "${term}"`, 'warn');
+        }
+      };
+      
+      const clearSearch = () => {
+        if(searchInput.value) {
+            searchInput.value = '';
+            renderPlatforms(PLATFORMS);
+            showNotification('🧹 Search cleared!', 'warn');
+        }
+      };
+      
+      // --- Event Listeners ---
+      searchInput.addEventListener('keyup', handleSearch);
+      clearBtn.addEventListener('click', clearSearch);
+
+      // Event delegation for card clicks
+      platformsContainer.addEventListener('click', (e) => {
+        const targetElement = e.target.closest('[data-url]');
+        if (targetElement) {
+          window.open(targetElement.dataset.url, '_blank', 'noopener,noreferrer');
+        }
+      });
+      
+      platformsContainer.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+              const targetElement = e.target.closest('[data-url]');
+              if (targetElement) {
+                  e.preventDefault();
+                  window.open(targetElement.dataset.url, '_blank', 'noopener,noreferrer');
+              }
+          }
+      });
+
+      // Keyboard shortcut for search
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      // Initial Render
+      renderPlatforms(PLATFORMS);
+    });
+  </script>
+</body>
+</html>

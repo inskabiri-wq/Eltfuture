@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSMVU AI Handbooks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+        html {
+            background: linear-gradient(rgba(17, 24, 39, 0.8), rgba(17, 24, 39, 0.8)), url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center fixed;
+            background-size: cover;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: transparent;
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen flex items-center justify-center p-4">
+
+    <div id="root" class="w-full max-w-7xl"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.10/babel.min.js"></script>
+
+    <script type="text/babel">
+        const App = () => {
+            const guidelines = [
+                {
+                    title: "AI competency framework for students by UNESCO",
+                    link: "https://www.unesco.org/en/articles/ai-competency-framework-students",
+                    imageUrl: "https://media.istockphoto.com/id/1404749040/tr/foto%C4%9Fraf/human-vs-robot.jpg?s=1024x1024&w=is&k=20&c=cT7Sly1F3RPcZbLvGYUgMudaxr6LdRxdwEtDOW6mTxk="
+                },
+                {
+                    title: "AI competency framework for Teachers by UNESCO",
+                    link: "https://www.unesco.org/en/articles/ai-competency-framework-teachers",
+                    imageUrl: "https://media.istockphoto.com/id/950196116/tr/foto%C4%9Fraf/robot-sorunlar%C4%B1n%C4%B1-%C3%A7%C3%B6zme.jpg?s=1024x1024&w=is&k=20&c=tATU65yZ2387qjtUJoEbkoBfgTNmLmze5fjVZkpak9Y="
+                },
+                {
+                    title: "AI Use Guidelines for Teachers BY FSMVU",
+                    link: "https://drive.google.com/file/d/1txPslYo-Jz9H_-xi2Ho_IgFZTUmwmEkw/view",
+                    imageUrl: "https://media.istockphoto.com/id/2237066726/tr/foto%C4%9Fraf/robot-presenting-written-text-with-speech-bubbles-and-email-icons.jpg?s=1024x1024&w=is&k=20&c=gEVKtf3PSXNHYusLOZ8LSVNViSKVMjjdv3RDgI8wwm4="
+                },
+                {
+                    title: "AI Use Guidelines for Students BY FSMVU ",
+                    link: "https://docs.google.com/document/d/1Vs3Vz56kyHlbG4KcOsGHoW_112-mBNUQ/edit?usp=drive_link&ouid=113465642402318080345&rtpof=true&sd=true",
+                    imageUrl: "https://media.istockphoto.com/id/1282142274/tr/foto%C4%9Fraf/robot-insans%C4%B1-okuma-kitab%C4%B1-ve-matematik-%C3%A7%C3%B6zme-3d-ill%C3%BCstrasyon.jpg?s=1024x1024&w=is&k=20&c=uqtae08w_CNouhF56w-XUa2sSttwx28H7n4Wk23-fEM="
+                }
+            ];
+
+            const GuidelineBox = ({ title, link, imageUrl }) => (
+                <a
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block relative rounded-xl shadow-lg transform hover:-translate-y-1 hover:ring-4 hover:ring-blue-400/50 transition-all duration-300 min-h-[15rem] overflow-hidden bg-cover bg-center"
+                    style={{ backgroundImage: `url(${imageUrl})` }}
+                    aria-label={title}
+                >
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" aria-hidden="true"></div>
+                    <div className="relative h-full flex flex-col justify-end p-6">
+                        <h2 className="text-xl font-bold text-white">{title}</h2>
+                    </div>
+                </a>
+            );
+
+            return (
+                <div className="container mx-auto p-4 md:p-8">
+                    <header className="text-center mb-12">
+                        <h1 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-blue-500">
+                            FSMVU AI Handbooks
+                        </h1>
+                    </header>
+
+                    <main className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        {guidelines.map((item, index) => (
+                            <GuidelineBox key={index} title={item.title} link={item.link} imageUrl={item.imageUrl} />
+                        ))}
+                    </main>
+                </div>
+            );
+        };
+
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container);
+        root.render(<App />);
+    </script>
+
+</body>
+</html>

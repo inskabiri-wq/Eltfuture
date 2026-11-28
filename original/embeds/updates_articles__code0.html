@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School of Languages - FSM AI Unit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #0d1a2b;
+            color: #e0e0e0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(13, 26, 43, 0.8), rgba(13, 26, 43, 1)), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1768&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .cyan-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .cyan-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: #22d3ee;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-[#0d1a2b]">
+
+    <div id="root">
+        <!-- Header -->
+        <header class="bg-[#0d1a2b]/80 backdrop-blur-sm sticky top-0 z-50">
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <div class="text-2xl font-bold text-white tracking-wider">
+                    FSM<span class="text-cyan-400">AI</span>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Hero Section -->
+            <section class="hero-bg text-white">
+                <div class="container mx-auto px-6 py-32 text-center">
+                    <h1 class="text-2xl md:text-3xl font-light mb-6 tracking-wide">Join our teacher community shaping the future of teaching.</h1>
+                    <a href="https://prep.fsm.edu.tr/" class="bg-cyan-400 hover:bg-cyan-500 text-gray-900 font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                        Learn More
+                    </a>
+                </div>
+            </section>
+
+            <!-- About Us Section -->
+            <section class="py-20">
+                <div class="container mx-auto px-6 text-center max-w-3xl">
+                    <h2 class="text-4xl font-bold mb-10 cyan-underline">About Us</h2>
+                    <p class="text-lg text-gray-400 leading-relaxed">
+                        As the Fatih Sultan Mehmet Vakıf University Artificial Intelligence Unit, we are enthusiastic about learning, teaching, and following the latest developments in AI. Our goal is to prepare our teachers as future technology leaders by providing them with practical experience alongside theoretical knowledge.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Container for Content Sections -->
+            <div class="container mx-auto px-6 pb-20">
+
+                <!-- Info Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                    <!-- Announcements Card -->
+                    <div class="bg-[#1e293b] rounded-xl p-8 border border-gray-700">
+                        <div class="flex items-center gap-4 mb-4">
+                            <svg class="w-8 h-8 text-cyan-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.39.39 1.024 0 1.414l-.527.737c-.25.35-.272.806-.108 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.39.39.39 1.023 0 1.414l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.78.93l-.15.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.149-.894c-.07-.424-.384-.764-.78-.93-.398-.164-.855-.142-1.205.108l-.737.527a1.125 1.125 0 01-1.45-.12l-.773-.774a1.125 1.125 0 010-1.414l.527-.737c.25-.35.272-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 010-1.414l.774-.773c.39-.39 1.023-.39 1.414 0l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.93l.15-.893z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            <h3 class="text-xl font-bold text-white">No Announcements</h3>
+                        </div>
+                        <p class="text-gray-400">No announcements at this time. Check back soon for updates on upcoming events and important notices.</p>
+                    </div>
+
+                    <!-- Eaquals Card -->
+                    <a href="https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/" target="_blank" class="bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl p-8 text-white hover:from-cyan-400 hover:to-blue-500 transition-all duration-300 transform hover:scale-[1.02]">
+                        <div class="flex items-center gap-6">
+                            <div>
+                                <svg class="w-16 h-16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold uppercase tracking-widest opacity-80 mb-1">Accredited · Berlin 2026</h4>
+                                <h2 class="text-4xl font-black">Eaquals</h2>
+                                <p class="opacity-90 italic mt-1">Excellence in Language Education</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+
+                <!-- Featured Articles Section -->
+                <div class="mb-16">
+                    <div class="text-center mb-12">
+                        <span class="bg-cyan-400/10 text-cyan-400 text-xs font-bold uppercase px-4 py-2 rounded-full">Latest Updates</span>
+                        <h2 class="text-4xl font-bold text-white mt-4">Featured Articles</h2>
+                        <p class="text-lg text-gray-400 mt-2 max-w-2xl mx-auto">Stay informed with our latest insights, conference highlights, and educational innovations.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Article 1: Real Sabanci EAQUALS 2024 recap -->
+                        <a href="https://sl.sabanciuniv.edu/en/node/719" target="_blank" class="block bg-[#1e293b] rounded-xl overflow-hidden group border border-gray-700 hover:border-cyan-400 transition-all duration-300">
+                            <div class="overflow-hidden h-56 relative">
+                                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80" alt="AI Conference" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-4 left-4 bg-cyan-500 text-white text-xs font-bold uppercase px-3 py-1 rounded-full">Featured</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-white mb-2 leading-tight">EAQUALS 2024 Lisbon: Unlocking the Potential of AI in Language Education</h3>
+                                <p class="text-sm text-gray-400">📅 April 2024  •  📍 Sabanci University School of Languages</p>
+                            </div>
+                        </a>
+
+                        <!-- Article 2: Oxford AIEOU real hub -->
+                        <a href="https://aieou.web.ox.ac.uk/" target="_blank" class="block bg-[#1e293b] rounded-xl overflow-hidden group border border-gray-700 hover:border-cyan-400 transition-all duration-300">
+                            <div class="overflow-hidden h-56 relative">
+                                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80" alt="Oxford AIEOU" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-4 left-4 bg-blue-500 text-white text-xs font-bold uppercase px-3 py-1 rounded-full">Research Hub</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-white mb-2 leading-tight">AIEOU: AI in Education at Oxford University — Human-Centred Research Hub</h3>
+                                <p class="text-sm text-gray-400">🎓 Oxford University Dept. of Education  •  Est. 2024</p>
+                            </div>
+                        </a>
+
+                        <!-- Article 3: Anthropic Prompt Engineering (real, official) -->
+                        <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" class="block bg-[#1e293b] rounded-xl overflow-hidden group border border-gray-700 hover:border-cyan-400 transition-all duration-300">
+                            <div class="overflow-hidden h-56 relative">
+                                <img src="https://images.unsplash.com/photo-1560439514-4e9645039924?w=800&q=80" alt="Prompt Engineering" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-4 left-4 bg-purple-500 text-white text-xs font-bold uppercase px-3 py-1 rounded-full">Official Guide</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-white mb-2 leading-tight">Anthropic Prompt Engineering Guide — Official Techniques for Effective AI Use</h3>
+                                <p class="text-sm text-gray-400">🤖 Anthropic  •  docs.anthropic.com</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="text-center mt-12">
+                        <!-- Links to EAQUALS 2025 Malta highlights -->
+                        <a href="https://www.eaquals.org/2025/04/03/eaquals-annual-international-conference-2025-malta-highlights/" target="_blank" class="bg-cyan-400 hover:bg-cyan-500 text-gray-900 font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105 inline-flex items-center gap-2">
+                            View EAQUALS 2025 Malta Highlights
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+
+                <!-- Videos Section -->
+                <div class="mb-16">
+                    <div class="text-center mb-12">
+                        <span class="bg-cyan-400/10 text-cyan-400 text-xs font-bold uppercase px-4 py-2 rounded-full">Video Library</span>
+                        <h2 class="text-4xl font-bold text-white mt-4">Educational Videos</h2>
+                        <p class="text-lg text-gray-400 mt-2 max-w-2xl mx-auto">Watch our collection of inspiring videos featuring teacher insights, AI in the classroom, and professional development.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Video 1: British Council AI opportunities webinar for teacher educators -->
+                        <a href="https://www.teachingenglish.org.uk/news-and-events/webinars/webinars-teacher-educator/artificial-intelligence-opportunities-and" target="_blank" class="block bg-[#1e293b] rounded-xl overflow-hidden group border border-gray-700 hover:border-cyan-400 transition-all duration-300">
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=800&q=80" alt="AI Opportunities" class="w-full h-56 object-cover">
+                                <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <div class="w-16 h-16 bg-cyan-400 rounded-full flex items-center justify-center text-gray-900 transform group-hover:scale-110 transition-transform duration-300">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 ml-1">
+                                            <path fill-rule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.647c1.295.742 1.295 2.545 0 3.286L7.279 20.99c-1.25.717-2.779-.217-2.779-1.643V5.653z" clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">British Council</span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-bold text-white">AI: Opportunities & Challenges for Teacher Educators</h3>
+                                <p class="text-sm text-gray-400">Nik Peachey · TeachingEnglish Webinar</p>
+                            </div>
+                        </a>
+
+                        <!-- Video 2: ITI IELTS teacher training (kept as provided) -->
+                        <a href="https://www.iti-istanbul.com/other-training/ielts-teacher-training" target="_blank" class="block bg-[#1e293b] rounded-xl overflow-hidden group border border-gray-700 hover:border-cyan-400 transition-all duration-300">
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&q=80" alt="IELTS Training" class="w-full h-56 object-cover">
+                                <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <div class="w-16 h-16 bg-cyan-400 rounded-full flex items-center justify-center text-gray-900 transform group-hover:scale-110 transition-transform duration-300">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 ml-1">
+                                            <path fill-rule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.647c1.295.742 1.295 2.545 0 3.286L7.279 20.99c-1.25.717-2.779-.217-2.779-1.643V5.653z" clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <span class="absolute top-3 left-3 bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">ITI Istanbul</span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-bold text-white">IELTS Teacher Training — Become a Certified Trainer</h3>
+                                <p class="text-sm text="text-gray-400">ITI Istanbul  •  Professional Certification</p>
+                            </div>
+                        </a>
+
+                        <!-- Video 3: British Council AI for Learning mini-event (real, 2024) -->
+                        <a href="https://www.teachingenglish.org.uk/news-and-events/webinars/webinars-teachers/ai-learning-mini-event" target="_blank" class="block bg-[#1e293b] rounded-xl overflow-hidden group border border-gray-700 hover:border-cyan-400 transition-all duration-300">
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80" alt="AI for Learning" class="w-full h-56 object-cover">
+                                <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <div class="w-16 h-16 bg-cyan-400 rounded-full flex items-center justify-center text-gray-900 transform group-hover:scale-110 transition-transform duration-300">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 ml-1">
+                                            <path fill-rule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.647c1.295.742 1.295 2.545 0 3.286L7.279 20.99c-1.25.717-2.779-.217-2.779-1.643V5.653z" clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">British Council</span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-bold text-white">AI for Learning — Personalisation, Assessment & Inclusive Practices</h3>
+                                <p class="text-sm text-gray-400">September 2024 Mini-Event  •  3 recorded sessions</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="text-center mt-12">
+                        <!-- British Council full AI resource pack for ELT teachers -->
+                        <a href="https://www.teachingenglish.org.uk/publications/resource-books/ai-activities-and-resources-english-language-teachers" target="_blank" class="bg-cyan-400 hover:bg-cyan-500 text-gray-900 font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105 inline-flex items-center gap-2">
+                            British Council AI Resource Pack (43 Activities)
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Resources Section -->
+                <div>
+                    <div class="text-center mb-12">
+                        <span class="bg-cyan-400/10 text-cyan-400 text-xs font-bold uppercase px-4 py-2 rounded-full">Quick Access</span>
+                        <h2 class="text-4xl font-bold text-white mt-4">Essential Resources</h2>
+                        <p class="text-lg text-gray-400 mt-2 max-w-2xl mx-auto">Access important documents, handbooks, and program information all in one place.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <!-- Resource 1: Student Handbook (Prep) -->
+                        <a href="https://prep.fsm.edu.tr/Ingilizce-Hazirlik-Programi-Birimler--Edtech-and-AI-Departments" target="_blank" class="bg-[#1e293b] rounded-xl p-8 flex flex-col items-center justify-center border border-gray-700 hover:border-cyan-400 hover:-translate-y-2 transition-all duration-300">
+                            <div class="mb-4 text-cyan-400">
+                                <svg class="w-12 h-12" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">FDY Handbook</h3>
+                            <p class="text-gray-400">2025-2026 Academic Year</p>
+                        </a>
+
+                        <!-- Resource 2: SL Books (real Sabanci project) -->
+                        <a href="https://slbookproject.sabanciuniv.edu/" target="_blank" class="bg-[#1e293b] rounded-xl p-8 flex flex-col items-center justify-center border border-gray-700 hover:border-cyan-400 hover:-translate-y-2 transition-all duration-300">
+                            <div class="mb-4 text-cyan-400">
+                                <svg class="w-12 h-12" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15A2.25 2.25 0 002.25 6.75v10.5A2.25 2.25 0 004.5 19.5z" /></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">SL Books</h3>
+                            <p class="text-gray-400">Beyond the Boundaries</p>
+                        </a>
+
+                        <!-- Resource 3: UNESCO AI Competency Framework for Teachers (2024, official) -->
+                        <a href="https://www.unesco.org/en/articles/ai-competency-framework-teachers" target="_blank" class="bg-[#1e293b] rounded-xl p-8 flex flex-col items-center justify-center border border-gray-700 hover:border-cyan-400 hover:-translate-y-2 transition-all duration-300">
+                            <div class="mb-4 text-cyan-400">
+                                <svg class="w-12 h-12" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" /></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">UNESCO AI Framework</h3>
+                            <p class="text-gray-400">AI Competency Framework for Teachers · 2024-2025</p>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
