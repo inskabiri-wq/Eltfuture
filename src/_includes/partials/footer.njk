@@ -1,0 +1,29 @@
+{% from "partials/icons.njk" import icon %}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="./"><img src="assets/img/logo.webp" alt="" width="48" height="48" loading="lazy"><span class="brand-word">FSM<b>AI</b></span></a>
+      <p>{{ site.fullName }}<br>English Preparatory Program, the university</p>
+      <div class="social">
+        {%- for s in site.social %}
+        <a href="{{ s.href }}" target="_blank" rel="noopener" aria-label="{{ s.name }}" title="{{ s.name }}">{{ icon(s.icon) }}</a>
+        {%- endfor %}
+        <a href="mailto:{{ site.contact.email }}" aria-label="Email" title="Email">{{ icon("mail") }}</a>
+      </div>
+    </div>
+    {%- for g in site.groups | whereNot("key", "home") %}
+    <div class="footer-col">
+      <h2><a href="{{ g.file }}">{{ g.title }}</a></h2>
+      <ul>
+        {%- for k in site.pages | where("group", g.key) | whereNot("file", g.file) %}
+        <li><a href="{{ k | pageHref }}"{% if k.kind == "external" %} target="_blank" rel="noopener"{% endif %}>{{ k.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
+  <div class="wrap footer-base">
+    <p>&copy; {{ "" | year }} FSM AI Unit · Accredited by Eaquals · All Rights Reserved.</p>
+    <p><button class="link-btn install-btn" data-install hidden>Install the app</button> <a href="sitemap.xml">Sitemap</a></p>
+  </div>
+</footer>

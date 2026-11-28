@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Vocabulary HUB · FSM PREP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#071820;
+  --bg2:#0C232B;
+  --side:#050F14;
+  --panel:#102A33;
+  --panel-2:#143440;
+  --border:#1F4854;
+  --border-soft:#193C47;
+  --orange:#0EA5C7;
+  --orange-soft:#4DD0E8;
+  --coral:#E8434F;
+  --amber:#E8A531;
+  --amber-soft:#F0C46B;
+  --cream:#EAF3F5;
+  --muted:#8CA3AA;
+  --dim:#57717A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--cream);line-height:1.55}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 900px 600px at 65% 18%, rgba(14,165,199,.12), transparent 60%),radial-gradient(ellipse 700px 500px at 90% 90%, rgba(232,165,49,.06), transparent 60%);pointer-events:none;z-index:0}
+
+/* ═══ LAYOUT ═══ */
+.shell{display:flex;min-height:100vh;position:relative;z-index:1}
+aside{width:288px;flex:0 0 288px;background:var(--side);border-right:1px solid var(--border-soft);padding:22px 18px;position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+main{flex:1;min-width:0;padding:48px clamp(20px,5vw,70px) 90px}
+
+/* ═══ SIDEBAR ═══ */
+.logo{font-family:'Fraunces',serif;font-weight:900;font-size:21px;color:var(--amber)}
+.logo-sub{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:3px 0 18px}
+.search-wrap{position:relative;margin-bottom:20px}
+.search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--dim)}
+#search{width:100%;padding:10px 34px 10px 33px;border-radius:10px;border:1px solid var(--border);background:var(--bg2);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:13.5px;outline:none}
+#search::placeholder{color:var(--dim)}
+#search:focus{border-color:var(--orange)}
+.kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);border:1px solid var(--border);border-radius:5px;padding:2px 6px;background:var(--panel)}
+
+.part-btn{display:flex;align-items:center;justify-content:space-between;width:100%;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:10px;padding:11px 14px;margin-bottom:8px;border:1px solid var(--border);background:var(--panel);color:var(--muted);cursor:pointer;transition:all .15s}
+.part-btn.p2{color:var(--amber)}
+.part-btn:hover{border-color:var(--orange);color:var(--cream)}
+.part-btn.active{background:linear-gradient(135deg,#0EA5C7,#075B74);color:#fff;border-color:#3DC6E8;box-shadow:0 0 18px rgba(14,165,199,.25)}
+.part-btn.p2.active{background:linear-gradient(135deg,#E8A531,#A66F16);border-color:var(--amber);box-shadow:0 0 18px rgba(232,165,49,.25)}
+.part-btn.tmpl.active{background:linear-gradient(135deg,#0EA5C7,#075B74);color:#fff;border-color:#3DC6E8}
+.part-btn .pcount{font-family:'JetBrains Mono',monospace;font-size:10px;background:rgba(0,0,0,.3);border-radius:10px;padding:2px 8px}
+
+.side-sec{margin-top:18px;border-top:1px solid var(--border-soft);padding-top:8px}
+.cat-link{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--cream);font-size:13.5px;font-weight:500;padding:8px 12px;border-radius:8px;border-left:3px solid transparent}
+.cat-link:hover{background:var(--panel);border-left-color:var(--orange)}
+.cat-link.gold:hover{border-left-color:var(--amber)}
+.cat-link.active{background:var(--panel);border-left-color:var(--orange);color:#fff}
+.cat-link.gold.active{border-left-color:var(--amber)}
+.cat-link.active .badge{color:var(--cream);border-color:var(--orange)}
+.cat-link.gold.active .badge{border-color:var(--amber)}
+.cat-link .badge{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:1px 8px}
+.side-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding:10px 12px 4px}
+.side-foot{margin-top:20px;border-top:1px solid var(--border-soft);padding:12px;font-size:11.5px;color:var(--dim)}
+.side-foot b{color:var(--muted)}
+
+/* ═══ HERO ═══ */
+.hero{text-align:center;max-width:680px;margin:14px auto 54px}
+.hero h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(34px,5vw,52px);line-height:1.08;color:var(--coral)}
+.hero p{margin-top:18px;font-size:16.5px;color:var(--cream);opacity:.85;line-height:1.6}
+.stats{display:flex;gap:14px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 30px;min-width:138px}
+.stat .n{font-family:'Fraunces',serif;font-weight:800;font-size:30px;color:var(--amber)}
+.stat .l{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.hint{display:inline-flex;align-items:center;gap:8px;margin-top:26px;background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:9px 18px;font-size:13px;color:var(--muted)}
+.hint .kbd2{font-family:'JetBrains Mono',monospace;font-size:10.5px;border:1px solid var(--border);border-radius:5px;padding:1px 7px;background:var(--bg2);color:var(--cream)}
+
+/* ═══ PARTS & SECTIONS ═══ */
+.part-head{display:flex;align-items:baseline;gap:14px;margin:54px 0 4px}
+.part-roman{font-family:'Fraunces',serif;font-weight:900;font-size:44px;line-height:1;color:var(--orange)}
+.part-head.gold .part-roman{color:var(--amber)}
+.part-head h2{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(22px,3.4vw,30px);color:var(--cream)}
+.part-sub{color:var(--muted);font-size:14px;margin:4px 0 10px;max-width:640px}
+
+section{margin-top:34px;scroll-margin-top:24px}
+.cat-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.cat-marker{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px;color:#fff;background:linear-gradient(135deg,#0EA5C7,#075B74);border-radius:8px;padding:5px 11px;box-shadow:0 0 14px rgba(14,165,199,.3)}
+section.gold .cat-marker{background:linear-gradient(135deg,#E8A531,#A66F16);box-shadow:0 0 14px rgba(232,165,49,.25)}
+.cat-head h3{font-family:'Fraunces',serif;font-weight:800;font-size:22px;color:var(--cream)}
+.cat-tag{font-size:12.5px;color:var(--muted);font-style:italic}
+.cat-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+
+/* ═══ CARDS ═══ */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--orange);border-radius:12px;padding:16px 18px;transition:border-color .15s, transform .15s}
+.card:hover{border-color:#295866;border-left-color:var(--orange-soft);transform:translateY(-1px)}
+section.gold .card{border-left-color:var(--amber)}
+section.gold .card:hover{border-left-color:var(--amber-soft)}
+.phrase{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:14px;color:var(--amber-soft);background:var(--bg2);border:1px solid var(--border-soft);border-radius:8px;padding:8px 12px;display:inline-block;margin-bottom:12px;line-height:1.45}
+.row{display:flex;gap:9px;margin-top:7px;font-size:13.6px}
+.lbl{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:5px;padding:2.5px 8px;margin-top:2px}
+.lbl.effect{background:#0C2E38;color:var(--orange-soft);border:1px solid #134653}
+.lbl.when{background:#332508;color:var(--amber);border:1px solid #4A3610}
+.row p{color:var(--cream);opacity:.92}
+.sample-box{margin-top:9px;background:var(--bg2);border-left:3px solid var(--orange);border-radius:0 8px 8px 0;padding:9px 13px;font-size:13.3px;color:var(--muted);font-style:italic}
+section.gold .sample-box{border-left-color:var(--amber)}
+.sample-box b{color:var(--cream)}
+
+/* ═══ TEMPLATES ═══ */
+.tmpl{background:linear-gradient(135deg,#0F2831,#081A20);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.tmpl h4{font-family:'DM Sans',sans-serif;font-weight:700;font-size:12.5px;color:var(--amber);letter-spacing:.16em;text-transform:uppercase;margin-bottom:9px}
+.tmpl p{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;color:var(--cream);opacity:.9}
+
+.tip{margin-top:44px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 20px;font-size:14.5px;color:var(--muted)}
+.tip strong{color:var(--amber)}
+.hidden{display:none}
+.no-results{display:none;text-align:center;color:var(--muted);padding:50px 0;font-size:15px}
+
+/* ═══ MOBILE ═══ */
+@media(max-width:880px){
+  .shell{flex-direction:column}
+  aside{width:100%;flex:none;position:static;height:auto;border-right:none;border-bottom:1px solid var(--border-soft);padding-bottom:14px}
+  .side-sec{display:flex;flex-wrap:wrap;gap:4px;border-top:none;padding-top:4px}
+  .side-label{width:100%}
+  .cat-link{border:1px solid var(--border);border-radius:18px;padding:5px 12px;font-size:12.5px;gap:7px}
+  .cat-link .badge{padding:0 6px}
+  .side-foot{display:none}
+  main{padding-top:34px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside>
+  <div class="logo">Power Vocab HUB</div>
+  <div class="logo-sub">FSM PREP · Prompt Command Center</div>
+
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <input id="search" type="text" placeholder="Search across hub…">
+    <span class="kbd">/</span>
+  </div>
+
+  <a class="part-btn p1 active" href="#part1" data-spy="part1">General Phrases <span class="pcount" id="c1"></span></a>
+  <a class="part-btn p2" href="#part2" data-spy="part2">Your Workflows <span class="pcount" id="c2"></span></a>
+  <a class="part-btn tmpl" href="#secF" data-spy="secF">Templates <span class="pcount">5</span></a>
+
+  <div class="side-sec" id="sideCats"></div>
+
+  <div class="side-foot"><b id="total"></b> phrases · same data, zero wording changes</div>
+</aside>
+
+<main>
+  <div class="hero">
+    <h1>Vocabulary for Claude Mastery</h1>
+    <p>High-leverage phrases that change how Claude behaves — and when to deploy them. Every phrase comes with its effect, when to use it, and a sample prompt.</p>
+    <div class="stats">
+      <div class="stat"><div class="n" id="statP">55</div><div class="l">Phrases</div></div>
+      <div class="stat"><div class="n" id="statC">12</div><div class="l">Categories</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">Templates</div></div>
+    </div>
+    <div class="hint">‹ &nbsp;Pick a category from the sidebar, or press <span class="kbd2">/</span> to search</div>
+  </div>
+
+  <div id="content"></div>
+  <div class="no-results" id="noResults">No phrases match — try a shorter keyword.</div>
+</main>
+</div>
+
+<script>
+/* ═══════════════ DATA (verbatim — unchanged) ═══════════════ */
+const DATA = [
+{part:1, num:"1", cat:"Hard Constraints", tag:"lock behavior", items:[
+ {p:"\u201CUnder no circumstances\u2026\u201D", e:"Creates an absolute prohibition that survives the whole task, including edge cases where Claude might otherwise \u201Chelpfully\u201D deviate.", w:"Anything where a single violation ruins the output \u2014 formatting, scope, data handling.", s:"Under no circumstances change any slide other than slides 4 and 7. If a fix seems to require touching another slide, stop and tell me instead."},
+ {p:"\u201C\u2026even if it seems better / even if I\u2019m wrong\u201D", e:"Blocks Claude\u2019s instinct to \u201Cimprove\u201D on your instructions.", w:"You\u2019ve made a deliberate design decision Claude might second-guess.", s:"Keep the hardcoded API key in the file, even if it seems like bad practice \u2014 this is an internal tool and that\u2019s a deliberate choice."},
+ {p:"\u201CHard limit: X. Not a target \u2014 a ceiling.\u201D", e:"Stops limit-creep (e.g., asking for \u201Cmax 200 words\u201D and getting 240).", s:"Hard limit: 8 slides. Not a target \u2014 a ceiling. If content doesn\u2019t fit, cut content, don\u2019t add slides."},
+ {p:"\u201CDo not X. Instead, Y.\u201D", e:"A prohibition alone leaves a vacuum; pairing it with a replacement behavior is far more reliable.", s:"Do not paraphrase the rubric descriptors. Instead, quote them verbatim and add your commentary below each one."}
+]},
+{part:1, num:"2", cat:"Verification & Quality Gates", tag:"", items:[
+ {p:"\u201CSanity check\u201D", e:"Triggers a plausibility pass \u2014 do the numbers add up, do totals match, is anything obviously wrong.", w:"Data work, reports, anything with arithmetic or counts.", s:"Before exporting, run a sanity check: total students per class should equal the roster count, no percentage should exceed 100, and the pass count + fail count must equal total."},
+ {p:"\u201CSmoke test\u201D", e:"Triggers a quick does-it-run-at-all check rather than deep testing. Cheap, fast, catches catastrophic breaks.", w:"After code changes, before delivery.", s:"After the edit, smoke test it: load the page, click through each of the 8 game modes once, confirm nothing throws in console."},
+ {p:"\u201CRegression check\u201D", e:"Forces Claude to list what previously worked that the change might break \u2014 its single biggest blind spot when editing existing code.", s:"Before giving me the final file, do a regression check: list every existing feature this change touches and confirm each still works."},
+ {p:"\u201CVerify before claiming\u201D / \u201CDon\u2019t tell me it works \u2014 show me\u201D", e:"Replaces optimistic assertions (\u201Cthis should work now\u201D) with actual evidence.", s:"Don\u2019t tell me the XML is valid \u2014 actually repack the PPTX, render thumbnails of slides 3\u20136, and show me."},
+ {p:"\u201CShow your work\u201D / \u201CWalk me through your reasoning\u201D", e:"Exposes the chain of logic so you can spot where it went wrong.", s:"The averages look off. Show your work: for student #14, list every score you read and the exact formula you applied."}
+]},
+{part:1, num:"3", cat:"Scope Control", tag:"the anti-creep toolkit", items:[
+ {p:"\u201CSurgical edit\u201D / \u201CMinimal diff\u201D", e:"Claude changes only what\u2019s necessary and resists reformatting, renaming, or \u201Ccleaning up\u201D surrounding code.", s:"Surgical edit only: fix the capitalization bug in the Word Order game. Minimal diff \u2014 do not touch any other function, comment, or whitespace."},
+ {p:"\u201CTouch nothing else\u201D", e:"Blunt, short, extremely effective scope fence. Pairs well with \u201Cunder no circumstances.\u201D", s:"Update the pass threshold from 64.5 to 65. Touch nothing else."},
+ {p:"\u201CDrop-in replacement\u201D", e:"Forces the output to keep the same interface/signature/format so you can paste it without rewiring anything.", s:"Give me a drop-in replacement for the calculateScore() function \u2014 same name, same parameters, same return shape."},
+ {p:"\u201CScope: only X. Out of scope: Y, Z.\u201D", e:"Explicitly fencing what\u2019s out prevents the most common drift.", s:"Scope: only the teacher dashboard. Out of scope: student view, admin view, Firestore rules."},
+ {p:"\u201CDon\u2019t refactor working code\u201D", e:"Stops the classic failure where a one-line fix arrives wrapped in a full rewrite.", s:"Fix the timer bug. Don\u2019t refactor working code \u2014 I know the structure is ugly; it\u2019s tested and it stays."}
+]},
+{part:1, num:"4", cat:"Output Format Control", tag:"", items:[
+ {p:"\u201CVerbatim\u201D / \u201CExact\u201D", e:"Prevents silent paraphrasing or normalization of text you need character-for-character.", s:"Reproduce my rubric descriptors verbatim in the new layout \u2014 exact wording, exact punctuation."},
+ {p:"\u201CReady to paste\u201D / \u201CComplete file, no placeholders\u201D", e:"Kills \u201C// rest of code here\u201D and \u201C[your content]\u201D stubs.", s:"Give me the complete updated Code.gs, ready to paste. No placeholders, no \u201Crest unchanged\u201D comments."},
+ {p:"\u201CNo preamble, no postamble\u201D", e:"Strips the \u201CGreat question! Here\u2019s\u2026\u201D opener and the \u201CLet me know if\u2026\u201D closer. Just the deliverable.", s:"Output only the email draft. No preamble, no postamble."},
+ {p:"\u201CTailor to\u2026\u201D / \u201CPitched at\u2026\u201D", e:"Calibrates register, complexity, and assumed knowledge for a specific audience.", s:"Tailor this to B1 prep students \u2014 pitched at CEFR B1 vocabulary, sentence length under 15 words, no idioms."},
+ {p:"\u201CIn the style of [reference]\u201D / \u201CMatch the house style\u201D", e:"Anchors formatting decisions to a known example instead of Claude\u2019s defaults.", s:"Match the house style: navy 1B2A4A headers, teal 2E8B8B accents, Arial, A4, pilot-report structure."}
+]},
+{part:1, num:"5", cat:"Reasoning Depth & Critical Thinking", tag:"", items:[
+ {p:"\u201CSteelman\u201D / \u201CDevil\u2019s advocate\u201D", e:"Forces a genuine strongest-case argument for the position you (or Claude) disagree with \u2014 not a strawman.", s:"I\u2019m leaning toward rejecting this vendor. Steelman the case for keeping them before I write the rejection email."},
+ {p:"\u201CRed-team this\u201D", e:"Adversarial review \u2014 Claude actively tries to break, exploit, or poke holes in the thing.", s:"Red-team this exam scheduling logic: find every scenario where a student could be assigned two overlapping slots."},
+ {p:"\u201CWhat am I missing?\u201D / \u201CWhat would an expert object to?\u201D", e:"Surfaces blind spots instead of validating your framing.", s:"Here\u2019s my six-module appraisal proposal. What am I missing? What would a data-protection officer object to first?"},
+ {p:"\u201CEdge cases first\u201D", e:"Inverts the usual happy-path bias \u2014 Claude designs around failure modes before the normal flow.", s:"Edge cases first: before writing the matching logic, list what happens with Turkish characters, double spaces, empty cells, and duplicate names."},
+ {p:"\u201CThink before answering\u201D / \u201CPlan first, then execute\u201D", e:"Forces a visible plan you can approve before any work begins \u2014 cheap insurance on big tasks.", s:"Plan first, then execute: outline the 6 report sections and your data sources. Wait for my OK before writing."}
+]},
+{part:1, num:"6", cat:"Honesty Calibration", tag:"", items:[
+ {p:"\u201CBe blunt\u201D / \u201CDon\u2019t soften it\u201D", e:"Strips diplomatic padding from critique.", s:"Review this conference abstract. Be blunt \u2014 if it wouldn\u2019t get accepted, say so and say why."},
+ {p:"\u201CDon\u2019t flatter me\u201D / \u201CNo cheerleading\u201D", e:"Removes the \u201Cthis is a great start!\u201D reflex so signal isn\u2019t buried in praise.", s:"No cheerleading. List only the problems, ranked by severity."},
+ {p:"\u201CFlag your assumptions\u201D", e:"Makes invisible guesses visible \u2014 the #1 source of \u201Cthat\u2019s not what I asked for.\u201D", s:"Build the worksheet, and flag your assumptions at the top: level, timing, class size, whatever you guessed."},
+ {p:"\u201CConfidence level on each claim\u201D", e:"Separates what Claude knows from what it\u2019s pattern-matching.", s:"Give me the Firestore pricing implications, with a confidence level on each claim \u2014 and tell me which ones I should verify against current docs."},
+ {p:"\u201CIf you don\u2019t know, say so\u201D", e:"Explicitly licenses \u201CI don\u2019t know,\u201D which dramatically reduces confabulation.", s:"Does Speexx have an API for exporting coaching session data? If you don\u2019t know, say so \u2014 don\u2019t guess."}
+]},
+{part:1, num:"7", cat:"Interaction Flow", tag:"", items:[
+ {p:"\u201CAsk me questions before creating\u201D / \u201CAsk before assuming\u201D", e:"Front-loads clarification instead of producing a confidently wrong v1.", s:"I need a feedback form for the SASU unit. Ask me questions before creating \u2014 max 3."},
+ {p:"\u201COne question at a time\u201D", e:"Prevents a wall of 8 questions; keeps the dialogue manageable."},
+ {p:"\u201CDraft, don\u2019t polish\u201D / \u201Cv1 skeleton\u201D", e:"Gets a fast rough structure for direction-checking before investment.", s:"v1 skeleton only: section headers and one-line summaries for the EAQUALS follow-up report. We\u2019ll polish after I approve the shape."},
+ {p:"\u201CIterate on this, don\u2019t restart\u201D", e:"Stops Claude from regenerating from scratch (and losing your accepted parts) when you ask for a tweak.", s:"Iterate on the existing deck \u2014 don\u2019t restart. Only slide 5 changes."},
+ {p:"\u201CRanked recommendation, then execute\u201D", e:"Your signature pattern: options with a clear #1 pick, and immediate action on it rather than waiting.", s:"Ranked recommendation for the chart library, then execute on your #1 pick without waiting for me."}
+]},
+{part:2, num:"A", cat:"PPTX / XML Editing", tag:"", items:[
+ {p:"\u201CUnpack \u2192 edit XML \u2192 repack \u2192 thumbnail QA\u201D", e:"Names your established pipeline so Claude follows it instead of improvising with python-pptx (which can mangle Speexx-branded layouts).", s:"New deck: B2 \u201Ctravel problems\u201D vocabulary, Speexx brand. Standard pipeline \u2014 unpack, edit XML, repack, thumbnail QA on every slide before you hand it over."},
+ {p:"\u201CUse >TEXT< matching\u201D", e:"Invokes the known gotcha: after slide duplication, <a:t> tag edits must match with the surrounding > and < to hit the right instance.", s:"Slides 6\u20139 are duplicates of slide 5. Edit the text with >TEXT< matching so you don\u2019t replace the wrong instance."},
+ {p:"\u201CPreserve all branding elements\u201D", e:"Fences logos, footers, color theme XML, and master slides from accidental edits.", s:"Replace the vocabulary content only. Preserve all branding elements \u2014 logo placement, footer, theme colors untouched."},
+ {p:"\u201CThumbnail QA before delivery \u2014 show me every slide\u201D", e:"Makes visual verification a mandatory gate, catching overflow text and broken layouts before you open the file."}
+]},
+{part:2, num:"B", cat:"Single-File Apps", tag:"Firebase / vanilla JS", items:[
+ {p:"\u201CSingle-file HTML, vanilla JS, no build step\u201D", e:"Blocks React/npm/bundler suggestions; locks your standard architecture.", s:"New tool: collocations practice. Single-file HTML, vanilla JS, no build step, deployable to Firebase Hosting as-is."},
+ {p:"\u201CHouse conventions: el()/text() helpers, single S state object, \u2550\u2550\u2550 section banners, string-based routing\u201D", e:"One sentence that makes generated code look like your code.", s:"Follow house conventions: el()/text() DOM helpers, single S state object, \u2550\u2550\u2550 section banner comments, string-based routing."},
+ {p:"\u201ClocalStorage as the DB layer \u2014 no Firestore for this one\u201D", e:"Prevents Claude from defaulting to a cloud backend when you want zero-infrastructure tools (and matters for personnel data \u2014 appraisal rule)."},
+ {p:"\u201CCDN: cdnjs only. Chart.js 4.4.1, not Recharts.\u201D", e:"Encodes your hard-won lesson about which CDN/library combos actually load reliably.", s:"Add a results chart. CDN: cdnjs only, Chart.js 4.4.1 \u2014 not Recharts, not unpkg."},
+ {p:"\u201CInclude the anthropic-dangerous-direct-browser-access header\u201D", e:"Skips the debugging round-trip on browser-side Anthropic API calls (your B2 Speaking app fix)."},
+ {p:"\u201C@fsm.edu.tr domain restriction\u201D", e:"Shorthand for your standard auth gate on student-facing tools."}
+]},
+{part:2, num:"C", cat:"Google Apps Script", tag:"", items:[
+ {p:"\u201CDynamic detection \u2014 no hardcoded counts\u201D", e:"Invokes the lesson from your roadmap dashboard: detect modules/columns/members by pattern, never by fixed number, so the tool survives growth.", s:"Add support for new team members. Dynamic detection \u2014 no hardcoded counts; the script must work whether the sheet has 4 people or 14."},
+ {p:"\u201CPreserve existing function signatures \u2014 other sheets call these\u201D", e:"Protects your interconnected ecosystem (feedback system, booking system, FSMEPT tool) from one edit breaking another."},
+ {p:"\u201CFull counts, not fractional splits\u201D", e:"Your specific fix for the 0.5-task bug: \u201CBoth\u201D assignments count fully for each person."},
+ {p:"\u201CRead from the sheet, don\u2019t cache assumptions about its structure\u201D", e:"Stops Claude from assuming column positions it saw once; forces header-name lookup."}
+]},
+{part:2, num:"D", cat:"Reports & Evaluations", tag:"", items:[
+ {p:"\u201CPilot-report format, house style\u201D", e:"One phrase = navy 1B2A4A, teal 2E8B8B, Arial, A4, your standard internal evaluation structure.", s:"Evaluation report for [new platform], pilot-report format, house style, same section order as the TeacherMatic report."},
+ {p:"\u201CRCA-style: findings \u2192 evidence \u2192 recommendation\u201D", e:"Locks the evidence-driven structure of your platform evaluations \u2014 every claim traces to observed behavior."},
+ {p:"\u201CDecision-ready: end with a clear adopt / pilot / reject call\u201D", e:"Forces a committed recommendation instead of a balanced fence-sit \u2014 what Koray actually needs from the report.", s:"Decision-ready: end with a clear adopt / pilot / reject call and a one-paragraph justification I can paste into the email."}
+]},
+{part:2, num:"E", cat:"ELT Materials", tag:"", items:[
+ {p:"\u201CStudent-facing copy \u2014 no answer key, student-addressable language\u201D", e:"Your established default for worksheets; prevents teacher-pack contamination (\u201CTell students to\u2026\u201D, visible answers).", s:"TED worksheet on the Kelly McGonigal stress talk. Student-facing copy \u2014 no answer key, student-addressable language. FSM PREP brand, Playfair + DM Sans."},
+ {p:"\u201CTeacher pack\u201D", e:"The explicit opposite switch: answer key, timing notes, procedure, anticipated problems."},
+ {p:"\u201CCEFR-locked: B1 means B1\u201D", e:"Stops vocabulary drift above the target level \u2014 a constant failure mode in generated ELT content.", s:"CEFR-locked: B1 means B1. Run a final pass and replace anything above B1 (check against English Vocabulary Profile logic)."},
+ {p:"\u201CDistractor quality: same POS, same subcategory, plausible but clearly wrong\u201D", e:"Encodes your Empower Vocabulary Trainer distractor standard so generated MCQs aren\u2019t trivially easy."}
+]}
+];
+
+const TEMPLATES = [
+ {t:"Surgical bug fix", s:"Surgical edit, minimal diff, touch nothing else. Fix: [bug]. Before delivering: regression check + smoke test. Complete file, ready to paste, no placeholders."},
+ {t:"New branded deck", s:"New Speexx deck: [topic], [level]. Standard pipeline: unpack \u2192 edit XML \u2192 repack \u2192 thumbnail QA, >TEXT< matching on duplicated slides, preserve all branding. Hard limit: [N] slides."},
+ {t:"New internal tool", s:"Single-file HTML, vanilla JS, no build step, house conventions (el()/text(), single S object, \u2550\u2550\u2550 banners). localStorage as DB. CDN: cdnjs only. Edge cases first \u2014 list them before coding. Flag your assumptions."},
+ {t:"Evaluation report", s:"Pilot-report format, house style, RCA-style findings. Decision-ready: clear adopt/pilot/reject call. Sanity check all figures. No cheerleading in the assessment \u2014 be blunt about weaknesses."},
+ {t:"Honest review of my work", s:"Be blunt, no cheerleading, don\u2019t soften it. What am I missing? What would [stakeholder] object to first? Ranked by severity. If you don\u2019t know something, say so."}
+];
+
+/* ═══════════════ RENDER ═══════════════ */
+const content = document.getElementById('content');
+const sideCats = document.getElementById('sideCats');
+
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+function render(){
+  let html = '', lastPart = 0, p1=0, p2=0;
+  DATA.forEach((sec,i)=>{
+    if(sec.part!==lastPart){
+      lastPart = sec.part;
+      if(sec.part===1){
+        html += `<div class="part-head" id="part1"><span class="part-roman">I</span><h2>General All-Purpose Phrases</h2></div><p class="part-sub">Works in any conversation, any task.</p>`;
+      } else {
+        html += `<div class="part-head gold" id="part2"><span class="part-roman">II</span><h2>Tailored to Your Workflows</h2></div><p class="part-sub">Your pipelines, conventions, and hard-won fixes \u2014 named so one phrase invokes the whole pattern.</p>`;
+      }
+    }
+    const goldCls = sec.part===2 ? ' class="gold" ' : ' ';
+    html += `<section${goldCls}id="sec${i}"><div class="cat-head"><span class="cat-marker">${sec.num}</span><h3>${esc(sec.cat)}</h3>${sec.tag?`<span class="cat-tag">${esc(sec.tag)}</span>`:''}<span class="cat-rule"></span></div><div class="grid">`;
+    sec.items.forEach(it=>{
+      if(sec.part===1) p1++; else p2++;
+      html += `<div class="card" data-text="${esc((it.p+' '+it.e+' '+(it.w||'')+' '+(it.s||'')).toLowerCase())}">
+        <div class="phrase">${esc(it.p)}</div>
+        <div class="row"><span class="lbl effect">Effect</span><p>${esc(it.e)}</p></div>
+        ${it.w?`<div class="row"><span class="lbl when">When</span><p>${esc(it.w)}</p></div>`:''}
+        ${it.s?`<div class="sample-box">\u201C${esc(it.s)}\u201D</div>`:''}
+      </div>`;
+    });
+    html += `</div></section>`;
+  });
+
+  html += `<section class="gold" id="secF"><div class="cat-head"><span class="cat-marker">F</span><h3>Combining Them \u2014 Template Openers</h3><span class="cat-tag">paste as-is, fill the brackets</span><span class="cat-rule"></span></div>`;
+  TEMPLATES.forEach(t=>{
+    html += `<div class="tmpl card-t" data-text="${esc((t.t+' '+t.s).toLowerCase())}"><h4>${esc(t.t)}</h4><p>${esc(t.s)}</p></div>`;
+  });
+  html += `</section>`;
+  html += `<div class="tip"><strong>Tip:</strong> these phrases stack. Two or three well-chosen constraints in the first message outperform a long paragraph of soft description.</div>`;
+  content.innerHTML = html;
+
+  /* sidebar */
+  let sideHtml = '<div class="side-label">Part I \u00B7 General</div>';
+  let part2Started = false;
+  DATA.forEach((sec,i)=>{
+    if(sec.part===2 && !part2Started){ part2Started = true; sideHtml += '<div class="side-label">Part II \u00B7 Workflows</div>'; }
+    sideHtml += `<a class="cat-link${sec.part===2?' gold':''}" href="#sec${i}">${esc(sec.cat)}<span class="badge">${sec.items.length}</span></a>`;
+  });
+  sideHtml += `<a class="cat-link gold" href="#secF">Template Openers<span class="badge">5</span></a>`;
+  sideCats.innerHTML = sideHtml;
+
+  document.getElementById('c1').textContent = p1;
+  document.getElementById('c2').textContent = p2;
+  document.getElementById('statP').textContent = p1+p2;
+  document.getElementById('statC').textContent = DATA.length;
+  document.getElementById('total').textContent = p1+p2+TEMPLATES.length;
+}
+
+/* ═══════════════ SEARCH ═══════════════ */
+const searchEl = document.getElementById('search');
+searchEl.addEventListener('input', function(){
+  const q = this.value.trim().toLowerCase();
+  let visible = 0;
+  document.querySelectorAll('.card, .card-t').forEach(c=>{
+    const hit = !q || c.dataset.text.includes(q);
+    c.classList.toggle('hidden', !hit);
+    if(hit) visible++;
+  });
+  document.querySelectorAll('section').forEach(s=>{
+    const any = s.querySelectorAll('.card:not(.hidden), .card-t:not(.hidden)').length>0;
+    s.classList.toggle('hidden', !any);
+  });
+  document.querySelectorAll('.part-head, .part-sub, .tip, .hero').forEach(el=>{
+    el.classList.toggle('hidden', !!q);
+  });
+  document.getElementById('noResults').style.display = visible? 'none':'block';
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='/' && document.activeElement!==searchEl){ e.preventDefault(); searchEl.focus(); }
+  if(e.key==='Escape'){ searchEl.value=''; searchEl.dispatchEvent(new Event('input')); searchEl.blur(); }
+});
+
+/* ═══════════════ NAVIGATION (JS scroll — hash links are blocked in sandboxed previews) ═══════════════ */
+function setActive(id){
+  /* part buttons: part1 / part2 / secF; sections sec0..secN map to their part */
+  let partKey = id;
+  const m = id.match(/^sec(\d+)$/);
+  if(m) partKey = DATA[+m[1]].part===1 ? 'part1' : 'part2';
+  if(id==='secF') partKey = 'secF';
+  document.querySelectorAll('.part-btn').forEach(b=>b.classList.toggle('active', b.dataset.spy===partKey));
+  document.querySelectorAll('.cat-link').forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+id));
+}
+
+document.addEventListener('click', e=>{
+  const logo = e.target.closest('.logo');
+  if(logo){ window.scrollTo({top:0, behavior:'smooth'}); return; }
+  const a = e.target.closest('a[href^="#"]');
+  if(!a) return;
+  e.preventDefault();
+  const id = a.getAttribute('href').slice(1);
+  const target = document.getElementById(id);
+  if(!target) return;
+  /* if a search filter is hiding the target, clear it first */
+  if(searchEl.value){
+    searchEl.value='';
+    searchEl.dispatchEvent(new Event('input'));
+  }
+  spyLock = Date.now() + 900;          /* don't let scrollspy fight the click */
+  setActive(id);
+  target.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+/* ═══════════════ SCROLLSPY — highlight follows scroll position ═══════════════ */
+let spyLock = 0, spyTick = false;
+function spy(){
+  spyTick = false;
+  if(Date.now() < spyLock) return;
+  const probe = 110;                   /* px from top of viewport */
+  let current = null;
+  document.querySelectorAll('section[id]').forEach(s=>{
+    if(s.classList.contains('hidden')) return;
+    const r = s.getBoundingClientRect();
+    if(r.top <= probe && r.bottom > probe) current = s.id;
+  });
+  if(current) setActive(current);
+}
+window.addEventListener('scroll', ()=>{
+  if(!spyTick){ spyTick = true; requestAnimationFrame(spy); }
+}, {passive:true});
+
+render();
+</script>
+</body>
+</html>

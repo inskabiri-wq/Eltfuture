@@ -1,0 +1,189 @@
+/* FSM AI Unit – site behaviours (no dependencies) */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---------- Toast ---------- */
+  const toastEl = $(".toast");
+  let toastTimer;
+  const toast = (msg) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => (toastEl.hidden = true), 2600);
+  };
+
+  /* ---------- Desktop dropdowns (click/keyboard; hover is CSS) ---------- */
+  const closeDropdowns = (except) => $$(".nav-item.is-open").forEach((li) => {
+    if (li === except) return;
+    li.classList.remove("is-open");
+    $(".nav-toggle", li)?.setAttribute("aria-expanded", "false");
+  });
+  $$(".nav-toggle").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const li = btn.closest(".nav-item");
+      const open = !li.classList.contains("is-open");
+      closeDropdowns(li);
+      li.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      if (open) $(".dd-link", li)?.focus();
+    });
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".nav-item")) closeDropdowns(); });
+  $$(".nav-item").forEach((li) => li.addEventListener("focusout", (e) => { if (!li.contains(e.relatedTarget)) closeDropdowns(); }));
+
+  /* ---------- Mobile menu ---------- */
+  const menu = $("#mobile-menu");
+  const menuBtn = $("[data-menu-open]");
+  const setMenu = (open) => {
+    if (!menu) return;
+    menu.hidden = !open;
+    menuBtn?.setAttribute("aria-expanded", String(open));
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    if (open) $("[data-menu-close]", menu)?.focus(); else menuBtn?.focus();
+  };
+  menuBtn?.addEventListener("click", () => setMenu(true));
+  $("[data-menu-close]")?.addEventListener("click", () => setMenu(false));
+
+  /* ---------- Search ---------- */
+  const search = $("[data-search]");
+  const input = $("#search-input");
+  const results = $(".search-results");
+  let index = null, sel = 0, lastFocus = null;
+  const fold = (s) => (s || "").toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const highlight = (text, terms) => {
+    let out = esc(text);
+    terms.forEach((t) => {
+      if (!t) return;
+      const f = fold(text); const i = f.indexOf(t);
+      if (i > -1 && f.length === text.length) {
+        const raw = text.slice(i, i + t.length);
+        out = out.replace(esc(raw), `<mark>${esc(raw)}</mark>`);
+      }
+    });
+    return out;
+  };
+  const loadIndex = async () => {
+    if (index) return index;
+    try { index = await (await fetch("search-index.json")).json(); } catch { index = []; }
+    index.forEach((d) => { d._t = fold(d.title); d._a = fold([d.title, d.section, d.text, (d.tags || []).join(" ")].join(" ")); });
+    return index;
+  };
+  const icons = { page: "M6 3h8l4 4v14H6Z M14 3v4h4", tool: "M12 3v4M12 17v4M3 12h4M17 12h4 M12 8l1.4 2.6L16 12l-2.6 1.4L12 16l-1.4-2.6L8 12l2.6-1.4Z", app: "M3 4h18v16H3Z M3 9h18", link: "M14 4h6v6 M20 4 11 13 M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" };
+  const render = (q) => {
+    const terms = fold(q).split(/\s+/).filter(Boolean);
+    if (!terms.length) { results.innerHTML = ""; return; }
+    const hits = index.map((d) => {
+      if (!terms.every((t) => d._a.includes(t))) return null;
+      let s = 0; terms.forEach((t) => { if (d._t.startsWith(t)) s += 6; else if (d._t.includes(t)) s += 3; });
+      s += d.kind === "page" || d.kind === "tool" || d.kind === "app" ? 2 : 0;
+      return [s, d];
+    }).filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 12).map((x) => x[1]);
+    sel = 0;
+    results.innerHTML = hits.length ? hits.map((d, i) => {
+      const ext = /^https?:/.test(d.url);
+      return `<li><a href="${esc(d.url)}"${ext ? ' target="_blank" rel="noopener"' : ""} role="option" aria-selected="${i === 0}">
+        <span class="dd-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[d.kind] || icons.page}"/></svg></span>
+        <span><b>${highlight(d.title, terms)}${ext ? " ↗" : ""}</b><small>${esc(d.section || "")}${d.text ? " · " + esc(d.text) : ""}</small></span></a></li>`;
+    }).join("") : `<li class="none">No results for “${esc(q)}”.</li>`;
+  };
+  const move = (d) => {
+    const links = $$("a", results); if (!links.length) return;
+    links[sel]?.setAttribute("aria-selected", "false");
+    sel = (sel + d + links.length) % links.length;
+    links[sel].setAttribute("aria-selected", "true");
+    links[sel].scrollIntoView({ block: "nearest" });
+  };
+  const openSearch = async () => {
+    if (!search) return;
+    lastFocus = document.activeElement;
+    search.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    input.value = ""; results.innerHTML = "";
+    input.focus();
+    await loadIndex();
+  };
+  const closeSearch = () => {
+    if (!search || search.hidden) return;
+    search.hidden = true;
+    document.documentElement.style.overflow = "";
+    lastFocus?.focus?.();
+  };
+  $$("[data-search-open]").forEach((b) => b.addEventListener("click", openSearch));
+  $$("[data-search-close]").forEach((b) => b.addEventListener("click", closeSearch));
+  input?.addEventListener("input", async () => { await loadIndex(); render(input.value); });
+  input?.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
+    else if (e.key === "Enter") { const a = $$("a", results)[sel]; if (a) { e.preventDefault(); a.click(); closeSearch(); } }
+  });
+  document.addEventListener("keydown", (e) => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+    if ((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) { e.preventDefault(); openSearch(); }
+    else if (e.key === "Escape") { closeSearch(); closeDropdowns(); if (menu && !menu.hidden) setMenu(false); }
+  });
+
+  /* ---------- Chip filters + text filter on lists ---------- */
+  $$("[data-filter-scope]").forEach((scope) => {
+    const items = $$("[data-tags]", scope);
+    const chips = $$("[data-filter]", scope);
+    const box = $("[data-filter-text]", scope);
+    const empty = $("[data-filter-empty]", scope);
+    let active = "all";
+    const apply = () => {
+      const q = fold(box?.value || "");
+      let shown = 0;
+      items.forEach((it) => {
+        const okTag = active === "all" || it.dataset.tags.split(" ").includes(active);
+        const okText = !q || fold(it.textContent).includes(q);
+        it.hidden = !(okTag && okText);
+        if (!it.hidden) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    };
+    chips.forEach((c) => c.addEventListener("click", () => {
+      active = c.dataset.filter;
+      chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+      apply();
+    }));
+    box?.addEventListener("input", apply);
+  });
+
+  /* ---------- Copy + share ---------- */
+  $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); toast("Copied to clipboard"); } catch { toast("Copy failed – select and copy manually"); }
+  }));
+  $$("[data-share]").forEach((b) => b.addEventListener("click", async () => {
+    const data = { title: b.dataset.shareTitle || document.title, text: b.dataset.shareText || "", url: b.dataset.share || location.href };
+    if (navigator.share) { try { await navigator.share(data); } catch {} return; }
+    try { await navigator.clipboard.writeText(data.url); toast("Link copied to clipboard"); } catch { toast(data.url); }
+  }));
+
+  /* ---------- Embedded frames ---------- */
+  $$(".frame-wrap iframe").forEach((f) => {
+    const wrap = f.closest(".frame-wrap");
+    f.addEventListener("load", () => wrap.classList.add("is-loaded"));
+    setTimeout(() => wrap.classList.add("is-loaded"), 8000);
+    if (!navigator.onLine && wrap.dataset.online === "required") $(".frame-offline", wrap)?.removeAttribute("hidden");
+  });
+
+  /* ---------- PWA: install button + service worker ---------- */
+  let deferred = null;
+  const installBtns = $$("[data-install]");
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const showInstall = (on) => installBtns.forEach((b) => (b.hidden = !on));
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; showInstall(true); });
+  window.addEventListener("appinstalled", () => { deferred = null; showInstall(false); toast("Installed – find FSM AI on your home screen"); });
+  if (isIOS && !standalone) showInstall(true);
+  installBtns.forEach((b) => b.addEventListener("click", async () => {
+    if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; showInstall(false); }
+    else if (isIOS) toast("Tap the Share button, then “Add to Home Screen”");
+  }));
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+})();

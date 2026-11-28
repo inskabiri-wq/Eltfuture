@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+permalink: ai-lesson-plans.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+{%- set lp = text.lessonPlans -%}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("layers") }}</div>
+    <p class="eyebrow">AI Open Classes · Language learning, reimagined</p>
+    <h1>AI-Powered Language Lessons</h1>
+    <p class="lead">{{ lp.intro }}</p>
+    <div class="tags" style="margin-top:24px">
+      <span class="tag tag-live">{{ lp.categories.length }} categories live</span>
+      <span class="tag tag-ink">Powered by AI · Curated lesson plans</span>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="grid grid-4">
+      {%- for c in lp.categories %}
+      <a class="card skill" href="{{ c.href }}" target="_blank" rel="noopener">
+        <div class="card-ico">{{ icon(c.icon) }}</div>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.description }}</p>
+        <span class="arrow-link">Open lessons {{ icon("arrow") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+    <div class="notice mt-l">
+      {{ icon("folder") }}
+      <div><h3>Google Drive folders</h3><p>{{ lp.note }}</p></div>
+    </div>
+  </div>
+</section>

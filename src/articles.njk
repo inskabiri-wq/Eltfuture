@@ -1,0 +1,89 @@
+---
+layout: layouts/base.njk
+permalink: articles.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+<section class="page-hero has-crumbs">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">School of Languages · FSM AI Unit</p>
+      <h1>Articles, videos &amp; resources</h1>
+      <p class="lead">{{ site.tagline }}</p>
+      <div class="btn-row"><a class="btn btn-cyan" href="{{ site.contact.prep }}" target="_blank" rel="noopener">Learn More {{ icon("arrow", "ico ico-sm") }}</a></div>
+    </div>
+    <div class="notice notice-ink">
+      {{ icon("bell") }}
+      <div><h3>{{ text.announcements.title }}</h3><p>{{ text.announcements.text }}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <a class="banner" href="{{ text.eaqualsBadge.href }}" target="_blank" rel="noopener">
+      <div><small>{{ text.eaqualsBadge.label }}</small><h2>{{ text.eaqualsBadge.title }}</h2><p>{{ text.eaqualsBadge.text }}</p></div>
+      <span class="btn btn-cyan">Berlin 2026 {{ icon("arrow", "ico ico-sm") }}</span>
+    </a>
+  </div>
+</section>
+
+<section class="section-tight" id="featured">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Latest Updates</p>
+      <h2 class="h-section">Featured Articles</h2>
+      <p class="lead">Stay informed with our latest insights, conference highlights, and educational innovations.</p>
+    </div>
+    <div class="grid grid-3">
+      {%- set vis = ["v-cyan", "", "v-ink"] %}{% set ics = ["mic", "brain", "terminal"] %}
+      {%- for a in text.articles %}
+      <a class="card" href="{{ a.href }}" target="_blank" rel="noopener">
+        <div class="lcard-visual {{ vis[loop.index0] }}"><span class="tag tag-ink src">{{ a.badge }}</span>{{ icon(ics[loop.index0]) }}</div>
+        <h3>{{ a.title }}</h3>
+        <p class="source">{{ a.meta }}</p>
+      </a>
+      {%- endfor %}
+    </div>
+    <p class="mt-l"><a class="arrow-link" href="{{ text.articlesMore.href }}" target="_blank" rel="noopener">{{ text.articlesMore.title }} {{ icon("arrow") }}</a></p>
+  </div>
+</section>
+
+<section class="section section-ink-2" id="videos">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Video Library</p>
+      <h2 class="h-section" style="color:#fff">Educational Videos</h2>
+      <p class="lead">Watch our collection of inspiring videos featuring teacher insights, AI in the classroom, and professional development.</p>
+    </div>
+    <div class="grid grid-3">
+      {%- for v in text.videos %}
+      <a class="card card-ink" href="{{ v.href }}" target="_blank" rel="noopener">
+        <div class="lcard-visual {{ 'v-cyan' if loop.index == 2 else 'v-ink' }}"><span class="tag tag-ink src">{{ v.source }}</span>{{ icon("play") }}</div>
+        <h3>{{ v.title }}</h3>
+        <p class="source" style="color:var(--mist)">{{ v.meta }}</p>
+      </a>
+      {%- endfor %}
+    </div>
+    <p class="mt-l"><a class="arrow-link" style="color:var(--cyan)" href="{{ text.videosMore.href }}" target="_blank" rel="noopener">{{ text.videosMore.title }} {{ icon("arrow") }}</a></p>
+  </div>
+</section>
+
+<section class="section" id="essentials">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Quick Access</p>
+      <h2 class="h-section">Essential Resources</h2>
+      <p class="lead">Access important documents, handbooks, and program information all in one place.</p>
+    </div>
+    <div class="files">
+      {%- for r in text.essentials %}
+      <a class="file-row" href="{{ r.href }}" target="_blank" rel="noopener">
+        <span class="badge badge-web">WEB</span>
+        <span><h3>{{ r.title }}</h3><p>{{ r.meta }} · {{ r.href | host }}</p></span>
+        <span class="go">{{ icon("external") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

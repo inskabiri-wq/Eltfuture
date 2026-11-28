@@ -1,0 +1,10 @@
+---
+permalink: sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in site.pages %}{% if p.file %}
+  <url><loc>{{ site.url }}/{% if p.file != "index.html" %}{{ p.file }}{% endif %}</loc><changefreq>monthly</changefreq><priority>{% if p.file == "index.html" %}1.0{% elif p.kind == "hub" %}0.8{% else %}0.6{% endif %}</priority></url>
+{%- endif %}{% endfor %}
+</urlset>

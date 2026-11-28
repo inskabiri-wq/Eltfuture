@@ -1,0 +1,64 @@
+{% from "partials/icons.njk" import icon %}
+<header class="site-header" data-header>
+  <div class="wrap header-row">
+    <a class="brand" href="./" aria-label="{{ site.fullName }} – home">
+      <img src="assets/img/logo.webp" alt="" width="40" height="40">
+      <span class="brand-word">FSM<b>AI</b></span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-list">
+        {%- for g in site.groups %}
+        {%- set kids = site.pages | where("group", g.key) | whereNot("file", g.file) %}
+        <li class="nav-item{% if current and current.group == g.key %} is-active{% endif %}">
+          {%- if kids.length %}
+          <a class="nav-link" href="{{ g.file }}">{{ g.title }}</a>
+          <button class="nav-toggle" aria-expanded="false" aria-controls="dd-{{ g.key }}" aria-label="{{ g.title }} menu">{{ icon("chev", "ico ico-sm") }}</button>
+          <div class="dropdown" id="dd-{{ g.key }}">
+            <div class="dropdown-inner{% if kids.length > 6 %} is-wide{% endif %}">
+              {%- for k in kids %}
+              <a class="dd-link" href="{{ k | pageHref }}"{% if k.kind == "external" %} target="_blank" rel="noopener"{% endif %}{% if current and current.file == k.file %} aria-current="page"{% endif %}>
+                <span class="dd-ico">{{ icon(k.icon) }}</span>
+                <span><span class="dd-title">{{ k.title }}{% if k.kind == "external" %} <span class="ext">↗</span>{% endif %}</span><span class="dd-desc">{{ k.tag or "" }}</span></span>
+              </a>
+              {%- endfor %}
+            </div>
+          </div>
+          {%- else %}
+          <a class="nav-link" href="{{ g.file }}"{% if current and current.file == g.file %} aria-current="page"{% endif %}>{{ g.title }}</a>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn-icon search-open" data-search-open aria-label="Search the site (press /)">
+        {{ icon("search") }}<kbd class="kbd">/</kbd>
+      </button>
+      <button class="btn btn-sm btn-cyan install-btn" data-install hidden>{{ icon("install", "ico ico-sm") }}<span>Install app</span></button>
+      <button class="btn-icon menu-open" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">{{ icon("menu") }}</button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-top wrap">
+    <a class="brand" href="./"><img src="assets/img/logo.webp" alt="" width="36" height="36"><span class="brand-word">FSM<b>AI</b></span></a>
+    <button class="btn-icon" data-menu-close aria-label="Close menu">{{ icon("close") }}</button>
+  </div>
+  <nav class="wrap mobile-nav" aria-label="Mobile">
+    {%- for g in site.groups %}
+    {%- set kids = site.pages | where("group", g.key) | whereNot("file", g.file) %}
+    <div class="m-group">
+      <a class="m-head" href="{{ g.file }}">{{ g.title }}</a>
+      {%- if kids.length %}
+      <div class="m-kids">
+        {%- for k in kids %}<a href="{{ k | pageHref }}"{% if k.kind == "external" %} target="_blank" rel="noopener"{% endif %}>{{ k.title }}{% if k.kind == "external" %} ↗{% endif %}</a>{% endfor %}
+      </div>
+      {%- endif %}
+    </div>
+    {%- endfor %}
+    <button class="btn btn-cyan install-btn m-install" data-install hidden>{{ icon("install", "ico ico-sm") }}<span>Install app</span></button>
+  </nav>
+</div>

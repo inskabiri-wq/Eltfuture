@@ -1,0 +1,250 @@
+# Text content of the site. Edit here, commit, and the site rebuilds in about a minute.
+# Everything below comes from the original Google Site unless marked "# new".
+
+about: >-
+  As the the university Artificial Intelligence Unit, we are enthusiastic
+  about learning, teaching, and following the latest developments in AI. Our goal is to prepare
+  our teachers as future technology leaders by providing them with practical experience alongside
+  theoretical knowledge.
+
+activities:
+  - icon: brain
+    title: Workshops & Training
+    description: We organize basic and advanced training sessions in artificial intelligence for teachers.
+  - icon: code
+    title: Projects
+    description: We develop innovative AI projects that enhance language learning.
+  - icon: chart
+    title: Events
+    description: We host seminars, workshops, and competitions with leading experts in the field.
+  - icon: users
+    title: Industry Networking
+    description: We provide opportunities to meet and network with teachers.
+
+# Featured on the home page and at the top of Projects
+featuredProjects:
+  - title: Result Analysis Model
+    description: A deep learning-based model capable of performing analysis on results data.
+    tags: [Placement tests, LAT, Assignments]
+    href: result-analysis.html
+    icon: chart
+  - title: Prompt Toolkit
+    description: We have developed comprehensive toolkits and artifacts to help teachers save time and enhance learning.
+    tags: [prompts, artifacts, toolkits]
+    href: ai-language-hub.html
+    icon: spark
+  - title: AI Framework
+    description: We have developed a framework to uphold academic integrity and ensure fair assessments.
+    tags: [Student HB, Teacher HB]
+    href: handbook.html
+    icon: shield
+
+blogPosts:
+  - title: "AI Ethics: Where Are We Headed?"
+    excerpt: As technology rapidly advances, the debate around AI ethics is heating up. In this article, we explore...
+    href: articles.html
+  - title: Introduction to AI
+    excerpt: For those looking to step into the world of AI in education, the basics of AI and its popular libraries are...
+    href: news.html
+
+contactText: Feel free to reach out with your questions, suggestions, or collaboration requests.
+
+team:
+  - name: Alireza Kabiri
+    role: EdTech & AI Coordinator
+    initials: AK
+    bio: Leading AI pedagogy innovation, teacher training programs, and academic integrity frameworks.
+    contact: https://prep.fsm.edu.tr/Ingilizce-Hazirlik-Programi-Akademik--Akademik-Kadro
+  - name: Fatemeh Aziminia
+    role: AI Trainer
+    initials: FA
+    bio: Specializing in writing feedback workflows, advanced prompt design, and classroom pilot programs.
+
+needToKnow:
+  - icon: target
+    title: Our Mission
+    description: Our goal is to prepare our teachers as future technology leaders by providing them with practical experience alongside theoretical knowledge.
+  - icon: loop
+    title: Our Approach
+    description: We follow an agile, iterative process focused on collaboration, user feedback, and continuous improvement to deliver impactful results.
+  - icon: hand
+    title: Get Involved
+    description: Interested in collaborating or learning more? Reach out to our team to discover how you can contribute to our innovative projects.
+
+handbooks:
+  - title: AI Use Guidelines for Teachers
+    by: Prep
+    href: https://drive.google.com/file/d/1txPslYo-Jz9H_-xi2Ho_IgFZTUmwmEkw/view
+    type: PDF
+    audience: Teachers
+  - title: AI Use Guidelines for Students
+    by: Prep
+    href: https://docs.google.com/document/d/1Vs3Vz56kyHlbG4KcOsGHoW_112-mBNUQ/edit?usp=drive_link&ouid=113465642402318080345&rtpof=true&sd=true
+    type: DOC
+    audience: Students
+  - title: AI competency framework for Teachers
+    by: UNESCO
+    href: https://www.unesco.org/en/articles/ai-competency-framework-teachers
+    type: WEB
+    audience: Teachers
+  - title: AI competency framework for students
+    by: UNESCO
+    href: https://www.unesco.org/en/articles/ai-competency-framework-students
+    type: WEB
+    audience: Students
+
+lessonPlans:
+  intro: >-
+    Unlock your potential with our cutting-edge AI classes — tailored lesson plans, real-world
+    practice, and instant feedback across seven core skills.
+  note: Each category opens a curated Google Drive folder with AI-built lesson plans.
+  categories:
+    - title: Reading
+      icon: book
+      description: Enhance comprehension with AI-selected articles and interactive exercises.
+      href: https://drive.google.com/drive/folders/1CxQOXz9mlYrtKim7OTCPVJWtNc3u1nzZ
+    - title: Listening
+      icon: headphones
+      description: Sharpen skills with real-world conversations, instant feedback, and lesson plans.
+      href: https://drive.google.com/drive/folders/12Ol3DrtOlA8KZQC53rgJbkMBX8MTXcuy
+    - title: Writing
+      icon: pen
+      description: Improve with AI-powered grammar checks, exercises, and structured activities.
+      href: https://drive.google.com/drive/folders/16ltNtbNfH1eHSp8-agU_SLxDeQ9PwUSa
+    - title: Speaking
+      icon: mic
+      description: Practice fluency with our advanced chatbots and in-class speaking activities.
+      href: https://drive.google.com/drive/folders/1rHvrrDutMKURu7DMAfotwFDKCkdgJXhH
+    - title: Vocabulary
+      icon: layers
+      description: Expand vocabulary knowledge with AI-oriented lesson plans and themed word banks.
+      href: https://drive.google.com/drive/folders/155OWcJLE1hBY_Dt8wJxYlN87mVpn8r2-
+    - title: Grammar
+      icon: puzzle
+      description: Master complex grammar rules through adaptive lessons, quizzes, and practices.
+      href: https://drive.google.com/drive/folders/121_wK8ase5NtH6TAOiFgYjna0BxA4B_7
+    - title: Pronunciation
+      icon: wave
+      description: Perfect your accent with detailed phonetic feedback and guided practice.
+      # On the Google Site this pointed to the same folder as Vocabulary – please check.
+      href: https://drive.google.com/drive/folders/155OWcJLE1hBY_Dt8wJxYlN87mVpn8r2-
+
+companion:
+  chatbot: https://chatgpt.com/g/g-698c2fb98c988191a9786ab25ba9af06-classroom-companion-lesson-planner
+  lead: >-
+    Plan engaging lessons in minutes, not hours. An AI assistant built for educators — generate
+    lesson plans, activities, assessments, and differentiated materials with a simple conversation.
+  demo:
+    - from: bot
+      text: Hi there! 👋 I'm your Classroom Companion. Tell me your subject, grade level, and topic — I'll create an engaging lesson plan for you!
+    - from: user
+      text: I need a 50-minute lesson on photosynthesis for 7th grade science.
+    - from: bot
+      text: Great choice! Here's a plan with a hands-on lab, guided notes, and a formative exit ticket aligned to NGSS standards. Want differentiation for ELLs too? 🌱
+  steps:
+    - title: Open the Chatbot
+      text: Click the launch button to open Classroom Companion in ChatGPT — no installation needed.
+    - title: Describe Your Needs
+      text: Tell it your grade level, subject, topic, time frame, and any specific requirements.
+    - title: Get Your Plan
+      text: Receive a fully structured lesson plan with objectives, activities, timing, and assessments.
+    - title: Refine & Customize
+      text: Ask follow-ups to tweak activities, add differentiation, or adjust for your classroom.
+
+needsAnalysis:
+  title: Need Analysis 25-26 For Teachers
+  href: [link removed]
+
+announcements:
+  title: No Announcements
+  text: No announcements at this time. Check back soon for updates on upcoming events and important notices.
+
+eaqualsBadge:
+  label: Accredited · Berlin 2026
+  title: Eaquals
+  text: Excellence in Language Education
+  href: https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/
+
+articles:
+  - title: "EAQUALS 2024 Lisbon: Unlocking the Potential of AI in Language Education"
+    badge: Featured
+    meta: April 2024 · Sabanci University School of Languages
+    href: https://sl.sabanciuniv.edu/en/node/719
+  - title: "AIEOU: AI in Education at Oxford University — Human-Centred Research Hub"
+    badge: Research Hub
+    meta: Oxford University Dept. of Education · Est. 2024
+    href: https://aieou.web.ox.ac.uk/
+  - title: Anthropic Prompt Engineering Guide — Official Techniques for Effective AI Use
+    badge: Official Guide
+    meta: Anthropic · docs.anthropic.com
+    href: https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview
+articlesMore:
+  title: View EAQUALS 2025 Malta Highlights
+  href: https://www.eaquals.org/2025/04/03/eaquals-annual-international-conference-2025-malta-highlights/
+
+videos:
+  - title: "AI: Opportunities & Challenges for Teacher Educators"
+    source: British Council
+    meta: Nik Peachey · TeachingEnglish Webinar
+    href: https://www.teachingenglish.org.uk/news-and-events/webinars/webinars-teacher-educator/artificial-intelligence-opportunities-and
+  - title: IELTS Teacher Training — Become a Certified Trainer
+    source: ITI Istanbul
+    meta: ITI Istanbul · Professional Certification
+    href: https://www.iti-istanbul.com/other-training/ielts-teacher-training
+  - title: AI for Learning — Personalisation, Assessment & Inclusive Practices
+    source: British Council
+    meta: September 2024 Mini-Event · 3 recorded sessions
+    href: https://www.teachingenglish.org.uk/news-and-events/webinars/webinars-teachers/ai-learning-mini-event
+videosMore:
+  title: British Council AI Resource Pack (43 Activities)
+  href: https://www.teachingenglish.org.uk/publications/resource-books/ai-activities-and-resources-english-language-teachers
+
+essentials:
+  - title: FDY Handbook
+    meta: 2025-2026 Academic Year
+    href: https://prep.fsm.edu.tr/Ingilizce-Hazirlik-Programi-Birimler--Edtech-and-AI-Departments
+  - title: SL Books
+    meta: Beyond the Boundaries
+    href: https://slbookproject.sabanciuniv.edu/
+  - title: UNESCO AI Framework
+    meta: AI Competency Framework for Teachers · 2024-2025
+    href: https://www.unesco.org/en/articles/ai-competency-framework-teachers
+
+event:
+  kicker: EAQUALS Funded Event · June 2025
+  title: Standardizing AI in Higher Education
+  subtitle: Towards Ethical, Effective and Consistent Implementation — presented by the university
+  site: https://sites.google.com/fsm.edu.tr/ememfo/home
+  siteLabel: Explore The Full Event Website
+  conferencesIntro: Proud to have presented at two consecutive EAQUALS Annual International Conferences.
+  conferences:
+    - flag: 🇲🇹
+      place: Malta · 2025
+      title: EAQUALS International Conference 2025
+      meta: InterContinental Malta · 27–29 March 2025
+      cta: View Speakers
+      href: https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2025/speakers/
+    - flag: 🇩🇪
+      place: Berlin · 2026
+      title: EAQUALS International Conference 2026
+      meta: H4 Hotel Alexanderplatz · 12–14 March 2026
+      cta: View Event
+      href: https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/
+  links:
+    - { title: FSM AI Education Hub, href: "https://sites.google.com/fsm.edu.tr/ememfo/home" }
+    - { title: Eaquals 2026 Berlin, href: "https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/" }
+  footer: the university · English Preparatory Programme · Istanbul, Türkiye
+
+card:
+  name: Ali Reza Kabiri
+  title: EdTech & AI Coordinator
+  org: the university
+  unit: English Preparatory Program
+  tags: [AI in Education, EdTech, DELTA, IELTS, COIL]
+  email: akabiriaslifar@fsm.edu.tr
+  phone: ""
+  phoneDisplay: ""
+  linkedin: https://www.linkedin.com/in/ali-reza-shahin-kabiri-1327b1127/
+  linkedinLabel: Ali Reza Shahin Kabiri
+  location: Istanbul, Türkiye
+  note: English Preparatory Program - AI in Education - DELTA - IELTS Teacher Trainer
