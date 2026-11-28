@@ -1,0 +1,59 @@
+---
+layout: layouts/base.njk
+permalink: about-us.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("users") }}</div>
+    <p class="eyebrow">About us</p>
+    <h1>FSM V.U. Artificial Intelligence Unit</h1>
+    <p class="lead">{{ site.tagline }}</p>
+    <div class="btn-row">
+      <a class="btn btn-cyan btn-lg" href="{{ site.contact.staffPage }}" target="_blank" rel="noopener">Get In Touch {{ icon("arrow", "ico ico-sm") }}</a>
+      <a class="btn btn-ghost btn-lg" href="keep-in-touch.html">Keep in Touch</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div class="section-head mb-0">
+        <p class="eyebrow">Who we are</p>
+        <h2 class="h-section">Learning, teaching and following the latest in AI</h2>
+      </div>
+      <p class="lead mb-0">{{ text.about }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">Our Team</p>
+      <h2 class="h-section">Meet the team</h2>
+      <p class="lead" style="margin-inline:auto">Meet the visionaries behind the AI education revolution.</p>
+    </div>
+    <div class="grid grid-2" style="max-width:900px;margin-inline:auto">
+      {%- for m in text.team %}
+      {%- set coord = "Coordinator" in m.role %}
+      <article class="card team-card">
+        <div class="avatar{% if not coord %} alt{% endif %}">{% if coord %}<img src="assets/img/ali-reza-kabiri-320.webp" alt="{{ m.name }}" width="96" height="96" loading="lazy">{% else %}{{ m.initials }}{% endif %}</div>
+        <h3>{{ m.name }}</h3>
+        <p class="role{% if not coord %} alt{% endif %}">{{ m.role }}</p>
+        <p>{{ m.bio }}</p>
+        {%- if m.contact %}
+        <div class="btn-row" style="justify-content:center;margin-top:auto">
+          <a class="btn btn-sm btn-ink" href="{{ m.contact }}" target="_blank" rel="noopener">Contact</a>
+          <a class="btn btn-sm btn-outline" href="keep-in-touch.html">Business card</a>
+        </div>
+        {%- else %}
+        <span class="tag" style="margin-top:auto">Internal Contact</span>
+        {%- endif %}
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

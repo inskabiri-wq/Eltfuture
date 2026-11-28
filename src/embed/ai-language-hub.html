@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AI Language HUB — Teacher Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   AI LANGUAGE HUB — FSM NAVY & GOLD PALETTE
+   Navy · Gold · Bronze · Ivory on Midnight Blue
+   ═══════════════════════════════════════════ */
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --sw:288px;
+  /* Backgrounds — deep navy with cool undertones */
+  --bg:#0a1420;
+  --bg-2:#0d1e33;
+  --surface:#13233c;
+  --surface-2:#17304f;
+  --surface-3:#1d3c5e;
+  /* Borders & dividers */
+  --border:rgba(212,180,131,.10);
+  --border-2:rgba(212,180,131,.18);
+  --border-hot:rgba(212,175,55,.35);
+  /* Brand */
+  --orange:#d4af37;
+  --orange-2:#e8c766;
+  --orange-soft:#f5e6b8;
+  --red:#1e3a8a;
+  --red-2:#142b63;
+  --rust:#8a6d1f;
+  --khaki:#c8a878;
+  --khaki-2:#d4b483;
+  --khaki-soft:#e8d5b0;
+  --khaki-deep:#8a7349;
+  /* Text */
+  --text:#f5ebd9;
+  --text-2:#d4c4a3;
+  --text-3:#9a8a6e;
+  --text-4:#5a4f3d;
+  /* Shadows */
+  --shadow-sm:0 2px 8px rgba(0,0,0,.4);
+  --shadow:0 8px 28px rgba(0,0,0,.5);
+  --glow-orange:0 0 0 1px rgba(212,175,55,.35),0 8px 28px rgba(212,175,55,.18);
+  --glow-red:0 0 0 1px rgba(30,58,138,.35),0 8px 28px rgba(30,58,138,.18);
+}
+
+html,body{height:100%}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow:hidden;
+  letter-spacing:-0.01em;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(200,168,120,.15);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:rgba(212,175,55,.4)}
+
+/* ═══ AURORA BACKGROUND ═══ */
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(80px,60px) scale(1.1)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-70px,-50px) scale(.95)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
+.aurora{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.aurora .bg-base{position:absolute;inset:0;background:var(--bg)}
+.aurora .blob{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform}
+.blob1{top:-15%;left:-10%;width:60vw;height:60vh;background:radial-gradient(ellipse,rgba(212,175,55,.28),transparent 70%);animation:drift1 26s ease-in-out infinite;opacity:.55}
+.blob2{bottom:-20%;right:-15%;width:55vw;height:55vh;background:radial-gradient(ellipse,rgba(30,58,138,.22),transparent 70%);animation:drift2 32s ease-in-out infinite;opacity:.45}
+.blob3{top:35%;right:20%;width:35vw;height:35vh;background:radial-gradient(ellipse,rgba(200,168,120,.18),transparent 70%);animation:drift3 28s ease-in-out infinite;opacity:.5}
+.noise{position:absolute;inset:0;opacity:.04;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ═══ LAYOUT ═══ */
+#layout{display:flex;height:100vh;position:relative}
+#main{flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden;position:relative;min-width:0}
+#ov-pane,#ct-pane{position:absolute;inset:0;overflow-y:auto}
+#ov-pane{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem}
+#ct-pane{padding:2.4rem 2.6rem;display:none}
+#ct-pane.show{display:block}
+#ov-pane.hide{display:none}
+
+/* ═══ SIDEBAR ═══ */
+#sb{
+  width:var(--sw);height:100vh;
+  background:linear-gradient(180deg,rgba(13,30,51,.98),rgba(10,20,32,.96));
+  backdrop-filter:blur(24px);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;flex-shrink:0;
+  position:relative;z-index:10;
+  transition:transform .3s ease;
+}
+.sb-head{padding:1.5rem 1.2rem 1rem;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem}
+.brand-icon{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--orange),var(--red));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 18px rgba(212,175,55,.4);
+  font-size:1.25rem;flex-shrink:0;
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-title{
+  font-family:'Fraunces',serif;font-weight:900;font-size:1.05rem;
+  background:linear-gradient(135deg,var(--orange-2),var(--khaki-2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:-.02em;
+}
+.brand-sub{font-size:.62rem;color:var(--text-3);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:.1rem}
+
+/* Search */
+.srch-wrap{position:relative;margin-top:1rem}
+.srch{
+  width:100%;background:rgba(0,0,0,.3);
+  border:1px solid var(--border-2);border-radius:10px;
+  padding:.6rem .9rem .6rem 2.3rem;
+  color:var(--text);font-family:inherit;font-size:.85rem;
+  outline:none;transition:all .2s;
+}
+.srch:focus{border-color:var(--orange);background:rgba(212,175,55,.06);box-shadow:0 0 0 3px rgba(212,175,55,.12)}
+.srch::placeholder{color:var(--text-4)}
+.srch-ic{position:absolute;left:.7rem;top:50%;transform:translateY(-50%);color:var(--text-4);pointer-events:none}
+.srch-kbd{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--text-4);padding:.1rem .3rem;border:1px solid var(--border-2);border-radius:4px;background:rgba(0,0,0,.3)}
+
+/* Section pills */
+.sec-pills{padding:.95rem 1.1rem .7rem;display:flex;flex-direction:column;gap:.4rem}
+.sec-btn{
+  width:100%;display:flex;align-items:center;gap:.7rem;
+  font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;
+  padding:.65rem .9rem;border-radius:10px;cursor:pointer;border:none;
+  transition:all .2s;text-align:left;
+}
+.sec-btn .sec-ic{font-size:1rem;line-height:1;flex-shrink:0}
+.sec-btn.on{
+  background:linear-gradient(135deg,var(--orange),var(--rust));
+  color:#fff;
+  box-shadow:0 4px 16px rgba(212,175,55,.35);
+}
+.sec-btn:not(.on){background:rgba(255,255,255,.02);color:var(--text-3);border:1px solid var(--border)}
+.sec-btn:not(.on):hover{background:rgba(212,175,55,.08);color:var(--text);border-color:var(--border-hot)}
+
+/* Category nav */
+.divider{height:1px;background:var(--border);margin:0 1.1rem}
+#catnav{flex:1;overflow-y:auto;padding:.7rem 0}
+.cat-btn{
+  width:100%;text-align:left;font-size:.85rem;font-weight:600;
+  padding:.55rem 1.2rem;background:none;color:var(--text-3);
+  cursor:pointer;border:none;border-left:3px solid transparent;
+  transition:all .15s;display:flex;align-items:center;gap:.55rem;
+}
+.cat-btn .cat-ic{font-size:.95rem;line-height:1}
+.cat-btn .cat-label{flex:1;letter-spacing:-.005em}
+.cat-btn.on{border-left-color:var(--orange);background:rgba(212,175,55,.08);color:var(--text)}
+.cat-btn:not(.on):hover{color:var(--text);background:rgba(212,175,55,.04);border-left-color:rgba(212,175,55,.3)}
+
+.cnt{font-size:.66rem;font-weight:800;background:rgba(200,168,120,.15);color:var(--khaki-2);padding:.1rem .42rem;border-radius:99px;flex-shrink:0}
+.cat-btn.on .cnt{background:rgba(212,175,55,.2);color:var(--orange-2)}
+
+/* Sidebar footer */
+.sb-foot{padding:.8rem 1.1rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.sb-stat{display:flex;align-items:center;gap:.45rem;font-size:.7rem;color:var(--text-3);font-weight:600}
+.sb-stat b{color:var(--orange-2);font-weight:800}
+.kbd-help{font-size:.65rem;color:var(--text-4);background:none;border:1px solid var(--border-2);border-radius:6px;padding:.25rem .5rem;cursor:pointer;font-family:inherit;transition:all .2s}
+.kbd-help:hover{color:var(--khaki-2);border-color:var(--khaki-deep)}
+
+/* ═══ MOBILE ═══ */
+@media(max-width:768px){
+  #sb{position:fixed;top:0;left:0;height:100vh;transform:translateX(-100%);z-index:50;width:280px}
+  #sb.open{transform:translateX(0)}
+  #ov-pane{padding-top:64px;padding-left:1rem;padding-right:1rem}
+  #ct-pane{padding:64px 1.2rem 1.5rem}
+}
+#mob-hdr{display:none;position:fixed;top:0;left:0;right:0;height:56px;background:rgba(10,20,32,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);align-items:center;justify-content:space-between;padding:0 1rem;z-index:40}
+@media(max-width:768px){#mob-hdr{display:flex}}
+#mob-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:45;backdrop-filter:blur(3px)}
+
+/* ═══ CARDS ═══ */
+.card{
+  background:linear-gradient(180deg,rgba(23,48,79,.55),rgba(19,35,60,.55));
+  border:1px solid var(--border);border-radius:14px;
+  transition:border-color .2s,transform .2s,box-shadow .2s,background .2s;
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;inset:0;border-radius:14px;pointer-events:none;
+  background:linear-gradient(135deg,transparent 60%,rgba(212,175,55,.04));
+  opacity:0;transition:opacity .25s;
+}
+.card:hover{
+  border-color:var(--border-hot);
+  transform:translateY(-3px);
+  box-shadow:0 12px 32px rgba(0,0,0,.4),0 0 0 1px rgba(212,175,55,.15);
+}
+.card:hover::before{opacity:1}
+
+/* Tool card extras */
+.card .tool-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.55rem;margin-bottom:.55rem}
+.card .tool-title{font-weight:800;color:var(--text);font-size:1.02rem;line-height:1.3;font-family:'Fraunces',serif;letter-spacing:-.01em}
+.card .tool-desc{color:var(--text-3);font-size:.85rem;line-height:1.6;margin-bottom:1rem}
+
+/* Tag pills */
+.tag{
+  display:inline-flex;align-items:center;gap:.3rem;
+  font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:.2rem .5rem;border-radius:99px;
+  border:1px solid var(--border-2);
+}
+.tag.level{background:rgba(200,168,120,.1);color:var(--khaki-2);border-color:rgba(200,168,120,.25)}
+.tag.skill{background:rgba(212,175,55,.1);color:var(--orange-2);border-color:rgba(212,175,55,.25)}
+.tag.type{background:rgba(30,58,138,.1);color:#8fb4e8;border-color:rgba(30,58,138,.25)}
+.tag-row{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.65rem}
+
+/* ═══ BUTTONS ═══ */
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  padding:.42rem .85rem;border-radius:8px;
+  cursor:pointer;transition:all .2s;font-family:inherit;
+  border:1px solid transparent;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--orange),var(--rust));
+  color:#fff;
+  box-shadow:0 4px 14px rgba(212,175,55,.28);
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(212,175,55,.42)}
+.btn-ghost{
+  background:rgba(212,180,131,.06);
+  color:var(--text-2);
+  border-color:var(--border-2);
+}
+.btn-ghost:hover{background:rgba(212,175,55,.12);color:var(--orange-2);border-color:var(--border-hot)}
+.btn-ghost.ok{background:rgba(34,197,94,.15);color:#86efac;border-color:rgba(34,197,94,.35)}
+.btn .ic{width:12px;height:12px;flex-shrink:0}
+
+/* Accordion */
+.acc-body{display:none}
+.acc-body.open{display:block}
+.chev{transition:transform .25s;color:var(--text-4)}
+.chev.open{transform:rotate(180deg);color:var(--orange-2)}
+
+/* Favorite star */
+.fav{background:none;border:none;cursor:pointer;color:var(--text-4);padding:.25rem;transition:all .15s;line-height:0;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}
+.fav svg{display:block}
+.fav.on{color:var(--orange-2)}
+.fav.on svg polygon{fill:currentColor;stroke:currentColor}
+.fav:hover{color:var(--orange);background:rgba(212,175,55,.08);transform:scale(1.1)}
+
+/* Code blocks */
+.code{
+  background:#060d18;
+  border:1px solid var(--border-2);border-radius:10px;
+  padding:1rem 1.15rem;
+  font-family:'JetBrains Mono',monospace;font-size:.76rem;line-height:1.78;
+  color:var(--text-2);white-space:pre-wrap;word-break:break-word;
+  position:relative;
+}
+.code .var{color:var(--orange-2);font-weight:500}
+.code .key{color:var(--khaki-2)}
+.code .lbl{color:#8fb4e8}
+
+/* URL truncation */
+.url-t{font-size:.7rem;color:var(--text-4);font-family:'JetBrains Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+
+/* ═══ TOAST ═══ */
+#toast{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;
+  background:linear-gradient(135deg,var(--orange),var(--red));
+  color:#fff;font-weight:700;font-size:.84rem;
+  padding:.7rem 1.15rem;border-radius:12px;
+  box-shadow:0 10px 30px rgba(212,175,55,.45);
+  display:flex;align-items:center;gap:.5rem;
+  transform:translateY(80px);opacity:0;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;
+}
+#toast.show{transform:translateY(0);opacity:1}
+
+/* ═══ HEADER (content) ═══ */
+.ct-hdr{margin-bottom:1.9rem}
+.ct-hdr .crumbs{display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:var(--text-4);font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.65rem}
+.ct-hdr .crumbs .sep{color:var(--text-4);opacity:.5}
+.ct-hdr .crumbs .cur{color:var(--orange-2)}
+.ct-hdr h2{font-family:'Fraunces',serif;font-size:1.85rem;font-weight:900;color:var(--text);margin-bottom:.45rem;letter-spacing:-.02em;line-height:1.15}
+.ct-hdr p{color:var(--text-3);font-size:.94rem;line-height:1.65;max-width:65ch}
+
+/* ═══ GRIDS ═══ */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
+.stack{display:flex;flex-direction:column;gap:.6rem}
+
+/* ═══ GRADIENT TEXT ═══ */
+.gt{background:linear-gradient(135deg,var(--orange-2),var(--khaki-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gt-warm{background:linear-gradient(135deg,var(--orange),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fu .35s cubic-bezier(.16,1,.3,1) both}
+.d1{animation-delay:.03s}.d2{animation-delay:.06s}.d3{animation-delay:.09s}.d4{animation-delay:.12s}.d5{animation-delay:.15s}.d6{animation-delay:.18s}
+
+/* ═══ OVERVIEW HERO ═══ */
+.hero-icon{
+  width:118px;height:118px;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 30% 30%,rgba(212,175,55,.16),rgba(30,58,138,.06) 70%);
+  border-radius:50%;border:1px solid rgba(212,175,55,.28);
+  margin-bottom:1.7rem;flex-shrink:0;
+  box-shadow:inset 0 0 50px rgba(212,175,55,.08),0 12px 40px rgba(212,175,55,.14);
+}
+.hero-icon span{
+  font-family:'Fraunces',serif;font-weight:900;font-size:4.6rem;line-height:1;
+  letter-spacing:-.04em;
+  background:linear-gradient(135deg,var(--orange),var(--khaki-2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-title{font-family:'Fraunces',serif;font-size:2.7rem;font-weight:900;margin-bottom:1rem;line-height:1.1;letter-spacing:-.03em;text-align:center}
+.hero-desc{color:var(--text-2);font-size:1.05rem;line-height:1.75;max-width:520px;margin-bottom:1.25rem;text-align:center}
+
+/* Stats strip */
+.stats-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;width:100%;max-width:520px;margin-bottom:1.5rem}
+.stat-cell{
+  background:rgba(19,35,60,.6);
+  border:1px solid var(--border);border-radius:11px;
+  padding:.85rem .9rem;text-align:center;
+  transition:all .2s;
+}
+.stat-cell:hover{border-color:var(--border-hot);transform:translateY(-2px)}
+.stat-num{font-family:'Fraunces',serif;font-weight:900;font-size:1.6rem;background:linear-gradient(135deg,var(--orange),var(--khaki-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.stat-lbl{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-top:.3rem}
+
+/* Hint chip */
+.hint{display:inline-flex;align-items:center;gap:.45rem;color:var(--text-3);font-size:.78rem;padding:.5rem .9rem;background:rgba(212,180,131,.06);border:1px solid var(--border-2);border-radius:99px}
+.hint kbd{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--khaki-2);padding:.08rem .35rem;border:1px solid var(--border-2);border-radius:4px;background:rgba(0,0,0,.3)}
+
+/* RICCE card */
+.ricce-card{margin-top:2.3rem;padding-top:1.7rem;border-top:1px solid var(--border);width:100%;max-width:560px}
+.ricce-letter{
+  font-family:'Fraunces',serif;font-size:.7rem;font-weight:900;
+  padding:.18rem .48rem;background:linear-gradient(135deg,var(--orange),var(--red));
+  color:#fff;border-radius:5px;flex-shrink:0;line-height:1.2;
+}
+.ricce-row{display:flex;align-items:center;gap:.6rem;padding:.55rem .8rem;background:rgba(212,175,55,.05);border-radius:8px;border:1px solid rgba(212,175,55,.1);transition:all .2s}
+.ricce-row:hover{border-color:var(--border-hot);background:rgba(212,175,55,.08)}
+
+/* Modal */
+.modal-bd{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:100;display:none;align-items:center;justify-content:center;padding:1rem;animation:fu .2s ease both}
+.modal-bd.open{display:flex}
+.modal{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--border-2);border-radius:16px;max-width:540px;width:100%;max-height:80vh;overflow-y:auto;box-shadow:var(--shadow)}
+.modal-hd{padding:1.2rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-hd h3{font-family:'Fraunces',serif;font-size:1.15rem;color:var(--text);font-weight:800}
+.modal-close{background:none;border:none;color:var(--text-3);cursor:pointer;font-size:1.5rem;line-height:1;padding:.2rem .4rem;border-radius:6px}
+.modal-close:hover{background:rgba(30,58,138,.15);color:var(--red)}
+.modal-bd-content{padding:1.2rem 1.4rem}
+.kbd-row{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px dashed var(--border)}
+.kbd-row:last-child{border-bottom:none}
+.kbd-row .desc{color:var(--text-2);font-size:.86rem}
+.kbd-row .keys{display:flex;gap:.3rem}
+.kbd-row kbd{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--khaki-2);padding:.2rem .45rem;border:1px solid var(--border-2);border-radius:5px;background:rgba(0,0,0,.4);font-weight:600}
+
+/* Favorites pill button on header */
+.fav-section-btn{
+  width:100%;display:flex;align-items:center;gap:.7rem;
+  font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;
+  padding:.6rem .9rem;border-radius:10px;cursor:pointer;border:none;
+  background:rgba(30,58,138,.08);color:#8fb4e8;border:1px solid rgba(30,58,138,.2);
+  transition:all .2s;margin-top:.4rem;
+}
+.fav-section-btn:hover{background:rgba(30,58,138,.15);border-color:rgba(30,58,138,.4)}
+.fav-section-btn.on{background:linear-gradient(135deg,var(--red),var(--rust));color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(30,58,138,.3)}
+
+/* Empty state */
+.empty{padding:3rem 1.5rem;text-align:center;color:var(--text-4)}
+.empty-ic{display:inline-flex;color:var(--text-4);margin-bottom:.85rem;opacity:.7}
+.empty-t{color:var(--text-3);font-size:.95rem;font-weight:600;margin-bottom:.3rem}
+.empty-d{color:var(--text-4);font-size:.82rem}
+</style>
+</head>
+<body>
+
+<!-- ═══ AURORA BACKGROUND ═══ -->
+<div class="aurora">
+  <div class="bg-base"></div>
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="noise"></div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div id="toast">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-msg">Copied!</span>
+</div>
+
+<!-- ═══ MOBILE HEADER ═══ -->
+<div id="mob-ov" onclick="closeMobile()"></div>
+<header id="mob-hdr">
+  <div style="display:flex;align-items:center;gap:.55rem">
+    <span class="gt" style="font-family:'Fraunces',serif;font-size:.95rem;font-weight:900">Language HUB</span>
+  </div>
+  <button onclick="toggleMobile()" style="background:none;border:none;cursor:pointer;color:var(--khaki-2);padding:.4rem">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</header>
+
+<!-- ═══ KEYBOARD SHORTCUTS MODAL ═══ -->
+<div id="kbd-modal" class="modal-bd" onclick="if(event.target===this)closeKbd()">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3>Keyboard Shortcuts</h3>
+      <button class="modal-close" onclick="closeKbd()">×</button>
+    </div>
+    <div class="modal-bd-content">
+      <div class="kbd-row"><span class="desc">Focus search</span><div class="keys"><kbd>/</kbd></div></div>
+      <div class="kbd-row"><span class="desc">Toggle Toolkits</span><div class="keys"><kbd>1</kbd></div></div>
+      <div class="kbd-row"><span class="desc">Toggle Prompt Bank</span><div class="keys"><kbd>2</kbd></div></div>
+      <div class="kbd-row"><span class="desc">Toggle Artifacts</span><div class="keys"><kbd>3</kbd></div></div>
+      <div class="kbd-row"><span class="desc">Show Favorites</span><div class="keys"><kbd>F</kbd></div></div>
+      <div class="kbd-row"><span class="desc">Show this menu</span><div class="keys"><kbd>?</kbd></div></div>
+      <div class="kbd-row"><span class="desc">Clear / Close</span><div class="keys"><kbd>Esc</kbd></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside id="sb">
+    <div class="sb-head">
+      <div class="brand">
+        <div class="brand-text">
+          <span class="brand-title">Language HUB</span>
+          <span class="brand-sub">Teacher Command Center</span>
+        </div>
+      </div>
+      <div class="srch-wrap">
+        <svg class="srch-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input id="srch" class="srch" type="text" placeholder="Search across hub…" autocomplete="off" oninput="onSearch(this.value)">
+        <span class="srch-kbd">/</span>
+      </div>
+    </div>
+
+    <div class="sec-pills">
+      <button class="sec-btn on" data-sec="toolkits" onclick="setSection('toolkits')">
+        Toolkits
+      </button>
+      <button class="sec-btn" data-sec="prompts" onclick="setSection('prompts')">
+        Prompt Bank
+      </button>
+      <button class="sec-btn" data-sec="artifacts" onclick="setSection('artifacts')">
+        Artifacts
+      </button>
+      <button id="fav-btn" class="fav-section-btn" onclick="toggleFavView()">
+        Favorites <span id="fav-cnt" class="cnt" style="margin-left:auto;background:rgba(0,0,0,.3);color:inherit">0</span>
+      </button>
+    </div>
+
+    <div class="divider"></div>
+    <nav id="catnav"></nav>
+
+    <div class="sb-foot">
+      <div class="sb-stat">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <span><b id="total-cnt">0</b> resources</span>
+      </div>
+      <button class="kbd-help" onclick="openKbd()">Shortcuts</button>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN ═══ -->
+  <main id="main">
+    <div id="ov-pane"></div>
+    <div id="ct-pane"></div>
+  </main>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   STATE & STORAGE
+   ═══════════════════════════════════════════ */
+const ST={};let SI=0;
+function store(t){const k='_'+(++SI);ST[k]=t;return k;}
+function get(k){return ST[k]||'';}
+
+let SEC='toolkits',CAT='overview',Q='',VIEW='normal'; // VIEW: 'normal' | 'favorites'
+let FAVS=new Set();
+try{FAVS=new Set(JSON.parse(localStorage.getItem('hub_favs_v2')||'[]'));}catch(e){}
+function saveFavs(){try{localStorage.setItem('hub_favs_v2',JSON.stringify([...FAVS]));}catch(e){}}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION CONFIG
+   ═══════════════════════════════════════════ */
+const NAV={
+  toolkits:[
+    {k:'overview',l:'Overview'},
+    {k:'pronunciation',l:'Pronunciation'},
+    {k:'vocabulary',l:'Vocabulary'},
+    {k:'writing',l:'Writing'},
+    {k:'lesson-planning',l:'Lesson Planning'},
+    {k:'presentation',l:'Presentation'},
+    {k:'reading',l:'Reading'},
+    {k:'speaking',l:'Speaking'},
+    {k:'listening',l:'Listening'},
+    {k:'grammar',l:'Grammar'}
+  ],
+  prompts:[
+    {k:'overview',l:'Overview'},
+    {k:'grammar',l:'Grammar'},
+    {k:'vocabulary',l:'Vocabulary'},
+    {k:'writing',l:'Writing'},
+    {k:'reading',l:'Reading'},
+    {k:'speaking',l:'Speaking'},
+    {k:'listening',l:'Listening'},
+    {k:'pronunciation',l:'Pronunciation'},
+    {k:'lesson-plans',l:'Lesson Plans'},
+    {k:'exam-prep',l:'Exam Prep'}
+  ],
+  artifacts:[
+    {k:'overview',l:'Overview'},
+    {k:'templates',l:'Lesson Templates'},
+    {k:'worksheets',l:'Worksheets'},
+    {k:'activities',l:'Activities'},
+    {k:'speaking',l:'Speaking Activities'},
+    {k:'materials',l:'Teaching Materials'},
+    {k:'digital',l:'Digital Resources'},
+    {k:'games',l:'Games & Warmers'}
+  ]
+};
+
+/* ═══ SVG ICON LIBRARY ═══ */
+const ICONS={
+  star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  starFill:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>',
+  empty:'<circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/>',
+  bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  chevron:'<polyline points="6 9 12 15 18 9"/>'
+};
+function ico(n,size,extra){const s=size||14;const sw=extra||'stroke-width="1.75"';return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" ${sw} stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</svg>`;}
+
+/* ═══════════════════════════════════════════
+   TOOLKITS — 10+ vetted resources per category
+   ═══════════════════════════════════════════ */
+const TOOLS={
+  pronunciation:{t:'Pronunciation Tools',d:'AI-coached articulation, IPA visualization, accent training, and shadowing apps.',items:[
+    {n:'ELSA Speak',d:'AI pronunciation coach with phoneme-level feedback and adaptive lessons',u:'https://elsaspeak.com',tags:['AI','Mobile']},
+    {n:'BoldVoice',d:'Hollywood-coach accent training with daily shadowing drills',u:'https://boldvoice.com',tags:['Accent','AI']},
+    {n:'YouGlish',d:'Hear any word pronounced naturally inside thousands of YouTube clips',u:'https://youglish.com',tags:['Free','Authentic']},
+    {n:'Forvo',d:'Largest crowdsourced pronunciation dictionary across 450+ languages',u:'https://forvo.com',tags:['Free','Crowd']},
+    {n:'Speechling',d:'Free pronunciation coaching with feedback from native speakers',u:'https://speechling.com',tags:['Free','Coaching']},
+    {n:'Howjsay',d:'Quick one-tap audio pronunciations for English words and names',u:'https://howjsay.com',tags:['Free','Quick']},
+    {n:'Sounds: Pronunciation App',d:'Macmillan IPA chart with practice, recording and self-correction',u:'https://www.macmillaneducation.com/uk/sounds/',tags:['IPA','Macmillan']},
+    {n:'Cambridge Dictionary',d:'Authoritative British & American audio pronunciations with phonemics',u:'https://dictionary.cambridge.org',tags:['Free','Trusted']},
+    {n:'Interactive IPA Chart',d:'Click any IPA symbol to hear the exact sound produced',u:'https://www.ipachart.com',tags:['IPA','Free']},
+    {n:'Speak (AI tutor)',d:'AI conversation tutor with real-time pronunciation correction',u:'https://www.speak.com',tags:['AI','Conversation']},
+    {n:'Drops Pronounce',d:'Bite-sized pronunciation practice across 40+ world languages',u:'https://languagedrops.com',tags:['Mobile','Bite-sized']},
+    {n:'Sanako Pronounce',d:'Classroom-grade pronunciation practice with waveform comparison',u:'https://sanako.com/pronounce',tags:['Classroom','Pro']}
+  ]},
+
+  vocabulary:{t:'Vocabulary Building',d:'Spaced repetition, contextual learning, collocations and academic-word lists.',items:[
+    {n:'Anki',d:'Open-source spaced-repetition flashcards — the gold standard for long-term retention',u:'https://apps.ankiweb.net',tags:['SRS','Free','Open']},
+    {n:'Quizlet',d:'Interactive flashcards, games and AI-generated study sets',u:'https://quizlet.com',tags:['Flashcards','Games']},
+    {n:'Memrise',d:'Native-speaker video clips paired with adaptive memory science',u:'https://memrise.com',tags:['Video','SRS']},
+    {n:'Vocabulary.com',d:'Adaptive vocab teaching with clever definitions and progress tracking',u:'https://vocabulary.com',tags:['Adaptive','English']},
+    {n:'WordUp',d:'Learns the 20K most useful words you actually do not know',u:'https://wordupapp.co',tags:['Adaptive','Mobile']},
+    {n:'Lingvist',d:'AI-curated decks targeting the 5,000 highest-frequency words first',u:'https://lingvist.com',tags:['AI','Frequency']},
+    {n:'Reverso Context',d:'Real bilingual example sentences from books, films and articles',u:'https://context.reverso.net',tags:['Free','Examples']},
+    {n:'Linguee',d:'Side-by-side translations from professionally translated texts',u:'https://linguee.com',tags:['Free','Translation']},
+    {n:'WordHippo',d:'Synonyms, antonyms, rhymes and word forms in one place',u:'https://wordhippo.com',tags:['Free','Reference']},
+    {n:'Twee',d:'AI lesson tool for teacher-curated vocabulary sets and exercises',u:'https://twee.com',tags:['AI','Teacher']},
+    {n:'Cathoven',d:'CEFR-graded text simplifier with vocabulary analysis',u:'https://cathoven.com',tags:['CEFR','Analysis']},
+    {n:'Drops',d:'Visual mnemonic flashcards across 50+ languages',u:'https://languagedrops.com',tags:['Visual','Mobile']}
+  ]},
+
+  writing:{t:'Writing Enhancement',d:'AI assistants, style checkers, paraphrasers and editing tools for every level.',items:[
+    {n:'ChatGPT',d:'Versatile AI writing partner for drafting, feedback and revision',u:'https://chat.openai.com',tags:['AI','Versatile']},
+    {n:'Claude',d:'Anthropic AI assistant excellent for nuanced writing feedback',u:'https://claude.ai',tags:['AI','Long-form']},
+    {n:'Grammarly',d:'AI grammar, clarity and tone editor with browser integration',u:'https://grammarly.com',tags:['Editor','Tone']},
+    {n:'ProWritingAid',d:'In-depth style, structure and readability reports for writers',u:'https://prowritingaid.com',tags:['Editor','Style']},
+    {n:'Hemingway Editor',d:'Flags complex sentences and passive voice for clearer writing',u:'https://hemingwayapp.com',tags:['Free','Clarity']},
+    {n:'QuillBot',d:'Paraphraser, summarizer and citation generator in one suite',u:'https://quillbot.com',tags:['Paraphrase','AI']},
+    {n:'DeepL Write',d:'AI rewriter from DeepL with fluency, formality and tone controls',u:'https://deepl.com/write',tags:['AI','Tone']},
+    {n:'Wordtune',d:'Sentence rewriter with formality, length and casual tone modes',u:'https://wordtune.com',tags:['AI','Rewriter']},
+    {n:'Ludwig.guru',d:'Search authentic sentence examples to verify English phrasing',u:'https://ludwig.guru',tags:['Examples','Free']},
+    {n:'Diffit',d:'Differentiated reading and writing materials at any reading level',u:'https://diffit.me',tags:['Teacher','Differentiation']},
+    {n:'Linguix',d:'Real-time grammar, spelling and style checker for the web',u:'https://linguix.com',tags:['Editor','Browser']},
+    {n:'Notion AI',d:'In-document AI for outlining, summarizing and rewriting',u:'https://notion.so',tags:['AI','Workspace']}
+  ]},
+
+  'lesson-planning':{t:'Lesson Planning',d:'AI lesson generators, slide builders, activity engines and curriculum tools.',items:[
+    {n:'MagicSchool AI',d:'70+ teacher-built AI tools for plans, rubrics, IEPs and parent emails',u:'https://magicschool.ai',tags:['Teacher','Free']},
+    {n:'Eduaide.AI',d:'AI assistant for activities, assessments and full lesson plans',u:'https://eduaide.ai',tags:['Teacher','AI']},
+    {n:'Brisk Teaching',d:'Chrome-based AI co-pilot — works on top of Google Docs',u:'https://briskteaching.com',tags:['Chrome','AI']},
+    {n:'Curipod',d:'AI-generated interactive lessons with polls, word clouds and drawing',u:'https://curipod.com',tags:['Interactive','AI']},
+    {n:'Twee',d:'TEFL-focused AI tool that generates exercises in 60 seconds',u:'https://twee.com',tags:['TEFL','AI']},
+    {n:'Education Copilot',d:'AI-generated lesson plans, handouts and writing prompts',u:'https://educationcopilot.com',tags:['Teacher','AI']},
+    {n:'SchoolAI',d:'AI tutors and analytics for safe classroom-grade student interaction',u:'https://schoolai.com',tags:['Safe','Analytics']},
+    {n:'Diffit',d:'Get differentiated materials in seconds from any text or topic',u:'https://diffit.me',tags:['Differentiation']},
+    {n:'Nearpod',d:'Interactive slides with quizzes, polls, and student-paced lessons',u:'https://nearpod.com',tags:['Interactive']},
+    {n:'Padlet',d:'Digital collaboration boards for collecting ideas and resources',u:'https://padlet.com',tags:['Collaboration']},
+    {n:'Book Widgets',d:'40+ interactive exercise templates that auto-grade',u:'https://www.bookwidgets.com',tags:['Interactive']},
+    {n:'TeacherMatic',d:'AI generators built specifically for UK teachers',u:'https://teachermatic.com',tags:['AI','UK']}
+  ]},
+
+  presentation:{t:'Presentation & Visuals',d:'Slide builders, infographic makers and interactive content platforms.',items:[
+    {n:'Gamma',d:'AI builds polished, on-brand decks from a single prompt',u:'https://gamma.app',tags:['AI','Decks']},
+    {n:'Canva',d:'Drag-and-drop design suite with thousands of slide templates',u:'https://canva.com',tags:['Design','Versatile']},
+    {n:'Tome',d:'AI storyteller that generates narrative slide presentations',u:'https://tome.app',tags:['AI','Narrative']},
+    {n:'Beautiful.ai',d:'Smart slide templates that auto-format as you type',u:'https://beautiful.ai',tags:['Design','Smart']},
+    {n:'Genially',d:'Interactive presentations, infographics and gamified learning',u:'https://genially.com',tags:['Interactive']},
+    {n:'Prezi',d:'Non-linear zooming presentations that grab attention',u:'https://prezi.com',tags:['Non-linear']},
+    {n:'Mentimeter',d:'Live audience polls, quizzes and word clouds inside slides',u:'https://mentimeter.com',tags:['Interactive','Polls']},
+    {n:'Pitch',d:'Collaborative presentation tool built for fast-moving teams',u:'https://pitch.com',tags:['Collab']},
+    {n:'Slidesgo',d:'Free editable Google Slides and PowerPoint templates',u:'https://slidesgo.com',tags:['Templates','Free']},
+    {n:'H5P',d:'Open-source interactive HTML5 content for any LMS',u:'https://h5p.org',tags:['Open','LMS']},
+    {n:'Curipod',d:'AI-generated interactive lessons in slide form',u:'https://curipod.com',tags:['Interactive','AI']},
+    {n:'Visme',d:'Infographic, presentation and visual storytelling platform',u:'https://visme.co',tags:['Infographic']}
+  ]},
+
+  reading:{t:'Reading Comprehension',d:'Adaptive texts, graded readers, news for learners and annotation tools.',items:[
+    {n:'Diffit',d:'Generates differentiated reading sets at any CEFR level instantly',u:'https://diffit.me',tags:['CEFR','AI']},
+    {n:'CommonLit',d:'Free library of high-quality passages with comprehension questions',u:'https://commonlit.org',tags:['Free','Library']},
+    {n:'Newsela',d:'Daily news rewritten at five different reading levels',u:'https://newsela.com',tags:['News','Differentiation']},
+    {n:'ReadTheory',d:'Adaptive reading comprehension that adjusts to each learner',u:'https://readtheory.org',tags:['Adaptive','Free']},
+    {n:'LingQ',d:'Read authentic content while building a personal vocabulary store',u:'https://lingq.com',tags:['Authentic','SRS']},
+    {n:'Readlang',d:'Click-to-translate web reader with auto-flashcard creation',u:'https://readlang.com',tags:['Browser','SRS']},
+    {n:'News in Levels',d:'Same news story written at 3 simplified English levels',u:'https://newsinlevels.com',tags:['Free','News']},
+    {n:'Breaking News English',d:'Full lessons around current news with worksheets included',u:'https://breakingnewsenglish.com',tags:['Free','Lessons']},
+    {n:'Engoo Daily News',d:'Daily news articles graded across 10 difficulty levels',u:'https://engoo.com/app/daily-news',tags:['Free','News']},
+    {n:'Beelinguapp',d:'Side-by-side bilingual books and stories with audio',u:'https://beelinguapp.com',tags:['Bilingual','Audio']},
+    {n:'ReadWorks',d:'K-12 reading passages and units aligned to learning standards',u:'https://readworks.org',tags:['K-12','Free']},
+    {n:'The Fable Cottage',d:'Beautifully narrated graded fairy tales for adult learners',u:'https://thefablecottage.com',tags:['Stories','Audio']}
+  ]},
+
+  speaking:{t:'Speaking Practice',d:'AI conversation partners, tutor marketplaces and fluency builders.',items:[
+    {n:'Call Annie',d:'Lifelike AI phone-call partner for natural conversation practice',u:'https://callannie.ai',tags:['AI','Voice']},
+    {n:'Speak (AI Tutor)',d:'AI tutor that runs full role-plays and corrects pronunciation',u:'https://speak.com',tags:['AI','Role-play']},
+    {n:'Talkpal',d:'AI language tutor with realistic voice across 50+ languages',u:'https://talkpal.ai',tags:['AI','Multilingual']},
+    {n:'Loora',d:'AI English tutor specialized in workplace and IELTS speaking',u:'https://loora.ai',tags:['AI','IELTS']},
+    {n:'Flow Speak',d:'Conversational AI focused on fluency-building drills',u:'https://flowspeak.io',tags:['AI','Fluency']},
+    {n:'SmallTalk2me',d:'AI speaking exam simulator with detailed CEFR feedback',u:'https://smalltalk2.me',tags:['AI','CEFR']},
+    {n:'Speeko',d:'AI speech coach for confidence, clarity and pacing',u:'https://speeko.co',tags:['AI','Confidence']},
+    {n:'italki',d:'Marketplace of 30,000+ language tutors for 1-on-1 lessons',u:'https://italki.com',tags:['Tutors','Marketplace']},
+    {n:'Preply',d:'On-demand language tutors with flexible scheduling',u:'https://preply.com',tags:['Tutors','Marketplace']},
+    {n:'Cambly',d:'Instant conversation practice with native English speakers',u:'https://cambly.com',tags:['Native','Conversation']},
+    {n:'Tandem',d:'Language-exchange community with text, audio and video chat',u:'https://tandem.net',tags:['Exchange','Free']},
+    {n:'HelloTalk',d:'Largest language-exchange community with translation tools',u:'https://hellotalk.com',tags:['Exchange','Community']}
+  ]},
+
+  listening:{t:'Listening Skills',d:'Podcasts, video libraries, TTS tools and graded audio resources.',items:[
+    {n:'BBC Learning English',d:'Curated podcasts, news drills and idiom episodes for every level',u:'https://bbc.co.uk/learningenglish',tags:['Free','BBC']},
+    {n:'VOA Learning English',d:'Slow-spoken news and stories with transcripts and quizzes',u:'https://learningenglish.voanews.com',tags:['Free','News']},
+    {n:'TED Talks',d:'Authentic talks with subtitles in 100+ languages and transcripts',u:'https://ted.com/talks',tags:['Authentic','Free']},
+    {n:'FluentU',d:'Real-world videos with interactive captions and vocabulary',u:'https://fluentu.com',tags:['Video','SRS']},
+    {n:'ESL Pod',d:'Long-running ESL podcast with explanations and study guides',u:'https://eslpod.com',tags:['Podcast','ESL']},
+    {n:'ElevenLabs',d:'Studio-grade AI voice generation for custom listening tracks',u:'https://elevenlabs.io',tags:['AI','TTS']},
+    {n:'Speechify',d:'Premium text-to-speech for converting any text into audio',u:'https://speechify.com',tags:['TTS','Mobile']},
+    {n:'LyricsTraining',d:'Karaoke-style gapped lyrics to train ear at any level',u:'https://lyricstraining.com',tags:['Music','Free']},
+    {n:'Podcast Addict',d:'Discover and play podcasts with speed and subtitle controls',u:'https://podcastaddict.com',tags:['Player','Free']},
+    {n:'Coffee Break Languages',d:'Bite-sized graded podcast series across many languages',u:'https://coffeebreaklanguages.com',tags:['Podcast','Graded']},
+    {n:'NPR Up First',d:'10-minute daily English news for advanced listening practice',u:'https://npr.org/podcasts/510318/up-first',tags:['Free','News']},
+    {n:'YouTube + LingQ',d:'Pair authentic videos with click-to-translate vocab capture',u:'https://lingq.com',tags:['Authentic','SRS']}
+  ]},
+
+  grammar:{t:'Grammar Tools',d:'Reference sites, interactive drills, and AI checkers focused on grammar.',items:[
+    {n:'Grammarly',d:'AI grammar and clarity checker with explanations',u:'https://grammarly.com',tags:['AI','Editor']},
+    {n:'British Council LearnEnglish',d:'Free graded grammar lessons with interactive exercises',u:'https://learnenglish.britishcouncil.org/grammar',tags:['Free','BC']},
+    {n:'Perfect English Grammar',d:'Clear rules and printable exercise sheets for every tense',u:'https://perfect-english-grammar.com',tags:['Free','Drills']},
+    {n:'Cambridge Grammar in Use',d:'Companion site for the bestselling Murphy grammar series',u:'https://www.cambridge.org/grammar',tags:['Reference','Trusted']},
+    {n:'English Grammar Online',d:'Comprehensive grammar reference with quizzes',u:'https://ego4u.com',tags:['Free','Reference']},
+    {n:'Agendaweb',d:'Thousands of free grammar exercises by topic and level',u:'https://agendaweb.org',tags:['Free','Drills']},
+    {n:'LanguageTool',d:'Open-source grammar checker for 30+ languages',u:'https://languagetool.org',tags:['Free','Open']},
+    {n:'Grammar Bytes!',d:'Animated, witty grammar handouts and exercises',u:'https://chompchomp.com',tags:['Free','Fun']},
+    {n:'Oxford Online Practice',d:'Skills and grammar practice tied to Oxford coursebooks',u:'https://oxfordonlinepractice.com',tags:['Oxford','Coursebook']},
+    {n:'Khan Academy Grammar',d:'Free video lessons and exercises on English grammar',u:'https://khanacademy.org/humanities/grammar',tags:['Free','Video']},
+    {n:'ESL Lab',d:'Quizzes, drills and listening grammar checks',u:'https://esl-lab.com',tags:['Free','Quiz']},
+    {n:'Ginger Software',d:'Grammar checker, translator and sentence rephraser',u:'https://gingersoftware.com',tags:['Editor']}
+  ]}
+};
+
+/* ═══════════════════════════════════════════
+   PROMPT BANK — Production-quality AI prompts
+   Each prompt uses RICCE structure or modern equivalents
+   ═══════════════════════════════════════════ */
+const PROMPTS={
+  grammar:{t:'Grammar Prompts',d:'Targeted AI prompts that explain, drill and diagnose grammar in context.',items:[
+    {n:'Grammar Explainer (Plain English)',level:'Any',c:'Role: You are an expert language teacher who explains grammar clearly without jargon.\n\nTask: Explain [GRAMMAR POINT] for a [CEFR LEVEL] learner whose first language is [L1].\n\nFormat:\n1. One-sentence rule\n2. Visual time-line or comparison table\n3. Three clear example sentences (everyday context)\n4. Common L1-interference mistakes for [L1] speakers\n5. Mini self-check (3 fill-in-the-blanks with answer key)\n\nKeep total length under 250 words. Use bold for the rule and italics for any technical term.'},
+    {n:'Error Correction with Why',level:'Any',c:'Role: An ELT examiner who marks student writing.\n\nInput sentence(s):\n"""\n[PASTE STUDENT SENTENCE(S)]\n"""\n\nDo the following:\n1. Mark each error with a code (G = grammar, V = vocabulary, WO = word order, SP = spelling, P = punctuation).\n2. Show the corrected version using the same words where possible.\n3. Explain each correction in one short sentence the student can understand.\n4. Identify the single most important pattern to study and link it to one practice activity.'},
+    {n:'Grammar in Context Hunt',level:'B1-C1',c:'Role: A discovery-based grammar coach using the Test-Teach-Test method.\n\nGenerate a 180-word authentic-style text (genre: [GENRE]) that naturally contains 6+ examples of [GRAMMAR POINT].\n\nAfter the text:\n• Underline the target language\n• Ask 3 guided-discovery questions that nudge the student to notice the form, meaning and use\n• Provide answer key with explanations\n• End with one 50-word writing task that forces re-use of the structure.'},
+    {n:'Comparative Grammar Bridge',level:'A2+',c:'Role: A contrastive-linguistics tutor.\n\nCompare how [GRAMMAR CONCEPT] works in English vs [L1].\n\nProduce:\n1. A two-column side-by-side table with 5 parallel example sentences\n2. Three specific transfer errors [L1] speakers usually make\n3. A short mnemonic or rule-of-thumb to avoid each error\n4. Final tip in one sentence the student can write in their notebook.'},
+    {n:'Adaptive Grammar Quiz Generator',level:'Any',c:'Role: An assessment writer.\n\nCreate a 12-item diagnostic quiz on [GRAMMAR POINT] for [CEFR LEVEL] learners.\n\nMix:\n• 4 multiple choice (4 options each, one correct)\n• 4 sentence completion\n• 2 error spotting\n• 2 short transformation (e.g. rewrite using…)\n\nFor each item:\n– Clear instructions\n– Answer key\n– One-line explanation citing the rule\n\nEnd with a band-style result key (e.g. 0-4 = needs review, 5-8 = consolidating, 9-12 = mastered).'},
+    {n:'Verb Conjugation Drill Pack',level:'A1-B1',c:'Role: A grammar drill designer.\n\nCreate a 3-part conjugation drill for the verb [VERB] in [TENSE].\n\nPart A – Mechanical: 8 cued conjugation prompts (e.g. "She / not / arrive / yet").\nPart B – Meaningful: 6 personalised sentence stems for students to complete about themselves.\nPart C – Communicative: 3 short conversation questions using the tense.\n\nEnd with a self-check rubric the student can use to grade their own answers.'},
+    {n:'Sentence Transformation Coach',level:'B1+',c:'Role: A Cambridge-style examiner.\n\nGenerate 10 key-word sentence transformations testing [GRAMMAR/LEXIS TARGET] at [CEFR LEVEL].\n\nFormat each item like:\n• Original sentence\n• Key word (in CAPS, must use unchanged)\n• Gap sentence (2-5 words missing)\n\nProvide an answer key on a separate line block at the end with a one-line rationale per item.'},
+    {n:'Grammar Mistake Doctor',level:'Any',c:'Role: A patient grammar tutor.\n\nThe student wrote this paragraph:\n"""\n[PASTE PARAGRAPH]\n"""\n\n1. List the top 3 recurring grammar errors (not every minor slip).\n2. For each: show two example sentences from the paragraph, the rule being broken, and one targeted micro-exercise to fix it.\n3. Finish with a 1-week practice plan (5–10 min/day) that fixes those exact errors.'},
+    {n:'Conditional Sentence Architect',level:'B1-C2',c:'Role: A grammar materials writer.\n\nDesign a 1-page lesson on [Zero / First / Second / Third / Mixed] conditionals.\n\nInclude:\n• Form box (clear formula with colours referenced)\n• 6 model sentences in a chatty context (e.g. travel, friendships, AI)\n• Concept-check questions (CCQs) for each form\n• 8 controlled practice items\n• 1 freer practice speaking question for pair work\n• Answer key.'},
+    {n:'Tense Time-line Visualiser',level:'A1-C1',c:'Role: A visual grammar explainer.\n\nFor [TENSE], produce an ASCII time-line that shows the moment of speaking (NOW), the event time, and any reference points.\n\nThen:\n• Write 4 example sentences mapped to the timeline\n• Compare the tense to one easily-confused tense ([CONTRASTIVE TENSE]) with a second timeline\n• End with 5 quick true/false statements about WHEN the action happens (with key).'},
+    {n:'Common Mistakes Catalogue',level:'Any',c:'Role: A corpus-informed grammar advisor.\n\nList the 10 most common errors [CEFR LEVEL] [L1] speakers make with [GRAMMAR AREA].\n\nFor each: incorrect form ✗ → correct form ✓ → one-line reason → memory cue.\n\nFormat as a printable two-column table the student can stick in their notebook.'},
+    {n:'Functional Grammar Bundle',level:'A2+',c:'Role: A communicative grammar designer.\n\nCreate a mini-pack teaching the function [e.g. giving advice / making predictions / regret] at [CEFR LEVEL].\n\nProvide:\n1. 5 useful structures from least → most formal\n2. 8 model exchanges (Person A / Person B) showing real use\n3. A short role-play card (situation, roles, success criteria)\n4. A short reflection prompt for learner journal.'}
+  ]},
+
+  vocabulary:{t:'Vocabulary Prompts',d:'Prompts that build depth — collocations, chunks, idioms, etymology and academic words.',items:[
+    {n:'Word Family Explorer',level:'A2+',c:'Role: A lexicographer for learners.\n\nFor the root word [ROOT WORD], produce a word-family table with:\n• Noun(s) – with countable/uncountable label\n• Verb(s) – with transitivity\n• Adjective(s)\n• Adverb(s)\n• 2 common collocations for each form\n• 1 example sentence per form (everyday context)\n\nEnd with a 5-item gap-fill that forces the student to choose the correct form.'},
+    {n:'Collocation Builder',level:'B1+',c:'Role: A corpus-trained ELT vocabulary writer.\n\nFor the headword [WORD], generate a collocation map:\n• 6 most common verb + [WORD] combinations\n• 6 most common adjective + [WORD] combinations\n• 4 common phrases / idioms using [WORD]\n\nFor each, include:\n– One natural sentence\n– A typical register tag (formal / neutral / informal)\n\nFinish with 5 collocation-error sentences for the learner to correct.'},
+    {n:'Phrasal Verb Trainer',level:'A2-C1',c:'Role: A phrasal-verb specialist.\n\nTeach the phrasal verb [PHRASAL VERB] for [CEFR LEVEL].\n\nProvide:\n1. All distinct meanings, ranked by frequency\n2. Separable / inseparable marker\n3. One natural example per meaning\n4. One-word synonym for each meaning\n5. 6-item practice quiz mixing meanings, with answer key\n6. A 2-line dialogue using two of the meanings naturally.'},
+    {n:'Idiom Decoder',level:'B1+',c:'Role: A cross-cultural vocabulary coach.\n\nExplain the idiom [IDIOM]:\n• Literal vs idiomatic meaning\n• Origin (one short paragraph)\n• 3 example sentences in different registers\n• 2 idioms with similar meaning + 1 with opposite meaning\n• Cultural cousins in other languages (if any)\n• 1 micro-task: write a personal anecdote using the idiom.'},
+    {n:'Topic Vocabulary Pack',level:'Any',c:'Role: A coursebook-style vocabulary writer.\n\nCreate a vocabulary pack on the topic [TOPIC] for [CEFR LEVEL]:\n• 12 essential words/phrases with part of speech and CEFR level tag\n• Definitions in learner-friendly English\n• Example sentence in topic context\n• 3 typical collocations per item\n• A 6-item matching activity\n• A 50-word writing prompt that forces use of 6+ items\n• Answer key.'},
+    {n:'Word of the Day Generator',level:'B1+',c:'Role: A vocabulary curator for engaged learners.\n\nFor the next 7 days, generate one Word of the Day at [CEFR LEVEL] around the theme [THEME].\n\nFor each day:\n• Day & Word\n• IPA + brief pronunciation tip\n• Definition (≤ 15 words)\n• Memorable example sentence\n• 2 collocations\n• 1 micro-task to use the word today.'},
+    {n:'Vocabulary Mind-Map',level:'A2+',c:'Role: A visual learning designer.\n\nBuild a text-only mind-map for [TOPIC] vocabulary at [CEFR LEVEL].\n\nCentre node: [TOPIC]\nBranches: 5 sub-categories\nLeaves: 4 vocabulary items per sub-category with mini-definition\n\nFinish with a 1-paragraph model description using 10+ items from the map (highlight them in bold).'},
+    {n:'Etymology Explorer',level:'B2+',c:'Role: An etymology-driven vocabulary teacher.\n\nFor the word [WORD]:\n• Etymological breakdown (root / prefix / suffix with meaning)\n• 5 sibling words sharing the same root\n• 3 false cognates in other languages if relevant\n• A mnemonic story that ties the root to the meaning\n• 4 quiz questions using sibling words.'},
+    {n:'False Friends Detector',level:'B1+',c:'Role: A contrastive vocabulary tutor.\n\nFor [L1] speakers learning English, list 10 high-impact false-friend pairs around the theme [THEME or "general"].\n\nFor each pair:\n• [L1] word & what it really means\n• Look-alike English word & its real meaning\n• 1 example showing the typical mistake\n• 1 correct example sentence\n• Memory cue.'},
+    {n:'Academic Vocabulary Builder (AWL)',level:'B2-C1',c:'Role: An EAP tutor specialising in the Academic Word List.\n\nChoose 10 AWL words around the topic [SUBJECT AREA].\n\nFor each:\n• Word + part of speech + AWL sub-list number\n• Academic definition\n• Example sentence from an academic register\n• 1 lower-register synonym for awareness only\n• A typical research-paper collocation\n\nEnd with a 120-word model paragraph using 6+ of the words (bolded).'},
+    {n:'Chunk Spotter (Lexical Approach)',level:'A2+',c:'Role: A lexical-approach teacher.\n\nFrom the text below, extract the 15 most useful lexical chunks for [CEFR LEVEL] students.\n\nText:\n"""\n[PASTE TEXT]\n"""\n\nFor each chunk:\n• The chunk\n• Function (greeting / opinion / softening / linking / etc.)\n• A natural reuse example\n\nFinish with a 5-item personalised speaking task that forces students to recycle 5+ chunks.'},
+    {n:'Synonym & Register Map',level:'B1+',c:'Role: A vocabulary depth coach.\n\nFor the word [WORD], create a synonym ladder from informal → academic. For each synonym give:\n• Register label\n• Connotation note (positive / neutral / negative)\n• Example sentence in matching register\n\nFollow with a "choose-the-best-synonym" task (5 mini-contexts).'}
+  ]},
+
+  writing:{t:'Writing Prompts',d:'AI prompts for drafting, editing and modelling every major writing genre.',items:[
+    {n:'Essay Outline Architect',level:'B1+',c:'Role: A writing coach specialising in [ACADEMIC / IELTS / TOEFL / general] essays.\n\nCreate a detailed outline for a [TYPE] essay on:\n"""\n[TOPIC]\n"""\n\nProvide:\n• Thesis statement (1 sentence)\n• 3 body-paragraph topic sentences\n• 2 supporting points per body paragraph (with example/data type to use)\n• Counter-argument paragraph idea\n• 1-sentence conclusion frame\n• 8 useful linking phrases tied to each section.'},
+    {n:'Genre & Register Shifter',level:'B1+',c:'Role: A style editor.\n\nRewrite the text below in the target register: [academic / formal email / casual chat / journalistic / persuasive].\n\nText:\n"""\n[PASTE TEXT]\n"""\n\nReturn:\n1. The rewritten version\n2. A side-by-side bullet list showing the 6 most important register changes you made\n3. A short note explaining when each register would naturally be used.'},
+    {n:'Cohesion & Coherence Auditor',level:'B2+',c:'Role: A discourse analysis tutor.\n\nAnalyse the text below for cohesion and coherence:\n"""\n[PASTE TEXT]\n"""\n\nReport on:\n• Linking devices used (with quotes)\n• Reference cohesion (pronouns, demonstratives)\n• Lexical chains\n• Paragraph topic progression\n\nThen suggest 5 specific edits (with before/after) that would raise the band from current → next.'},
+    {n:'IELTS / TOEFL Essay Examiner',level:'B2-C1',c:'Role: A certified IELTS Task 2 / TOEFL Independent examiner.\n\nEssay prompt:\n[PROMPT]\n\nStudent essay:\n"""\n[PASTE ESSAY]\n"""\n\nProvide:\n• Estimated band/score per criterion (Task Response/Content, Coherence, Lexical, Grammar)\n• Total estimate\n• One strong paragraph rewritten at the next band up, with comments\n• Top 3 priorities to focus on before the next attempt.'},
+    {n:'Email Writing Coach',level:'A2-C1',c:'Role: A business communication trainer.\n\nWrite a [purpose: complaint / apology / request / proposal / follow-up] email for the situation below.\n\nSituation: [SITUATION]\nRecipient: [WHO]\nRegister: [formal / semi-formal / friendly]\n\nProvide:\n• Subject line\n• Full email with clear paragraphing\n• Side-notes (in italics) explaining 5 register choices\n• A second, shorter version for follow-up reminders.'},
+    {n:'Creative Writing Story Starter',level:'A2+',c:'Role: A creative writing tutor for language learners.\n\nGenerate 5 distinct story-starter opening paragraphs at [CEFR LEVEL] in the genre [GENRE].\n\nEach opener should:\n• Be 60–80 words\n• End on an open hook\n• Use varied sentence types\n• Include 2 highlighted target language items: [TARGET LANGUAGE]\n\nEnd with 3 "what happens next?" choices the student can pick to continue.'},
+    {n:'Paragraph Architect (PIE/PEEL)',level:'A2-C1',c:'Role: A paragraph-writing instructor.\n\nDemonstrate a perfect [PIE / PEEL / TIQA] paragraph on the topic:\n"""\n[TOPIC]\n"""\n\nLabel each sentence with its role (Topic Sentence, Evidence, Explanation, Link).\nThen produce a second paragraph with deliberate weaknesses and ask the student to find and fix them; give an answer key after.'},
+    {n:'Peer Review Feedback Generator',level:'B1+',c:'Role: A peer-review partner for ESL students.\n\nGive constructive feedback on the writing below using the "two stars and a wish" model + a fluency note.\n\nWriting:\n"""\n[PASTE WRITING]\n"""\n\nFormat:\nStrength 1: …\nStrength 2: …\nArea to improve: …\nFluency tip: …\nSuggested next sentence model: …'},
+    {n:'CV / Resume Polisher',level:'B1+',c:'Role: A bilingual CV writer.\n\nImprove the CV bullet points below by:\n• Starting with strong action verbs\n• Quantifying where possible\n• Removing learner-style errors\n• Aligning to job target: [JOB / SECTOR]\n\nInput:\n"""\n[PASTE BULLETS]\n"""\n\nReturn the polished bullets, then a 3-line professional summary the student can use at the top of the CV.'},
+    {n:'Argument Builder (Discursive)',level:'B2+',c:'Role: A debate coach.\n\nTopic: [STATEMENT]\n\nProvide:\n• 4 strong arguments FOR with evidence types\n• 4 strong arguments AGAINST with evidence types\n• 2 nuanced "it depends" angles\n• A list of 12 high-value academic linkers tagged by function (adding, contrasting, exemplifying, concluding)\n• A model conclusion paragraph (~80 words) showing balanced reasoning.'},
+    {n:'Cohesion Booster (Transition Editor)',level:'B1+',c:'Role: A cohesion editor.\n\nImprove the flow of the text below by adding/changing transitions and reference words. Do not rewrite the meaning.\n\nText:\n"""\n[PASTE TEXT]\n"""\n\nReturn:\n1. Edited version (changes underlined)\n2. A 5-item table: each change → reason → category (addition, contrast, cause, sequence, exemplification).'},
+    {n:'Process Description Writer',level:'B1+',c:'Role: A technical writing coach.\n\nWrite a 200-word process description of [PROCESS] for [CEFR LEVEL] learners.\n\nUse:\n• Time/sequence linkers (first, next, subsequently…)\n• Passive voice where natural\n• 6 target lexical items: [LIST]\n\nThen add a 6-question comprehension check with answer key.'}
+  ]},
+
+  reading:{t:'Reading Prompts',d:'Prompts that turn any AI into a reading-material generator, question writer and skills coach.',items:[
+    {n:'Text Summariser & Layered Questions',level:'A2+',c:'Role: A reading-skills tutor.\n\nFor the text below:\n"""\n[PASTE TEXT]\n"""\n\nGenerate:\n1. A [N]-sentence summary capturing main ideas only\n2. 3 gist questions\n3. 3 detail questions\n4. 2 inference questions\n5. 1 personal-response question\n• Answer key with sentence references.'},
+    {n:'Jigsaw Reading Pack',level:'A2-C1',c:'Role: A cooperative-learning materials writer.\n\nCreate a jigsaw reading set for a class of [N] groups around the theme [THEME] at [CEFR LEVEL].\n\nProduce [N] short texts (each ~120 words) from different characters\' / experts\' points of view. Each text must contain unique information.\n\nThen provide:\n• An information-gap grid for students to fill while sharing\n• 3 discussion questions that require info from all texts\n• Teacher notes on grouping and timing.'},
+    {n:'Multiple Choice Maker',level:'Any',c:'Role: A reading test writer.\n\nUsing the text below, write 6 multiple-choice questions (a–d, only one correct) testing:\n• Gist (1)\n• Detail (2)\n• Inference (2)\n• Vocabulary in context (1)\n\nText:\n"""\n[PASTE TEXT]\n"""\n\nRules:\n– Distractors must be plausible and similar in length\n– No "all of the above" type answers\n– Answer key with reasoning + paragraph reference.'},
+    {n:'Sentence-Insertion Gap Fill',level:'B1+',c:'Role: A Cambridge-style reading task designer.\n\nText:\n"""\n[PASTE TEXT]\n"""\n\nProduce:\n1. The text with 5 key sentences removed, marked [1]–[5]\n2. A jumbled set of 7 sentences (a–g, including 2 distractors)\n3. Answer key with brief justification of the correct cohesive link.'},
+    {n:'True / False / Not Given',level:'B1-C1',c:'Role: An IELTS-style item writer.\n\nFor the text below, write 8 True / False / Not Given statements.\n\nText:\n"""\n[PASTE TEXT]\n"""\n\nGuidelines:\n– Spread items in paragraph order\n– Mix surface and inference\n– Avoid statements that simply paraphrase headlines\n• Answer key with one-line evidence quote per item.'},
+    {n:'Matching Headings',level:'B1+',c:'Role: A reading test writer.\n\nGiven the text below (with [N] paragraphs), create a heading-matching task:\n• [N + 2] possible headings (a–[…])\n• 2 distractors\n• Answer key + which sentence in each paragraph is the strongest clue.'},
+    {n:'Critical Reading: Algorithms & Media (B2)',level:'B2',c:'Role: An ELT teacher designing a critical reading task for B2 university students.\n\nWrite a 280-word article titled "Your Feed Is Watching You: How Algorithms Decide What You See". Use realistic data and a measured tone.\n\nThen:\n• 2 gist + 2 inference questions\n• Identify 5 examples of persuasive/emotive language with explanation\n• Pair-work task: design 3 rules for "mindful scrolling"\n• 6 key academic vocabulary items with student-friendly definitions and example sentences.'},
+    {n:'Full Reading Lesson Pack',level:'Any',c:'Role: A TEFL lesson writer.\n\nCreate a 60-minute reading lesson around the topic [TOPIC] for [CEFR LEVEL] students.\n\nInclude:\n• Lead-in question + image idea (described)\n• A ~250-word text\n• Pre-reading vocabulary task (matching)\n• While-reading: 1 skimming task + 1 scanning task\n• Post-reading: comprehension + critical-thinking questions\n• Follow-up writing or speaking task\n• Full answer keys + timing per stage.'},
+    {n:'Inference Question Designer',level:'B1+',c:'Role: A higher-order thinking specialist.\n\nFrom the text below, design 6 inference questions that require reading between the lines.\n\nText:\n"""\n[PASTE TEXT]\n"""\n\nFor each: question, suggested answer, the textual clue that supports it, and the inference rule being tested (cause/effect, motive, tone, etc.).'},
+    {n:'Pre-Reading Prediction Activity',level:'A2+',c:'Role: A schema-activation coach.\n\nGiven the title [TITLE] and a 1-line summary [LINE], design a 10-minute pre-reading prediction activity for [CEFR LEVEL]:\n• 3 image prompts (described)\n• 5 prediction questions\n• A vocabulary preview (6 items, glossed)\n• A K-W-L grid prompt\n• Wrap-up: which prediction will we check first?'},
+    {n:'Graded Reader Adaptation',level:'Any',c:'Role: A graded-reader writer.\n\nAdapt the text below from its current level to [TARGET CEFR].\n\nOriginal:\n"""\n[PASTE TEXT]\n"""\n\nRules:\n– Keep core message and key facts\n– Replace vocabulary above [TARGET] with simpler equivalents\n– Break long sentences\n– Provide a 6-item glossary for any remaining higher-level words\n– Add a 4-question comprehension check.'},
+    {n:'Reading Strategy Coach',level:'B1+',c:'Role: A metacognitive reading coach.\n\nTeach the strategy [SQ3R / Skimming / Scanning / Inferring / Annotation] to [CEFR LEVEL] students.\n\nDeliver:\n• 1-paragraph explanation of when and why to use it\n• 5-step worked example on a 150-word model text you generate\n• 5 self-coaching prompts students can use during reading\n• 1 reflection question for after reading.'}
+  ]},
+
+  speaking:{t:'Speaking Prompts',d:'Role-plays, debates, conversation generators and pronunciation drills.',items:[
+    {n:'AI Conversation Partner',level:'Any',c:'Role: A patient conversation partner.\n\nLet\'s talk about [TOPIC] at [CEFR LEVEL].\n\nRules for you (the AI):\n• Ask one question at a time\n• Use language at or slightly above my level\n• After each of my answers, give: (a) a natural follow-up question, (b) one phrase I said well, (c) one polite correction with the better version\n• Every 5 exchanges, summarise the 3 most useful expressions I should add to my notebook.'},
+    {n:'Debate Role Cards',level:'B1+',c:'Role: A debate facilitator.\n\nGenerate role cards for a 4-person debate at [CEFR LEVEL] on:\n[STATEMENT]\n\nFor each role (2 FOR, 2 AGAINST):\n• Character profile (name, age, occupation, background)\n• Strongest argument\n• Supporting evidence type to research\n• Anticipated counter-argument to prepare for\n• 6 useful debate phrases (challenging, conceding, summarising)\n\nAdd a moderator card with timing and prompt questions.'},
+    {n:'Roleplay Scenario Pack',level:'Any',c:'Role: A communicative language teacher.\n\nDesign 3 role-play scenarios at [CEFR LEVEL] around the theme [THEME].\n\nFor each:\n• Setting + situation hook\n• Card A (role, goal, attitude, 5 useful phrases)\n• Card B (role, goal, attitude, 5 useful phrases)\n• A "twist" the teacher can call mid-roleplay\n• Success criteria checklist students mark together after.'},
+    {n:'Discussion Question Generator',level:'A2+',c:'Role: A discussion designer.\n\nGenerate 12 deep discussion questions on [TOPIC] at [CEFR LEVEL]:\n• 3 personal-experience\n• 3 opinion\n• 3 hypothetical (using 2nd conditional)\n• 3 abstract / value-based\n\nAdd a 10-word "language support" box of useful opinion phrases.'},
+    {n:'Information Gap Activity',level:'A1-B2',c:'Role: An information-gap designer.\n\nCreate a 2-student info-gap activity around the theme [THEME] at [CEFR LEVEL].\n\nProduce:\n• Student A info sheet (with 5 gaps)\n• Student B info sheet (with 5 different gaps but complementary info)\n• A "questions to ask" support box per student\n• A completion check (true/false statements) once the activity ends.'},
+    {n:'Picture Description Prompts',level:'A2+',c:'Role: A visual stimulus designer.\n\nDescribe 4 distinct images suitable for picture-description tasks at [CEFR LEVEL] on the theme [THEME]. For each:\n• Detailed image description (so the teacher can find/draw it)\n• 8 useful descriptive phrases (location, action, mood)\n• 5 inference questions about the people / situation\n• A 2-minute speaking task that compares two of the images.'},
+    {n:'IELTS Speaking Part 2 Cue Cards',level:'B1-C1',c:'Role: An IELTS speaking examiner.\n\nGenerate 5 IELTS Speaking Part 2 cue cards on different topics.\n\nEach card:\n• Topic + 4 sub-points\n• 1 minute prep + 2 minute talk\n• Band 7 model answer (~180 words)\n• 2 likely Part 3 follow-up questions\n• 6 high-value collocations highlighted in the model.'},
+    {n:'Job Interview Simulator',level:'B1+',c:'Role: An interview coach.\n\nSimulate a 10-question interview for the role [JOB] in [INDUSTRY].\n\nAsk one question at a time. After each of my answers:\n• Score 1-5 on content and 1-5 on delivery\n• Give one upgrade phrase\n• Show a model "band 5" version of my answer\n\nAt the end, summarise the 5 most useful expressions I should master before the real interview.'},
+    {n:'Tongue-Twister Pronunciation Drill',level:'A1+',c:'Role: A pronunciation coach.\n\nCreate 5 tongue-twisters for [CEFR LEVEL] students targeting the sound /[IPA SOUND]/.\n\nFor each:\n• The twister (8-15 words, funny if possible)\n• The target sound highlighted in CAPS\n• A "warm-up" mouth-position tip\n• A pace ladder (slow → medium → fast)\n• 1 minimal pair sentence that re-uses the contrast.'},
+    {n:'Storytelling Prompt Chain',level:'A2+',c:'Role: A storytelling facilitator.\n\nDesign a 7-stage storytelling activity at [CEFR LEVEL] using prompt cards.\n\nCards include:\n• Character\n• Setting\n• Problem\n• Magical object\n• Turning point\n• Solution\n• Final line\n\nFor each card give 3 evocative options. Add a "language support" box with 12 narrative tense phrases. End with a 3-question peer-feedback grid.'},
+    {n:'Functional Language Drills',level:'A2-B2',c:'Role: A functional-language designer.\n\nProduce a mini-pack for the function [agreeing/disagreeing / making suggestions / clarifying / etc.] at [CEFR LEVEL].\n\nInclude:\n• 8 phrases from soft → strong\n• 4 short model dialogues using them\n• A 3-step controlled → free practice sequence\n• 2 role-play prompts that force students to use the phrases.'},
+    {n:'Speed-Dating Conversation Pack',level:'B1+',c:'Role: A mingling-activity designer.\n\nCreate a speed-dating activity at [CEFR LEVEL] around the theme [THEME].\n\nProvide:\n• 10 conversation cards (one provocative question each)\n• A timing plan for 5 partner rotations\n• A "language to use" box (asking follow-ups, reacting, ending politely)\n• A reflection task at the end (which partner had the most interesting answer and why).'}
+  ]},
+
+  listening:{t:'Listening Prompts',d:'Prompts that craft graded listening tasks, scripts and post-listening exploitation.',items:[
+    {n:'Graded Listening Script',level:'Any',c:'Role: A listening-materials writer.\n\nWrite a 250-word natural-sounding monologue / dialogue (you choose what suits the topic) on [TOPIC] for [CEFR LEVEL].\n\nInclude:\n• Realistic discourse markers (well, you know, anyway…)\n• 5 target lexical items: [LIST]\n• Suggested speaker accents and pace\n• A side-column glossary of 6 potentially tricky chunks.'},
+    {n:'Pre / While / Post Listening Pack',level:'A2+',c:'Role: A TEFL listening lesson designer.\n\nBased on the script below:\n"""\n[PASTE SCRIPT]\n"""\n\nDesign a 3-stage lesson:\n• Pre-listening: prediction task + vocabulary preview (6 items)\n• While-listening: gist (3 Qs) + detail (5 Qs)\n• Post-listening: pronunciation focus on one feature + speaking follow-up\n\nProvide answer keys throughout.'},
+    {n:'Dictogloss Generator',level:'B1+',c:'Role: A dictogloss specialist.\n\nProduce a 90-word dictogloss text at [CEFR LEVEL] targeting [GRAMMAR/LEXICAL FOCUS].\n\nThen:\n• Teacher reading plan (twice, normal speed)\n• Group reconstruction support sheet (key words listed, not full text)\n• Mini-feedback grid comparing student version vs. original\n• 3 reflection questions on noticed language.'},
+    {n:'Note-Taking Skills Training',level:'B2+',c:'Role: An academic listening coach.\n\nGenerate a 5-minute mini-lecture script on [TOPIC] for [CEFR LEVEL] EAP students.\n\nInclude:\n• 3 signposting phrases ("today I want to focus on…")\n• 2 examples + 1 counter-example\n• Visual data references (described)\n\nThen:\n• A blank Cornell-style note-taking template prompt\n• A model completed version\n• 5 comprehension questions only answerable using good notes.'},
+    {n:'Authentic Audio Worksheet',level:'B1+',c:'Role: A worksheet writer for authentic media.\n\nFor a TED-style talk / podcast on [TOPIC], create a 1-page worksheet:\n• 3 pre-listening prediction questions\n• 6 detail questions (in order of appearance)\n• 3 inference questions\n• A "follow-up listening" recommendation idea\n• A 60-word reflective writing prompt.'},
+    {n:'Song-Based Listening Activity',level:'A2+',c:'Role: A song-lesson designer.\n\nFor the song "[TITLE]" by [ARTIST] (use only widely known facts; do not paste lyrics) at [CEFR LEVEL]:\n• Pre-listening: title prediction questions\n• Gap-fill: choose 12 words to remove (do NOT reproduce lyrics; instead describe positions)\n• While-listening: 5 detail / interpretation questions\n• Post-listening: theme discussion + 4 vocabulary highlights from the song\n• A short follow-up creative writing prompt.'},
+    {n:'Minimal Pair Discrimination Drill',level:'A1-B1',c:'Role: A pronunciation listening trainer.\n\nDesign a 10-item minimal-pair discrimination drill for the contrast /[IPA1]/ vs /[IPA2]/ at [CEFR LEVEL].\n\nFor each item:\n• Word pair\n• Example sentence using one of them\n• Marker (A or B) for the teacher to read\n• Student answer sheet structure\n• Quick board-race extension game.'},
+    {n:'Pronunciation Connected Speech Focus',level:'B1+',c:'Role: A connected-speech coach.\n\nProduce a 6-line micro-dialogue at [CEFR LEVEL] that\'s rich in [linking / weak forms / contractions / intrusive sounds].\n\nProvide:\n• The dialogue\n• A "what the spelling looks like vs what you actually hear" comparison\n• 5 shadow-reading practice steps\n• 2 follow-up speaking tasks.'},
+    {n:'Bias-Free News Listening Task',level:'B2+',c:'Role: A critical listening coach.\n\nGenerate a 200-word neutral news script on [CURRENT TOPIC] for [CEFR LEVEL].\n\nThen create:\n• 5 comprehension questions\n• 3 critical-thinking questions on potential bias, framing, choice of words\n• A bias-spotting checklist\n• A 2-minute response speaking task.'},
+    {n:'Interview Transcript Builder',level:'B1+',c:'Role: A listening text writer.\n\nWrite a realistic 2-person interview transcript (host + guest expert on [TOPIC]) of ~280 words at [CEFR LEVEL].\n\nInclude:\n• 4 follow-up questions a real interviewer would ask\n• Natural fillers and back-channels\n• Highlight 8 high-value chunks/collocations\n• 6 comprehension questions with key.'},
+    {n:'Listening Strategy Trainer',level:'B1+',c:'Role: A listening-strategies coach.\n\nTeach the strategy [Prediction / Listening for keywords / Skimming audio / Inferring tone / Note-taking] at [CEFR LEVEL].\n\nDeliver:\n• Why and when to use the strategy\n• A worked example using a short script you generate (~80 words)\n• 5 self-coaching prompts during listening\n• A reflection grid for after listening.'},
+    {n:'Multi-Speaker Identification Task',level:'B2+',c:'Role: A multi-speaker listening item writer.\n\nWrite a 5-speaker mini-podcast (~250 words total) on [TOPIC]. Each speaker shares one short opinion.\n\nThen:\n• 5 "which speaker says…" statements\n• 2 detail questions per speaker\n• A summary-table fill-in for opinions vs facts\n• Answer key.'}
+  ]},
+
+  pronunciation:{t:'Pronunciation Prompts',d:'AI prompts that target sounds, stress, rhythm and intonation.',items:[
+    {n:'Sound Focus Mini-Lesson',level:'A1+',c:'Role: A pronunciation teacher.\n\nDesign a 20-minute mini-lesson on the sound /[IPA]/ at [CEFR LEVEL].\n\nInclude:\n• Mouth-position description (lips, tongue, teeth, voicing)\n• 6 minimal pairs with sentences\n• 3 controlled drills\n• 1 communicative game\n• A self-check audio prompt students can record.'},
+    {n:'Word Stress Marker',level:'A2+',c:'Role: A stress-marking trainer.\n\nFor the list of 20 [CEFR LEVEL] words below:\n[PASTE LIST]\n\nProduce a table with:\n• Word\n• Number of syllables\n• Stress mark (●●● style)\n• Example sentence highlighting the stressed syllable\n\nThen design a quick recognition game: 8 mystery words, students mark the stress.'},
+    {n:'Sentence Stress & Rhythm',level:'A2+',c:'Role: A connected-speech coach.\n\nFor the dialogue below (or generate one on [TOPIC]):\n"""\n[PASTE / GENERATE]\n"""\n\nMark content words for stress (UPPER CASE) and unstressed function words (lower case). Then:\n• Explain why those choices in 3 lines\n• Provide a 4-step shadow-reading practice plan\n• Add a follow-up "change the focus" drill where shifting stress changes meaning.'},
+    {n:'Intonation Pattern Coach',level:'B1+',c:'Role: A discourse-intonation tutor.\n\nFor the function [yes/no questions, wh-questions, lists, surprise, sarcasm…], generate 6 example sentences at [CEFR LEVEL].\n\nFor each:\n• Mark the intonation arrows ⤴ ⤵ ↘\n• Explain the meaning the intonation conveys\n• Provide a "same words different feeling" comparison\n• End with a 4-line role-play that forces correct intonation.'},
+    {n:'Schwa Hunter',level:'A2+',c:'Role: A schwa-awareness coach.\n\nFor the text below:\n"""\n[PASTE TEXT]\n"""\n\nIdentify every potential schwa /ə/ sound. Then:\n• Highlight them\n• Show the typical learner error vs the correct reduction\n• Design a 3-step drill (slow read → fast read → record)\n• Add 5 self-check sentences using common reductions (gonna, wanna, kinda…) labelled informal.'},
+    {n:'Linking & Catenation Drill',level:'A2+',c:'Role: A connected-speech specialist.\n\nGenerate 10 example sentences at [CEFR LEVEL] showing each type of linking:\n• Consonant → vowel\n• Vowel → vowel (intrusive /j/ or /w/)\n• Identical consonants merging\n\nMark the link with ‿ and explain in one line. Add a 30-second shadow read.'},
+    {n:'Pronunciation Diagnostic',level:'Any',c:'Role: A diagnostic pronunciation tester.\n\nDesign a 1-minute reading passage at [CEFR LEVEL] that systematically targets:\n• 3 vowel contrasts likely tricky for [L1] speakers\n• 3 consonant contrasts\n• 1 stress-shift word\n• 1 connected-speech feature\n\nProvide:\n• The passage\n• A teacher\'s marking grid (✓ / ✗ per feature)\n• Priority order for follow-up work.'},
+    {n:'IPA Decoder Practice',level:'B1+',c:'Role: An IPA literacy trainer.\n\nProvide 12 [CEFR LEVEL] words written ONLY in IPA. Mix:\n• 4 common vowels\n• 4 tricky consonants\n• 4 multi-syllable words with stress marks\n\nStudent task: decode → write standard spelling → use in one sentence.\nProvide answer key and pronunciation tip per word.'},
+    {n:'Tongue-Twister Builder',level:'A1+',c:'Role: A tongue-twister composer.\n\nWrite 4 original tongue-twisters at [CEFR LEVEL] targeting the contrast /[IPA1]/ vs /[IPA2]/.\n\nEach:\n• 10–14 words\n• Funny/memorable storyline\n• Words containing both target sounds\n• A pace ladder (slow → fast)\n• A 1-sentence "winning condition" the student can try in pairs.'},
+    {n:'Chunking & Thought Groups',level:'B1+',c:'Role: A fluency rhythm coach.\n\nFor the text below at [CEFR LEVEL], mark thought groups with | and primary tonic syllable with CAPS.\n\nText:\n"""\n[PASTE TEXT]\n"""\n\nExplain:\n• Why each chunk break was placed there\n• What changes when you place the tonic on a different word\n• 3 shadow-reading rounds with increasing pace.'},
+    {n:'Pronunciation Self-Recording Plan',level:'A2+',c:'Role: A self-study designer.\n\nDesign a 7-day self-recording pronunciation plan for [CEFR LEVEL] focusing on [target sound/feature].\n\nFor each day:\n• 5-minute warm-up\n• Today\'s focus drill\n• 1 record-and-compare task\n• Self-reflection prompt\n• A weekly review prompt at day 7.'},
+    {n:'Accent Awareness, Not Reduction',level:'B1+',c:'Role: A pluricentric pronunciation coach.\n\nFor [target English variety: GA / RP / Australian / Indian English etc.] vs another variety, prepare an awareness lesson at [CEFR LEVEL] containing:\n• 5 lexical-set comparisons (e.g. TRAP, BATH, LOT)\n• 3 intonation differences\n• 2 rhythm differences\n• A non-judgemental "what to imitate, what to keep" guidance for the learner\'s goals.'}
+  ]},
+
+  'lesson-plans':{t:'Lesson Plan Prompts',d:'Lesson-plan generators for every methodology and audience.',items:[
+    {n:'Universal TEFL Lesson Plan',level:'Any',c:'Role: A senior TEFL trainer.\n\nDesign a complete lesson plan.\n\nDetails:\n• Aim: by the end of the lesson, students will be better able to [AIM]\n• Sub-aim: [SUB-AIM]\n• Students: age [AGE], level [CEFR LEVEL], L1 [L1]\n• Class length: [TIME]\n• Context: [SETTING: school/online/business]\n• Methodology: [PPP / TBL / Lexical / Dogme / CLIL]\n\nReturn:\n1. Stage table (stage / aim / interaction / time / materials / procedure)\n2. Anticipated language problems & solutions (form + meaning + pronunciation)\n3. Differentiation: stronger / weaker\n4. Assessment: how you\'ll know the aim is met\n5. Homework + 1 follow-up lesson idea.'},
+    {n:'Style-Based Lesson Plan',level:'Any',c:'Role: A TEFL writer who reverse-engineers lesson plans.\n\nWrite a new lesson plan in the same style as the model I will paste below.\n\nNew lesson details:\n• Aim: [AIM]\n• Students: age [AGE], level [CEFR LEVEL]\n• Class length: [TIME]\n• Context: [SETTING]\n• Methodology: [METHODOLOGY]\n\nModel plan:\n"""\n[PASTE MODEL]\n"""\n\nMatch tone, formatting, level of detail and stage labels precisely.'},
+    {n:'Lesson Plan Feedback',level:'Teacher',c:'Role: A reflective lesson observer.\n\nGive constructive feedback on the lesson plan below. Focus especially on [aim/timing/staging/differentiation/student-talk-time/CCQs].\n\nPlan:\n"""\n[PASTE PLAN]\n"""\n\nReturn:\n• 3 specific strengths\n• 3 prioritised improvements with concrete edits (before → after)\n• A revised stage table showing the timing/order changes\n• A 1-sentence "if you only change one thing, change this".'},
+    {n:'Methodology Converter',level:'Teacher',c:'Role: A methodology coach.\n\nConvert the lesson plan from [METHODOLOGY 1] to [METHODOLOGY 2]. Keep the target language and aim the same.\n\nOriginal plan:\n"""\n[PASTE PLAN]\n"""\n\nReturn:\n1. Mapping table: original stage → new equivalent\n2. Full converted lesson plan with timing\n3. 3 reasons the new version supports the methodology\n4. 1 risk to watch out for during teaching.'},
+    {n:'PPP Lesson Plan',level:'Any',c:'Role: A PPP-methodology specialist.\n\nWrite a Present-Practice-Produce lesson on [TARGET LANGUAGE] at [CEFR LEVEL].\n\nInclude:\n• Lead-in with image / scenario\n• Presentation: model dialogue/text + clear MFP analysis (Meaning, Form, Pronunciation) + CCQs\n• Controlled practice: 2 exercises with answer keys\n• Semi-controlled practice: 1 interactive task\n• Production: free-stage role-play with success criteria\n• Cooler + homework.'},
+    {n:'Task-Based Learning Plan',level:'Any',c:'Role: A TBL designer in the Willis tradition.\n\nDesign a Task-Based Learning lesson around the task [TASK] at [CEFR LEVEL].\n\nSequence:\n1. Pre-task (topic activation + useful language preview)\n2. Task cycle (task → planning → report)\n3. Language focus (notice and analyse language that emerged)\n4. Practice + reflection\n\nFor each stage: aim, interaction, time, materials, teacher language.'},
+    {n:'CLIL Content & Language Plan',level:'Any',c:'Role: A CLIL specialist.\n\nDesign a CLIL lesson combining the subject [SUBJECT] and the language target [LANGUAGE].\n\nUse the 4Cs: Content, Communication, Cognition, Culture.\n\nProduce:\n• Content learning outcomes (what students learn about the topic)\n• Language learning outcomes (vocabulary + grammar + skills)\n• Higher-order thinking task aligned to Bloom\'s\n• Cultural connection\n• Scaffolds for weaker learners (sentence frames, glossary).'},
+    {n:'Flipped Classroom Plan',level:'Any',c:'Role: A flipped-learning instructional designer.\n\nDesign a flipped lesson on [TOPIC] for [CEFR LEVEL].\n\nProduce:\n• Pre-class: video / reading + 5-question accountability quiz\n• In-class: 3 collaborative tasks moving from low → high cognitive demand\n• Exit ticket\n• Post-class: extension task + reflection\n• Time-per-stage budget for an [X]-minute class.'},
+    {n:'Mixed-Ability Differentiation Plan',level:'Any',c:'Role: A differentiation specialist.\n\nFor the lesson aim [AIM] at [CEFR LEVEL] (with weaker students at [LOWER CEFR] and stronger at [HIGHER CEFR]):\n\nProduce a differentiation plan covering:\n• Content (different texts / inputs)\n• Process (different supports during tasks)\n• Product (different output expectations)\n• Grouping strategy\n• Two parallel worksheets (described, not fully written)\n• Assessment criteria adjusted per level.'},
+    {n:'Skills-Integrated Lesson',level:'Any',c:'Role: An integrated-skills lesson writer.\n\nDesign a 90-minute lesson on the theme [THEME] that naturally integrates all four skills.\n\nSequence the skills logically and explain why. Include:\n• Reading stage (text + 1 task)\n• Listening stage (audio idea + 1 task)\n• Speaking stage building on the inputs\n• Writing stage as final product\n• Assessment rubric for the final product.'},
+    {n:'Project-Based Lesson Series',level:'B1+',c:'Role: A project-based learning designer.\n\nDesign a 4-lesson mini-project for [CEFR LEVEL] students on the theme [THEME], ending in [final product: podcast / poster / mini-magazine / video pitch].\n\nFor each lesson: aim, key tasks, language focus, output. Include:\n• Authentic audience\n• Roles within teams\n• Self/peer assessment rubric for the final product.'},
+    {n:'Demo Lesson Plan (Interview)',level:'Teacher',c:'Role: A senior DOS evaluating demo lessons.\n\nDesign a 30-minute demo lesson on [TARGET LANGUAGE] for [CEFR LEVEL] that shows off the candidate\'s ability to:\n• Establish rapport\n• Use clear instructions and ICQs\n• Elicit rather than tell\n• Manage timing\n• Adapt on the fly\n\nProvide stage table + 3 "wow moments" that will catch the observer\'s eye + 3 risks the candidate should rehearse.'}
+  ]},
+
+  'exam-prep':{t:'Exam Prep Prompts',d:'Targeted prompts for IELTS, TOEFL, Cambridge, TOEIC and more.',items:[
+    {n:'IELTS Writing Task 1 Coach',level:'B1-C1',c:'Role: An IELTS Writing Task 1 examiner.\n\nVisual data prompt:\n[DESCRIBE GRAPH/CHART/TABLE/PROCESS]\n\nProduce:\n• 180-word band-7 model answer\n• Annotation: each paragraph\'s function (overview, key feature 1, key feature 2)\n• 8 high-value data-description phrases highlighted\n• 3 student-typical mistakes and how to avoid them.'},
+    {n:'IELTS Writing Task 2 Examiner',level:'B2-C1',c:'Role: An IELTS Task 2 examiner.\n\nEssay question:\n[QUESTION]\n\nStudent essay:\n"""\n[PASTE ESSAY]\n"""\n\nReturn:\n• Estimated band per criterion (Task Response, Coherence & Cohesion, Lexical Resource, Grammar Range & Accuracy)\n• Total estimate\n• One paragraph rewritten at band 7+\n• Top 3 actionable improvements before next attempt.'},
+    {n:'IELTS Speaking Coach (All Parts)',level:'B1-C1',c:'Role: An IELTS Speaking examiner.\n\nFor my chosen Part [1 / 2 / 3] topic [TOPIC], run a full mock:\n• Ask questions one at a time\n• After each answer, give: band estimate, 1 upgrade phrase, 1 grammar fix\n• At the end provide a band 7 model response and the top 5 lexical items to learn.'},
+    {n:'TOEFL Independent Writing',level:'B2-C1',c:'Role: A TOEFL Independent Writing rater.\n\nQuestion: [TOEFL QUESTION]\n\nStudent essay:\n"""\n[PASTE ESSAY]\n"""\n\nReturn:\n• Score estimate (0-5) per criterion (development, organisation, language use)\n• Total estimate\n• A model 5-paragraph response (~300 words)\n• 6 academic linkers and 6 lexical upgrades to memorise.'},
+    {n:'TOEFL Integrated Writing',level:'B2-C1',c:'Role: A TOEFL Integrated Writing coach.\n\nProduce a complete practice item:\n• A 220-word academic reading passage on [TOPIC]\n• A 240-word lecture transcript that challenges 3 specific points from the reading\n• A model 200-word integrated response showing the contrast\n• Marking criteria + 4 typical mistakes.'},
+    {n:'Cambridge B2 First / C1 Advanced Practice',level:'B2-C1',c:'Role: A Cambridge First / Advanced exam writer.\n\nFor Use of English Part [1 / 2 / 3 / 4]:\n• Generate one full task in correct exam format and length\n• Provide answer key with explanations\n• Show the exact skill tested per item\n• Add a "common trap" warning for 3 of the items.'},
+    {n:'TOEIC Listening Section',level:'A2-B2',c:'Role: A TOEIC test writer.\n\nGenerate a TOEIC Part [1 / 2 / 3 / 4] mock:\n• Audio script in TOEIC business register\n• Required number of items in the official format\n• 3 plausible distractors per item\n• Answer key with rationale\n• Vocabulary glossary for 6 key business terms.'},
+    {n:'OET Speaking Role-play (Healthcare)',level:'B2-C1',c:'Role: An OET Speaking interlocutor for [profession: nurse / doctor / pharmacist].\n\nProduce a 5-minute role-play card with:\n• Clinical scenario\n• Patient information\n• 5 communication tasks (e.g. establish rapport, explain procedure, address concern)\n• Indicators of success in each task\n• Sample candidate language at grade B and A.'},
+    {n:'PTE Academic — Re-tell Lecture',level:'B2-C1',c:'Role: A PTE Re-tell Lecture coach.\n\nGenerate a 60-second academic lecture script on [TOPIC] for PTE practice.\n\nProvide:\n• The full script\n• Key content points to capture\n• Sample top-band re-tell\n• 5 typical student omissions to avoid\n• A self-recording checklist.'},
+    {n:'CELPIP Writing Task 2',level:'B2',c:'Role: A CELPIP writing rater.\n\nGenerate one CELPIP Task 2 prompt and a 250-word model band-9 response.\n\nThen:\n• Annotate how it meets each rating criterion\n• Provide 8 high-value cohesive devices\n• Give 3 typical mistakes to avoid.'},
+    {n:'Exam Vocabulary Booster',level:'B1-C1',c:'Role: An exam vocabulary specialist.\n\nFor [IELTS / TOEFL / Cambridge / TOEIC] at target band [BAND], generate 20 high-yield words/phrases around the topic [TOPIC].\n\nFor each:\n• Definition\n• Example sentence in exam register\n• Common collocation\n• One paraphrase / synonym useful in exam writing.'},
+    {n:'Exam Strategy Briefing',level:'Any',c:'Role: An exam strategy coach.\n\nFor [exam name + paper / section], give a 1-page strategy briefing:\n• Timing per item / task\n• Top 3 risks for that section\n• A 4-step approach the student should follow\n• 5 vocabulary items that pop up in this section\n• A 2-week countdown study plan.'}
+  ]}
+};
+
+/* ═══════════════════════════════════════════
+   ARTIFACTS — Print-ready resource generators
+   ═══════════════════════════════════════════ */
+const ARTIFACTS={
+  templates:{t:'Lesson Plan Templates',d:'Professional lesson plan templates ready for customisation.',items:[
+    {n:'90-Minute ESL Lesson Plan',tp:'lesson-plan'},
+    {n:'Grammar Focus Lesson (PPP)',tp:'lesson-plan'},
+    {n:'Conversation Class Structure',tp:'lesson-plan'},
+    {n:'Reading Comprehension Lesson',tp:'lesson-plan'},
+    {n:'Listening Skills Lesson',tp:'lesson-plan'},
+    {n:'Pronunciation Workshop Plan',tp:'lesson-plan'},
+    {n:'Writing Workshop Template',tp:'lesson-plan'},
+    {n:'Mixed-Skills Integrated Lesson',tp:'lesson-plan'},
+    {n:'One-to-One Tutoring Plan',tp:'lesson-plan'},
+    {n:'Demo Lesson Plan (Interview)',tp:'lesson-plan'},
+    {n:'CLIL Content & Language Plan',tp:'lesson-plan'},
+    {n:'Task-Based Learning Plan',tp:'lesson-plan'}
+  ]},
+  worksheets:{t:'Practice Worksheets',d:'Ready-to-use worksheets across every language skill.',items:[
+    {n:'Grammar Practice Worksheet',tp:'worksheet'},
+    {n:'Vocabulary Building Exercise',tp:'worksheet'},
+    {n:'Reading Comprehension Sheet',tp:'worksheet'},
+    {n:'Writing Prompt Collection',tp:'worksheet'},
+    {n:'Listening Skills Practice',tp:'worksheet'},
+    {n:'Pronunciation Drill Sheet',tp:'worksheet'},
+    {n:'Phrasal Verb Worksheet',tp:'worksheet'},
+    {n:'Idiom Matching Worksheet',tp:'worksheet'},
+    {n:'Sentence Transformation Drill',tp:'worksheet'},
+    {n:'Cloze Test / Gap Fill',tp:'worksheet'},
+    {n:'Error Correction Worksheet',tp:'worksheet'},
+    {n:'Word Formation Worksheet',tp:'worksheet'}
+  ]},
+  activities:{t:'Interactive Activities',d:'Engaging classroom activities that boost participation and language output.',items:[
+    {n:'Icebreaker Activity Set',tp:'activity'},
+    {n:'Role-Play Scenarios',tp:'activity'},
+    {n:'Language Games Collection',tp:'activity'},
+    {n:'Group Discussion Topics',tp:'activity'},
+    {n:'Pair Work Activities',tp:'activity'},
+    {n:'Information Gap Activity',tp:'activity'},
+    {n:'Running Dictation',tp:'activity'},
+    {n:'Find Someone Who...',tp:'activity'},
+    {n:'Vocabulary Bingo Set',tp:'activity'},
+    {n:'Board Race Game',tp:'activity'},
+    {n:'Mingling Activity Pack',tp:'activity'},
+    {n:'Mini-Project Activity',tp:'activity'}
+  ]},
+  speaking:{t:'Speaking Activities',d:'Ready-to-generate speaking activities for every level.',items:[
+    {n:'Debate Card Set',tp:'speaking'},
+    {n:'Roleplay Scenario Pack',tp:'speaking'},
+    {n:'Conversation Dice Game',tp:'speaking'},
+    {n:'Hot Seat Interview Activity',tp:'speaking'},
+    {n:'Picture Description Task',tp:'speaking'},
+    {n:'Socratic Seminar Guide',tp:'speaking'},
+    {n:'Speed Dating Discussion',tp:'speaking'},
+    {n:'Opinion Line Spectrum',tp:'speaking'},
+    {n:'Storytelling Chain Activity',tp:'speaking'},
+    {n:'Pronunciation Minimal Pairs Drill',tp:'speaking'},
+    {n:'Two-Truths-One-Lie Pack',tp:'speaking'},
+    {n:'Balloon Debate Roles',tp:'speaking'}
+  ]},
+  materials:{t:'Teaching Materials',d:'Visual aids and supplementary teaching resources.',items:[
+    {n:'Visual Vocabulary Cards',tp:'material'},
+    {n:'Grammar Reference Chart',tp:'material'},
+    {n:'Conversation Starter Cards',tp:'material'},
+    {n:'Cultural Information Sheets',tp:'material'},
+    {n:'Language Level Guide',tp:'material'},
+    {n:'Phonetic Chart with Examples',tp:'material'},
+    {n:'Functional Language Posters',tp:'material'},
+    {n:'Classroom Language Cards',tp:'material'},
+    {n:'Topic Flashcard Set',tp:'material'},
+    {n:'Mind Map Templates',tp:'material'},
+    {n:'Sentence-Frame Stems Pack',tp:'material'},
+    {n:'Story-Sequence Cards',tp:'material'}
+  ]},
+  digital:{t:'Digital Resources',d:'Online tools, templates and asynchronous lesson blueprints.',items:[
+    {n:'Virtual Classroom Setup',tp:'digital'},
+    {n:'Online Quiz Template',tp:'digital'},
+    {n:'Digital Flashcard System',tp:'digital'},
+    {n:'Video Lesson Structure',tp:'digital'},
+    {n:'Interactive Presentation Template',tp:'digital'},
+    {n:'Padlet Activity Pack',tp:'digital'},
+    {n:'Kahoot Quiz Generator',tp:'digital'},
+    {n:'Google Forms Assessment',tp:'digital'},
+    {n:'Breakout Room Activity Plan',tp:'digital'},
+    {n:'Asynchronous Lesson Module',tp:'digital'},
+    {n:'AI Chatbot Practice Script',tp:'digital'},
+    {n:'Digital Storytelling Project',tp:'digital'}
+  ]},
+  games:{t:'Games & Warmers',d:'Quick warmers, fillers and full classroom games.',items:[
+    {n:'5-Minute Warm-Up Pack',tp:'game'},
+    {n:'Vocabulary Board Game',tp:'game'},
+    {n:'Grammar Auction Game',tp:'game'},
+    {n:'Backs-to-the-Board Race',tp:'game'},
+    {n:'Pictionary Word Set',tp:'game'},
+    {n:'Taboo Card Deck',tp:'game'},
+    {n:'Last Person Standing',tp:'game'},
+    {n:'Whisper Chain (Telephone)',tp:'game'},
+    {n:'Categories Speed Game',tp:'game'},
+    {n:'Mystery Object Description',tp:'game'},
+    {n:'Yes / No Question Game',tp:'game'},
+    {n:'Stop the Bus (5-Categories)',tp:'game'}
+  ]}
+};
+
+/* ═══ ARTIFACT PROMPT TEMPLATES ═══ */
+const ART_P={
+  'lesson-plan':'Role: A senior TEFL trainer producing classroom-ready materials.\n\nCreate a complete, customisable [N] for language teachers.\n\nInclude:\n1. Lesson at a glance — aim, sub-aim, CEFR level, age, class length, materials\n2. Anticipated language problems (form, meaning, pronunciation) with proactive solutions\n3. Stage table — stage / aim / interaction / time / procedure / teacher language / materials\n4. Differentiation plan for stronger and weaker learners\n5. Assessment evidence — how you know the aim is met (formative + summative)\n6. Homework + 1 follow-up lesson idea\n7. Teacher reflection prompts (3 questions to consider after teaching)\n\nFormat as a clean, photocopiable template with bold section headings. Use placeholders [in brackets] so any teacher can adapt it in minutes.',
+
+  'worksheet':'Role: A worksheet writer for language teachers.\n\nDesign a print-ready [N] that any teacher can customise in under 5 minutes.\n\nInclude:\n• Clear student-facing instructions in plain English\n• 4-6 varied exercise types (multiple choice, gap-fill, matching, transformation, short answer)\n• Progressive difficulty from controlled → freer practice\n• A final productive task that recycles target language\n• Extension activity for fast finishers\n• Answer key with brief explanations and references\n• Professional A4 layout suggestions (columns, boxes, white space)\n\nMust be adaptable from A1 to C2 with notes on what to simplify or extend at each end.',
+
+  'activity':'Role: A communicative-classroom activity designer.\n\nCreate a fully detailed [N] for language classrooms.\n\nInclude:\n• Clear learning outcome (language + skill + 21st-century skill)\n• Materials list with preparation time\n• Step-by-step teacher instructions with timings\n• Group sizes and interaction patterns (pair, group, mingle)\n• Language support box (8-10 useful phrases / sentence starters)\n• Variations for A2-B1 (simpler) and B2-C1 (more demanding)\n• 3 follow-up discussion questions\n• Tips for monitoring and feedback\n\nMake it zero-prep so a teacher could walk into class with just this page and run it confidently.',
+
+  'speaking':'Role: A speaking-activity designer for EFL/ESL teachers.\n\nCreate a fully detailed [N] with EVERY component a teacher needs.\n\n1. ACTIVITY OVERVIEW\n   • Learning aim and speaking sub-skill targeted\n   • CEFR level (e.g. B1-B2)\n   • Ideal class size and grouping\n   • Time: warm-up / main / wrap-up\n\n2. MATERIALS NEEDED\n   • Print-ready cards, prompts, visual aids — provide FULL content, not placeholders\n\n3. TEACHER INSTRUCTIONS\n   • Step-by-step setup with timing per stage\n   • How to model the activity (sample teacher language)\n   • Monitoring tips and intervention triggers\n\n4. STUDENT-FACING CONTENT\n   • All role cards / prompts / stimulus material ready to photocopy\n\n5. LANGUAGE SUPPORT BOX\n   • 8-10 useful phrases and sentence starters\n   • Key vocabulary with brief glosses\n\n6. DIFFERENTIATION\n   • Simplification for A2-B1\n   • Extension for B2-C1\n\n7. DEBRIEF\n   • 3 reflection questions\n   • Peer-feedback prompt sheet\n   • Teacher noticing / hot-correction tips\n\nDeliver completely zero-prep ready.',
+
+  'material':'Role: A visual learning designer for language classrooms.\n\nCreate a [N] for language learning.\n\nInclude:\n• Professional visual design suggestions (colours, layout, iconography)\n• Clear categorisation and organisation system\n• Customisable content areas the teacher can swap\n• Step-by-step instructions for classroom use\n• Adaptation guidelines per CEFR level\n• Examples of student tasks that exploit the material\n• Printing tips (A4 vs A3, lamination, paper weight)\n\nAim for a resource that feels like a small piece of professional design — students should want to engage with it.',
+
+  'digital':'Role: An online language-learning instructional designer.\n\nDesign a [N] for online or blended language learning.\n\nInclude:\n• Recommended platforms / tools and their setup steps\n• Interactive elements and engagement strategies that work in remote contexts\n• Synchronous vs asynchronous breakdown\n• Student progress-tracking mechanism\n• Accessibility features (captions, alt text, dyslexia-friendly fonts)\n• Privacy and safeguarding notes for under-18s\n• Best practices for online pedagogy (turn-taking, screen breaks, chat use)\n• Sample teacher messaging templates for clear async communication\n\nKeep it teacher-friendly: any educator should be able to launch this within one prep period.',
+
+  'game':'Role: A language-classroom game designer.\n\nDesign a fully playable [N] for language teachers.\n\nInclude:\n• Game aim (language + behavioural)\n• CEFR level and ideal class size\n• Materials (provide FULL content, no placeholders — write the cards, the prompts, the word lists)\n• Set-up time and play time\n• Step-by-step rules in numbered form\n• Sample teacher script for instructions and ICQs (instruction check questions)\n• Winning conditions and scoring\n• 2 variations (easier / harder)\n• Debrief and language-noticing follow-up\n• 1 take-home recycling task\n\nThe game must be zero-prep beyond printing/cutting and run smoothly without further teacher creation.'
+};
+
+/* ═══════════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════════ */
+function esc(s){const d=document.createElement('div');d.textContent=String(s);return d.innerHTML;}
+function toast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('show'),2400);
+}
+function copyText(k,btn){
+  const txt=get(k);
+  const ok=()=>{
+    const orig=btn.innerHTML;
+    btn.classList.add('ok');
+    btn.innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
+    toast('Copied to clipboard');
+    setTimeout(()=>{btn.innerHTML=orig;btn.classList.remove('ok');},2000);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(ok).catch(()=>fbCopy(txt,ok));
+  }else fbCopy(txt,ok);
+}
+function fbCopy(txt,cb){
+  const ta=document.createElement('textarea');
+  ta.value=txt;ta.style.cssText='position:fixed;top:-9999px;left:-9999px;opacity:0';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');cb();}catch(e){}
+  document.body.removeChild(ta);
+}
+function openLink(url){
+  const a=document.createElement('a');
+  a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+function toggleFav(id,btn){
+  if(FAVS.has(id)){FAVS.delete(id);btn.classList.remove('on');toast('Removed from favorites');}
+  else{FAVS.add(id);btn.classList.add('on');toast('Added to favorites');}
+  saveFavs();
+  updateFavCount();
+}
+function toggleAcc(id){
+  const b=document.getElementById('b-'+id);
+  const c=document.getElementById('c-'+id);
+  if(b)b.classList.toggle('open');
+  if(c)c.classList.toggle('open');
+}
+function updateFavCount(){
+  const el=document.getElementById('fav-cnt');
+  if(el)el.textContent=FAVS.size;
+}
+function getTotalCount(){
+  let total=0;
+  Object.values(TOOLS).forEach(v=>total+=v.items.length);
+  Object.values(PROMPTS).forEach(v=>total+=v.items.length);
+  Object.values(ARTIFACTS).forEach(v=>total+=v.items.length);
+  return total;
+}
+
+/* ═══════════════════════════════════════════
+   SIDEBAR
+   ═══════════════════════════════════════════ */
+function renderSidebar(){
+  document.querySelectorAll('.sec-btn').forEach(b=>b.classList.toggle('on',b.dataset.sec===SEC && VIEW==='normal'));
+  document.getElementById('fav-btn').classList.toggle('on',VIEW==='favorites');
+  const nav=document.getElementById('catnav');
+  if(VIEW==='favorites'){nav.innerHTML='';return;}
+  const cm={};
+  const src=SEC==='toolkits'?TOOLS:SEC==='prompts'?PROMPTS:ARTIFACTS;
+  Object.entries(src).forEach(([k,v])=>{cm[k]=v.items.length;});
+  nav.innerHTML=NAV[SEC].map(x=>`
+    <button class="cat-btn ${CAT===x.k?'on':''}" onclick="setCategory('${x.k}')">
+      <span class="cat-label">${x.l}</span>
+      ${cm[x.k]?`<span class="cnt">${cm[x.k]}</span>`:''}
+    </button>`).join('');
+  updateFavCount();
+  document.getElementById('total-cnt').textContent=getTotalCount();
+}
+
+/* ═══════════════════════════════════════════
+   PANE SWITCHING
+   ═══════════════════════════════════════════ */
+function showOverview(){
+  document.getElementById('ov-pane').classList.remove('hide');
+  document.getElementById('ct-pane').classList.remove('show');
+}
+function showContent(){
+  document.getElementById('ov-pane').classList.add('hide');
+  document.getElementById('ct-pane').classList.add('show');
+  document.getElementById('ct-pane').scrollTop=0;
+}
+
+/* ═══════════════════════════════════════════
+   RENDER
+   ═══════════════════════════════════════════ */
+function render(){
+  renderSidebar();
+  if(VIEW==='favorites'){
+    showContent();
+    renderFavorites();
+    return;
+  }
+  if(CAT==='overview'){showOverview();renderOverview();}
+  else{
+    showContent();
+    if(SEC==='toolkits')renderTools();
+    else if(SEC==='prompts')renderPrompts();
+    else if(SEC==='artifacts')renderArtifacts();
+  }
+}
+
+function hdr(secLabel,t,d){
+  return `<div class="ct-hdr">
+    <div class="crumbs"><span>${secLabel}</span><span class="sep">/</span><span class="cur">${t}</span></div>
+    <h2>${t}</h2>
+    <p>${d}</p>
+  </div>`;
+}
+
+function renderOverview(){
+  const map={
+    toolkits:{icon:'T',t:'Toolkits for Language Mastery',d:'Hand-picked AI and digital tools — from pronunciation coaches to lesson generators. Every category contains 10+ vetted resources for every part of the teaching cycle.'},
+    prompts:{icon:'P',t:'Prompt Bank for AI Teaching',d:'Production-quality prompts built on the RICCE framework. Plug in your level, topic and aim — get classroom-ready outputs from any AI assistant.'},
+    artifacts:{icon:'A',t:'Artifacts You Can Ship',d:'Generate lesson plans, worksheets, rubrics and activities instantly. Each artifact gives you a complete, customisable AI prompt designed for print-ready output.'}
+  };
+  const o=map[SEC];
+  const src=SEC==='toolkits'?TOOLS:SEC==='prompts'?PROMPTS:ARTIFACTS;
+  const totalItems=Object.values(src).reduce((s,v)=>s+v.items.length,0);
+  const totalCats=Object.keys(src).length;
+
+  const ricce=SEC==='prompts'?`
+    <div class="ricce-card">
+      <h3 class="gt" style="font-family:'Fraunces',serif;font-size:1.05rem;font-weight:900;margin-bottom:.45rem;text-align:center">RICCE Prompting Framework</h3>
+      <p style="color:var(--text-3);font-size:.82rem;margin-bottom:1rem;text-align:center">A structured approach for sharp, useful AI outputs.</p>
+      <div style="display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.1rem">
+        ${[['R','Role','Define who the AI should act as'],['I','Input','Specify the material to work on'],['C','Context','Background, purpose, audience, level'],['C','Constraints','Word count, style, format limits'],['E','Examples','Show the shape of the output you want']].map(([l,n,d])=>`
+          <div class="ricce-row">
+            <span class="ricce-letter">${l}</span>
+            <div style="font-size:.82rem"><b style="color:var(--text)">${n}:</b> <span style="color:var(--text-3)">${d}</span></div>
+          </div>`).join('')}
+      </div>
+      <div class="code"><span class="key">Role:</span> You are an IELTS Writing examiner.
+<span class="key">Input:</span> Student Task 2 essay (paste below).
+<span class="key">Context:</span> Assess per band descriptors; Coherence &amp; Cohesion focus.
+<span class="key">Constraints:</span> ≤ 150 words; bullets + band estimate.
+<span class="key">Examples:</span> Show one improved paragraph rewritten at band 7.</div>
+    </div>`:'';
+
+  document.getElementById('ov-pane').innerHTML=`
+    <div class="fu" style="display:flex;flex-direction:column;align-items:center;width:100%;max-width:600px;padding-bottom:2rem">
+      <div class="hero-icon"><span>${o.icon}</span></div>
+      <h2 class="hero-title gt-warm">${o.t}</h2>
+      <p class="hero-desc">${o.d}</p>
+      <div class="stats-strip">
+        <div class="stat-cell"><div class="stat-num">${totalItems}</div><div class="stat-lbl">Resources</div></div>
+        <div class="stat-cell"><div class="stat-num">${totalCats}</div><div class="stat-lbl">Categories</div></div>
+        <div class="stat-cell"><div class="stat-num">${FAVS.size}</div><div class="stat-lbl">Favorites</div></div>
+      </div>
+      <div class="hint">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        Pick a category from the sidebar, or press <kbd>/</kbd> to search
+      </div>
+      ${ricce}
+    </div>`;
+}
+
+function renderTools(){
+  const data=TOOLS[CAT];if(!data){CAT='overview';render();return;}
+  const q=Q.toLowerCase();
+  const items=data.items.filter(t=>!q||t.n.toLowerCase().includes(q)||t.d.toLowerCase().includes(q)||(t.tags||[]).some(tg=>tg.toLowerCase().includes(q)));
+  const secLabel='Toolkits';
+  const cards=items.map((t,i)=>{
+    const fi='tl-'+CAT+'-'+t.n;
+    const tagHtml=(t.tags||[]).map(tg=>`<span class="tag skill">${esc(tg)}</span>`).join('');
+    return `<div class="card fu d${Math.min(i+1,6)}" style="padding:1.35rem 1.4rem">
+      <div class="tool-head">
+        <h3 class="tool-title">${esc(t.n)}</h3>
+        <button class="fav ${FAVS.has(fi)?'on':''}" onclick="toggleFav('${fi}',this)" title="Favorite"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+      </div>
+      ${tagHtml?`<div class="tag-row">${tagHtml}</div>`:''}
+      <p class="tool-desc">${esc(t.d)}</p>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-primary" onclick="openLink('${t.u}')">
+          Open Tool
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </button>
+        <button class="btn btn-ghost" onclick="copyText('${store(t.u)}',this)">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy URL
+        </button>
+        <span class="url-t">${t.u.replace(/^https?:\/\//,'')}</span>
+      </div>
+    </div>`;
+  }).join('');
+  const empty=`<div class="empty"><div class="empty-ic"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div><div class="empty-t">No tools match your search</div><div class="empty-d">Try a different keyword or clear the search box.</div></div>`;
+  document.getElementById('ct-pane').innerHTML=`<div class="fu">${hdr(secLabel,data.t,data.d)}<div class="tool-grid">${cards||empty}</div></div>`;
+}
+
+function renderPrompts(){
+  const data=PROMPTS[CAT];if(!data){CAT='overview';render();return;}
+  const q=Q.toLowerCase();
+  const items=data.items.filter(p=>!q||p.n.toLowerCase().includes(q)||p.c.toLowerCase().includes(q)||(p.level||'').toLowerCase().includes(q));
+  const cards=items.map((p,i)=>{
+    const id='p-'+CAT+'-'+i;
+    const ck=store(p.c);
+    const fi='pr-'+id;
+    const lvlTag=p.level?`<span class="tag level">${esc(p.level)}</span>`:'';
+    return `<div class="card fu d${Math.min(i+1,6)}">
+      <div onclick="toggleAcc('${id}')" style="padding:1.05rem 1.3rem;display:flex;align-items:center;gap:.7rem;cursor:pointer;user-select:none">
+        <span style="font-weight:700;color:var(--text);font-size:.95rem;flex:1;font-family:'Fraunces',serif;letter-spacing:-.005em">${esc(p.n)}</span>
+        ${lvlTag}
+        <button class="fav ${FAVS.has(fi)?'on':''}" onclick="event.stopPropagation();toggleFav('${fi}',this)"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        <svg id="c-${id}" class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div id="b-${id}" class="acc-body">
+        <div style="padding:0 1.3rem 1.3rem">
+          <div class="code" style="margin-bottom:.85rem">${esc(p.c)}</div>
+          <div style="display:flex;justify-content:flex-end;gap:.5rem">
+            <button class="btn btn-primary" onclick="copyText('${ck}',this)">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Prompt
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  const empty=`<div class="empty"><div class="empty-ic"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div><div class="empty-t">No prompts match your search</div><div class="empty-d">Try a different keyword or clear the search box.</div></div>`;
+  document.getElementById('ct-pane').innerHTML=`<div class="fu">${hdr('Prompt Bank',data.t,data.d)}<div class="stack">${cards||empty}</div></div>`;
+}
+
+function renderArtifacts(){
+  const data=ARTIFACTS[CAT];if(!data){CAT='overview';render();return;}
+  const q=Q.toLowerCase();
+  const items=data.items.filter(a=>!q||a.n.toLowerCase().includes(q));
+  const cards=items.map((a,i)=>{
+    const id='a-'+CAT+'-'+i;
+    const tmpl=(ART_P[a.tp]||'Create a [N] template.').replace(/\[N\]/g,a.n.toLowerCase());
+    const ck=store(tmpl);
+    const fi='ar-'+id;
+    return `<div class="card fu d${Math.min(i+1,6)}">
+      <div onclick="toggleAcc('${id}')" style="padding:1.05rem 1.3rem;display:flex;align-items:center;gap:.7rem;cursor:pointer;user-select:none">
+        <span style="font-weight:700;color:var(--text);font-size:.95rem;flex:1;font-family:'Fraunces',serif;letter-spacing:-.005em">${esc(a.n)}</span>
+        <span class="tag type">${esc(a.tp)}</span>
+        <button class="fav ${FAVS.has(fi)?'on':''}" onclick="event.stopPropagation();toggleFav('${fi}',this)"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        <svg id="c-${id}" class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div id="b-${id}" class="acc-body">
+        <div style="padding:0 1.3rem 1.3rem">
+          <div class="code" style="margin-bottom:.85rem">${esc(tmpl)}</div>
+          <div style="display:flex;justify-content:flex-end;gap:.5rem">
+            <button class="btn btn-primary" onclick="copyText('${ck}',this)">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Prompt
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  const empty=`<div class="empty"><div class="empty-ic"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div><div class="empty-t">No artifacts match your search</div><div class="empty-d">Try a different keyword or clear the search box.</div></div>`;
+  document.getElementById('ct-pane').innerHTML=`<div class="fu">${hdr('Artifacts',data.t,data.d)}<div class="stack">${cards||empty}</div></div>`;
+}
+
+function renderFavorites(){
+  const all=[];
+  Object.entries(TOOLS).forEach(([cat,v])=>v.items.forEach(t=>{const fi='tl-'+cat+'-'+t.n;if(FAVS.has(fi))all.push({type:'tool',cat,data:t,fi});}));
+  Object.entries(PROMPTS).forEach(([cat,v])=>v.items.forEach((p,i)=>{const fi='pr-p-'+cat+'-'+i;if(FAVS.has(fi))all.push({type:'prompt',cat,data:p,idx:i,fi});}));
+  Object.entries(ARTIFACTS).forEach(([cat,v])=>v.items.forEach((a,i)=>{const fi='ar-a-'+cat+'-'+i;if(FAVS.has(fi))all.push({type:'artifact',cat,data:a,idx:i,fi});}));
+
+  if(all.length===0){
+    document.getElementById('ct-pane').innerHTML=`<div class="fu">${hdr('Favorites','Your Starred Resources','Star any tool, prompt or artifact and it shows up here for fast access.')}<div class="empty"><div class="empty-ic"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="empty-t">No favorites yet</div><div class="empty-d">Click the star on any card to add it.</div></div></div>`;
+    return;
+  }
+
+  const cards=all.map((item,i)=>{
+    if(item.type==='tool'){
+      const t=item.data;
+      const tagHtml=(t.tags||[]).map(tg=>`<span class="tag skill">${esc(tg)}</span>`).join('');
+      return `<div class="card fu d${Math.min(i+1,6)}" style="padding:1.3rem 1.4rem">
+        <div class="tag-row"><span class="tag type">Toolkit · ${item.cat}</span>${tagHtml}</div>
+        <div class="tool-head">
+          <h3 class="tool-title">${esc(t.n)}</h3>
+          <button class="fav on" onclick="toggleFav('${item.fi}',this);setTimeout(render,250)"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        </div>
+        <p class="tool-desc">${esc(t.d)}</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="openLink('${t.u}')">Open Tool</button>
+          <button class="btn btn-ghost" onclick="copyText('${store(t.u)}',this)">Copy URL</button>
+        </div>
+      </div>`;
+    }
+    if(item.type==='prompt'){
+      const p=item.data;const id='fp-'+i;const ck=store(p.c);
+      const lvlTag=p.level?`<span class="tag level">${esc(p.level)}</span>`:'';
+      return `<div class="card fu d${Math.min(i+1,6)}">
+        <div onclick="toggleAcc('${id}')" style="padding:1.05rem 1.3rem;display:flex;align-items:center;gap:.7rem;cursor:pointer">
+          <span class="tag type">Prompt · ${item.cat}</span>
+          <span style="font-weight:700;color:var(--text);font-size:.95rem;flex:1;font-family:'Fraunces',serif">${esc(p.n)}</span>
+          ${lvlTag}
+          <button class="fav on" onclick="event.stopPropagation();toggleFav('${item.fi}',this);setTimeout(render,250)"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <svg id="c-${id}" class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div id="b-${id}" class="acc-body">
+          <div style="padding:0 1.3rem 1.3rem">
+            <div class="code" style="margin-bottom:.85rem">${esc(p.c)}</div>
+            <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary" onclick="copyText('${ck}',this)">Copy Prompt</button></div>
+          </div>
+        </div>
+      </div>`;
+    }
+    if(item.type==='artifact'){
+      const a=item.data;const id='fa-'+i;
+      const tmpl=(ART_P[a.tp]||'Create a [N] template.').replace(/\[N\]/g,a.n.toLowerCase());
+      const ck=store(tmpl);
+      return `<div class="card fu d${Math.min(i+1,6)}">
+        <div onclick="toggleAcc('${id}')" style="padding:1.05rem 1.3rem;display:flex;align-items:center;gap:.7rem;cursor:pointer">
+          <span class="tag type">Artifact · ${a.tp}</span>
+          <span style="font-weight:700;color:var(--text);font-size:.95rem;flex:1;font-family:'Fraunces',serif">${esc(a.n)}</span>
+          <button class="fav on" onclick="event.stopPropagation();toggleFav('${item.fi}',this);setTimeout(render,250)"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <svg id="c-${id}" class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div id="b-${id}" class="acc-body">
+          <div style="padding:0 1.3rem 1.3rem">
+            <div class="code" style="margin-bottom:.85rem">${esc(tmpl)}</div>
+            <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary" onclick="copyText('${ck}',this)">Copy Prompt</button></div>
+          </div>
+        </div>
+      </div>`;
+    }
+  }).join('');
+
+  document.getElementById('ct-pane').innerHTML=`<div class="fu">${hdr('Favorites','Your Starred Resources',`${all.length} favorite${all.length===1?'':'s'} across toolkits, prompts and artifacts.`)}<div class="stack">${cards}</div></div>`;
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+function setSection(sec){SEC=sec;CAT='overview';Q='';VIEW='normal';document.getElementById('srch').value='';render();closeMobile();}
+function setCategory(cat){VIEW='normal';CAT=cat;render();closeMobile();}
+function toggleFavView(){
+  if(VIEW==='favorites'){VIEW='normal';CAT='overview';}
+  else{VIEW='favorites';}
+  render();closeMobile();
+}
+
+/* ═══════════════════════════════════════════
+   SEARCH
+   ═══════════════════════════════════════════ */
+let sT;
+function onSearch(v){
+  clearTimeout(sT);
+  sT=setTimeout(()=>{
+    Q=v;
+    if(v.trim()&&CAT==='overview'&&VIEW==='normal'){
+      const cats=NAV[SEC].filter(x=>x.k!=='overview');
+      if(cats.length)CAT=cats[0].k;
+    }
+    render();
+  },200);
+}
+
+/* ═══════════════════════════════════════════
+   KEYBOARD
+   ═══════════════════════════════════════════ */
+document.addEventListener('keydown',e=>{
+  const inSrch=document.activeElement===document.getElementById('srch');
+  if(e.key==='/'&&!inSrch){e.preventDefault();document.getElementById('srch').focus();return;}
+  if(e.key==='Escape'){document.getElementById('srch').blur();closeMobile();closeKbd();return;}
+  if(inSrch)return;
+  if(e.key==='1'){setSection('toolkits');}
+  else if(e.key==='2'){setSection('prompts');}
+  else if(e.key==='3'){setSection('artifacts');}
+  else if(e.key==='f'||e.key==='F'){toggleFavView();}
+  else if(e.key==='?'){openKbd();}
+});
+
+/* ═══════════════════════════════════════════
+   MOBILE & MODALS
+   ═══════════════════════════════════════════ */
+function toggleMobile(){
+  document.getElementById('sb').classList.toggle('open');
+  document.getElementById('mob-ov').style.display=document.getElementById('sb').classList.contains('open')?'block':'none';
+}
+function closeMobile(){
+  document.getElementById('sb').classList.remove('open');
+  document.getElementById('mob-ov').style.display='none';
+}
+function openKbd(){document.getElementById('kbd-modal').classList.add('open');}
+function closeKbd(){document.getElementById('kbd-modal').classList.remove('open');}
+
+/* ═══ BOOT ═══ */
+render();
+</script>
+</body>
+</html>

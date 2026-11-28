@@ -1,0 +1,139 @@
+---
+layout: layouts/base.njk
+permalink: index.html
+bodyClass: home
+---
+{% from "partials/icons.njk" import icon %}
+{%- set projectCount = (site.pages | where("group", "projects") | whereNot("kind", "hub")).length -%}
+{%- set roadmapCount = (site.pages | where("icon", "route")).length -%}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="hero-orb">
+      <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+      <div class="orbit"><span class="node" style="left:50%;top:-5px"></span><span class="node" style="left:6%;top:72%"></span></div>
+      <div class="orbit rev"><span class="node" style="right:2%;top:30%"></span></div>
+      <div class="core">AI</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-content">
+      <p class="eyebrow rise">English Preparatory Program · FSMVÜ</p>
+      <h1 id="hero-title" class="rise rise-2">FSM V.U. Artificial Intelligence Unit</h1>
+      <p class="lead rise rise-3">{{ site.tagline }}</p>
+      <div class="btn-row rise rise-4">
+        <a class="btn btn-cyan btn-lg" href="{{ site.contact.prep }}" target="_blank" rel="noopener">Learn More {{ icon("arrow", "ico ico-sm") }}</a>
+        <a class="btn btn-ghost btn-lg" href="projects.html">Explore projects</a>
+      </div>
+      <div class="hero-meta rise rise-4">
+        <div><b>{{ projectCount }}</b>projects &amp; tools</div>
+        <div><b>{{ roadmapCount }}</b>unit roadmaps</div>
+        <div><b>Eaquals</b>accredited</div>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#about" aria-label="Scroll to About us">Scroll{{ icon("chev", "ico ico-sm") }}</a>
+</section>
+
+<section class="section section-ink-2" id="about">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">About Us</p>
+      <h2 class="h-section" style="color:#fff">Preparing teachers as future technology leaders.</h2>
+    </div>
+    <p class="big-quote">{{ text.about }}</p>
+  </div>
+</section>
+
+<section class="section" id="activities">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">What We Do</p>
+      <h2 class="h-section">Training, projects, events and community</h2>
+    </div>
+    <div class="grid grid-4">
+      {%- for a in text.activities %}
+      <article class="card card-center">
+        <div class="card-ico">{{ icon(a.icon) }}</div>
+        <h3>{{ a.title }}</h3>
+        <p class="mb-0">{{ a.description }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-ink" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Our Projects</p>
+      <h2 class="h-section" style="color:#fff">Built by teachers, for teachers</h2>
+    </div>
+    <div class="grid grid-3">
+      {%- for p in text.featuredProjects %}
+      <a class="card card-ink pcard" href="{{ p.href }}">
+        <div class="pcard-visual v{{ loop.index }}">{{ icon(p.icon) }}</div>
+        <div class="pcard-body">
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.description }}</p>
+          <div class="tags">{% for t in p.tags %}<span class="tag tag-ink">{{ t }}</span>{% endfor %}</div>
+          <span class="arrow-link">View Project {{ icon("arrow") }}</span>
+        </div>
+      </a>
+      {%- endfor %}
+    </div>
+    <div class="center mt-l"><a class="btn btn-cyan" href="projects.html">View All Projects {{ icon("arrow", "ico ico-sm") }}</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="section-head mb-0">
+        <p class="eyebrow">Toolbox</p>
+        <h2 class="h-section">Open a tool</h2>
+      </div>
+      <a class="arrow-link" href="resources.html">All resources {{ icon("arrow") }}</a>
+    </div>
+    <div class="dir">
+      {%- for k in site.pages | where("kind", "tool") %}
+      <a class="dir-item" href="{{ k.file }}">
+        <span class="card-ico">{{ icon(k.icon) }}</span>
+        <span><h3>{{ k.title }}</h3><p>{{ k.description }}</p></span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="articles">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">Articles</p>
+      <h2 class="h-section">Reading &amp; news</h2>
+    </div>
+    <div class="grid grid-2">
+      {%- for b in text.blogPosts %}
+      <a class="card" href="{{ b.href }}">
+        <div class="lcard-visual {{ 'v-cyan' if loop.index == 1 else 'v-ink' }}">{{ icon("doc" if loop.index == 1 else "news") }}</div>
+        <h3>{{ b.title }}</h3>
+        <p>{{ b.excerpt }}</p>
+        <span class="arrow-link">Read More {{ icon("arrow") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+    <div class="center mt-l"><a class="btn btn-outline" href="updates.html">Read All Posts</a></div>
+  </div>
+</section>
+
+<section class="section section-ink" id="contact">
+  <div class="wrap-narrow center">
+    <p class="eyebrow">Contact Us</p>
+    <h2 class="h-section" style="color:#fff">Let’s work together</h2>
+    <p class="lead" style="margin-inline:auto">{{ text.contactText }}</p>
+    <div class="btn-row" style="justify-content:center;margin-top:28px">
+      <a class="btn btn-cyan btn-lg" href="mailto:{{ site.contact.email }}">{{ icon("mail", "ico ico-sm") }} Send Email</a>
+      <a class="btn btn-ghost btn-lg" href="keep-in-touch.html">Digital business card</a>
+    </div>
+  </div>
+</section>

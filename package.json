@@ -1,0 +1,14 @@
+{
+  "name": "eltfuture",
+  "private": true,
+  "description": "FSM AI Unit (Prep FSMAI) website – Eleventy build for GitHub Pages",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.0.0",
+    "js-yaml": "4.1.0"
+  },
+  "type": "module"
+}

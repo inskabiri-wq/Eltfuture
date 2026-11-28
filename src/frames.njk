@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+permalink: "{{ fp.file }}"
+eleventyComputed:
+  title: "{{ fp.title }}"
+  description: "{{ fp.description }}"
+---
+{% from "partials/icons.njk" import icon %}
+{%- set g = site.groups | findBy("key", fp.group) -%}
+{%- set src = fp.embed if fp.kind == "tool" else fp.app -%}
+<div class="frame-bar">
+  <div class="wrap frame-bar-row">
+    <span class="card-ico">{{ icon(fp.icon) }}</span>
+    <div class="frame-title">
+      <nav class="crumbs-mini" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><a href="{{ g.file }}">{{ g.title }}</a></nav>
+      <h1>{{ fp.title }}</h1>
+    </div>
+    <div class="frame-actions">
+      <button class="btn btn-sm btn-outline" data-share="" data-share-title="{{ fp.title }} · {{ site.name }}" aria-label="Share">{{ icon("share", "ico ico-sm") }}<span>Share</span></button>
+      <a class="btn btn-sm btn-ink" href="{{ src }}" target="_blank" rel="noopener" aria-label="Open {{ fp.title }} full screen">{{ icon("expand", "ico ico-sm") }}<span>Full screen</span></a>
+    </div>
+  </div>
+</div>
+<div class="frame-wrap" data-online="{{ 'required' if fp.kind == 'app' else 'optional' }}">
+  <div class="frame-loading" aria-hidden="true"><div>Loading {{ fp.appTitle or fp.title }}…</div></div>
+  <iframe src="{{ src }}" title="{{ fp.appTitle or fp.title }}"{% if fp.kind == "app" %} allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"{% else %} allow="clipboard-read; clipboard-write; fullscreen; web-share"{% endif %}></iframe>
+  <div class="frame-offline" hidden>
+    {{ icon("wifi-off") }}
+    <h2>You’re offline</h2>
+    <p class="muted">{{ fp.appTitle or fp.title }} runs on Google Apps Script and needs an internet connection.</p>
+  </div>
+</div>
+<p class="sr-only">{{ fp.description }}</p>

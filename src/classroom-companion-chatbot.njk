@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+permalink: classroom-companion-chatbot.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+{%- set c = text.companion -%}
+<section class="page-hero has-crumbs">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">📚 Classroom Companion · AI-Powered Teaching Assistant</p>
+      <h1>Your Classroom Companion &amp; Lesson Planner</h1>
+      <p class="lead">{{ c.lead }}</p>
+      <div class="btn-row">
+        <a class="btn btn-cyan btn-lg" href="{{ c.chatbot }}" target="_blank" rel="noopener">Start Planning Now {{ icon("arrow", "ico ico-sm") }}</a>
+        <a class="btn btn-ghost btn-lg" href="#how">How it works</a>
+      </div>
+    </div>
+    <div class="chat" aria-label="Example conversation">
+      <div class="chat-head"><span class="av" aria-hidden="true">🎓</span><div><b>Classroom Companion</b><span>Your AI Lesson Planner</span></div></div>
+      <div class="chat-body">
+        {%- for m in c.demo %}<div class="bubble {{ m.from }}">{{ m.text }}</div>{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How It Works</p>
+      <h2 class="h-section">From prompt to lesson in seconds</h2>
+      <p class="lead">No setup needed. Just open the chatbot and start a conversation — like talking to a brilliant co-teacher.</p>
+    </div>
+    <div class="steps">
+      {%- for s in c.steps %}
+      <div class="step"><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div>
+      {%- endfor %}
+    </div>
+    <div class="center mt-l">
+      <a class="btn btn-ink btn-lg" href="{{ c.chatbot }}" target="_blank" rel="noopener">{{ icon("chat", "ico ico-sm") }} Launch Chatbot</a>
+      <p class="muted" style="margin-top:14px;font-size:.85rem">Built with ❤️ for educators everywhere · Powered by ChatGPT</p>
+    </div>
+  </div>
+</section>

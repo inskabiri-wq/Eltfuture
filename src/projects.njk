@@ -1,0 +1,42 @@
+---
+layout: layouts/base.njk
+permalink: projects.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("grid") }}</div>
+    <p class="eyebrow">Our Projects Showcase</p>
+    <h1>Our Projects</h1>
+    <p class="lead">Toolkits, vocabulary hubs, lesson plans, calculators, dashboards and booking systems built by the FSM AI Unit for teachers and students of the English Preparatory Program.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="grid grid-3">
+      {%- for p in text.featuredProjects %}
+      <a class="card pcard" href="{{ p.href }}">
+        <div class="pcard-visual v{{ loop.index }}">{{ icon(p.icon) }}</div>
+        <div class="pcard-body">
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.description }}</p>
+          <div class="tags">{% for t in p.tags %}<span class="tag tag-cyan">{{ t }}</span>{% endfor %}</div>
+          <span class="arrow-link">View Project {{ icon("arrow") }}</span>
+        </div>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">All projects</p>
+      <h2 class="h-section">Everything in one place</h2>
+    </div>
+    {% set dirGroup = "projects" %}{% include "partials/directory.njk" %}
+  </div>
+</section>

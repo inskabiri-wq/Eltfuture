@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+permalink: handbook.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("shield") }}</div>
+    <p class="eyebrow">AI Framework · Academic integrity</p>
+    <h1>FSMVU AI Handbooks</h1>
+    <p class="lead">AI use guidelines for teachers and students at FSMVU, and the UNESCO AI competency frameworks they build on.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap" data-filter-scope>
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Filter by audience">
+        <button class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="Teachers" aria-pressed="false">For teachers</button>
+        <button class="chip" data-filter="Students" aria-pressed="false">For students</button>
+      </div>
+    </div>
+    <div class="files">
+      {%- for h in text.handbooks %}
+      <a class="file-row" href="{{ h.href }}" target="_blank" rel="noopener" data-tags="{{ h.audience }}">
+        <span class="badge badge-{{ h.type | lower }}">{{ h.type }}</span>
+        <span><h3>{{ h.title }}</h3><p>{{ h.by }} · for {{ h.audience | lower }} · {{ h.href | host }}</p></span>
+        <span class="go">{{ icon("external") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+    <p class="empty" data-filter-empty hidden>Nothing matches that filter.</p>
+  </div>
+</section>
