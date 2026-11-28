@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+permalink: offline.html
+title: Offline
+description: You are offline.
+eleventyExcludeFromCollections: true
+---
+{% from "partials/icons.njk" import icon %}
+<section class="section">
+  <div class="wrap offline-box">
+    {{ icon("wifi-off") }}
+    <h1>You’re offline</h1>
+    <p class="muted">This page hasn’t been saved on this device yet. Pages you have visited, and the main pages of the site, still work offline.</p>
+    <div class="btn-row" style="justify-content:center"><a class="btn btn-ink" href="./">Go to Home</a><button class="btn btn-outline" onclick="location.reload()">Try again</button></div>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+---
+layout: layouts/base.njk
+permalink: updates.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("bell") }}</div>
+    <p class="eyebrow">Updates</p>
+    <h1>Nice to Know</h1>
+    <p class="lead">AI news, the events where we presented, featured articles, the unit roadmaps and the needs analysis.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    {%- set nice = [
+      { "title": "Articles", "href": "articles.html", "icon": "doc", "text": "Featured articles, videos and essential resources." },
+      { "title": "Roadmap", "href": "ai-roadmap.html", "icon": "route", "text": "AI Teaching Initiatives Roadmap and the other unit roadmaps." },
+      { "title": "News", "href": "news.html", "icon": "news", "text": "AI Daily News." },
+      { "title": "Events", "href": "events.html", "icon": "mic", "text": "Standardizing AI in Higher Education and the Eaquals conferences." },
+      { "title": "Need Analysis", "href": "needs-analysis.html", "icon": "clipboard", "text": "Need Analysis 25-26 for teachers." }
+    ] %}
+    <div class="grid grid-3">
+      {%- for n in nice %}
+      <a class="card {% if loop.index == 1 %}card-ink {% endif %}" href="{{ n.href }}">
+        <div class="card-ico">{{ icon(n.icon) }}</div>
+        <h3>{{ n.title }}</h3>
+        <p>{{ n.text }}</p>
+        <span class="arrow-link">Open {{ icon("arrow") }}</span>
+      </a>
+      {%- endfor %}
+      <a class="card" href="resources.html">
+        <div class="card-ico">{{ icon("folder") }}</div>
+        <h3>All roadmaps</h3>
+        <p>AI, MDU, CPD, SaSu and Testing roadmaps.</p>
+        <span class="arrow-link">Resources {{ icon("arrow") }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" style="padding-top:0">
+  <div class="wrap">
+    <a class="banner" href="{{ text.eaqualsBadge.href }}" target="_blank" rel="noopener">
+      <div>
+        <small>{{ text.eaqualsBadge.label }}</small>
+        <h2>{{ text.eaqualsBadge.title }}</h2>
+        <p>{{ text.eaqualsBadge.text }}</p>
+      </div>
+      <span class="btn btn-cyan">View conference {{ icon("arrow", "ico ico-sm") }}</span>
+    </a>
+  </div>
+</section>

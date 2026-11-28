@@ -1,0 +1,49 @@
+---
+layout: layouts/base.njk
+permalink: events.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+{%- set e = text.event -%}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("mic") }}</div>
+    <p class="eyebrow">{{ e.kicker }}</p>
+    <h1>{{ e.title }}</h1>
+    <p class="lead">{{ e.subtitle }}</p>
+    <div class="btn-row">
+      <a class="btn btn-cyan btn-lg" href="{{ e.site }}" target="_blank" rel="noopener">{{ e.siteLabel }} {{ icon("external", "ico ico-sm") }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-ink-2">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">EAQUALS International Conferences</p>
+      <h2 class="h-section" style="color:#fff">Where We Presented</h2>
+      <p class="lead">{{ e.conferencesIntro }}</p>
+    </div>
+    <div class="grid grid-2">
+      {%- for c in e.conferences %}
+      <a class="card card-ink conf" href="{{ c.href }}" target="_blank" rel="noopener">
+        <span class="flag" aria-hidden="true">{{ c.flag }}</span>
+        <span class="place">{{ c.place }}</span>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.meta }}</p>
+        <span class="arrow-link">{{ c.cta }} {{ icon("arrow") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="inline-links">
+      {%- for l in e.links %}<a href="{{ l.href }}" target="_blank" rel="noopener">{{ l.title }} ↗</a>{% endfor %}
+      <a href="./">Prep AI Resources</a>
+    </div>
+    <p class="muted" style="margin-top:12px;font-size:.88rem">{{ e.footer }}</p>
+  </div>
+</section>

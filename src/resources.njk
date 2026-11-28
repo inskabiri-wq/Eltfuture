@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+permalink: resources.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("folder") }}</div>
+    <p class="eyebrow">Resources</p>
+    <h1>Need to Know</h1>
+    <p class="lead">Toolkits, unit roadmaps and AI handbooks for the English Preparatory Program.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="grid grid-3">
+      {%- for n in text.needToKnow %}
+      <article class="card">
+        <div class="card-ico">{{ icon(n.icon) }}</div>
+        <h3>{{ n.title }}</h3>
+        <p class="mb-0">{{ n.description }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Library</p>
+      <h2 class="h-section">Toolkits, roadmaps &amp; handbooks</h2>
+    </div>
+    {% set dirGroup = "resources" %}{% include "partials/directory.njk" %}
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+permalink: needs-analysis.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+{%- set na = text.needsAnalysis -%}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("clipboard") }}</div>
+    <p class="eyebrow">Needs Analysis · 2025–2026</p>
+    <h1>{{ na.title }}</h1>
+    <div class="btn-row">
+      <a class="btn btn-cyan btn-lg" href="{{ na.href }}" target="_blank" rel="noopener">Open the Need Analysis {{ icon("external", "ico ico-sm") }}</a>
+    </div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="wrap-narrow">
+    <div class="notice">
+      {{ icon("external") }}
+      <div><h3>Opens in a new tab</h3><p>The needs analysis is published as a Claude artifact at {{ na.href | host }}.</p></div>
+    </div>
+  </div>
+</section>

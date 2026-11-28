@@ -1,0 +1,28 @@
+{#- Filterable directory of a group's pages. Needs `dirGroup` set before include. -#}
+{% from "partials/icons.njk" import icon %}
+{%- set items = site.pages | where("group", dirGroup) | whereNot("kind", "hub") -%}
+{%- set kindNames = { "tool": "Interactive tool", "app": "Live app", "page": "Page", "external": "External link" } -%}
+<div data-filter-scope>
+  <div class="toolbar">
+    <div class="chips" role="group" aria-label="Filter by type">
+      <button class="chip" data-filter="all" aria-pressed="true">All ({{ items.length }})</button>
+      {%- for k, label in kindNames %}
+      {%- set n = (items | where("kind", k)).length %}
+      {%- if n %}<button class="chip" data-filter="{{ k }}" aria-pressed="false">{{ label }}s ({{ n }})</button>{% endif %}
+      {%- endfor %}
+    </div>
+    <label class="filter-input">{{ icon("search", "ico ico-sm") }}<span class="sr-only">Filter</span><input type="search" data-filter-text placeholder="Filter…"></label>
+  </div>
+  <div class="dir">
+    {%- for k in items %}
+    <a class="dir-item" href="{{ k | pageHref }}" data-tags="{{ k.kind }}"{% if k.kind == "external" %} target="_blank" rel="noopener"{% endif %}>
+      <span class="card-ico">{{ icon(k.icon) }}</span>
+      <span>
+        <h3>{{ k.title }}{% if k.kind == "external" %} <span class="ext">↗</span>{% endif %} <span class="kind kind-{{ k.kind }}">{{ kindNames[k.kind] }}</span></h3>
+        <p>{{ k.description }}</p>
+      </span>
+    </a>
+    {%- endfor %}
+  </div>
+  <p class="empty" data-filter-empty hidden>Nothing matches that filter.</p>
+</div>

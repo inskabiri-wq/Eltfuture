@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+permalink: 404.html
+title: Page not found
+description: This page does not exist.
+eleventyExcludeFromCollections: true
+---
+{% from "partials/icons.njk" import icon %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Error 404</p>
+    <h1>We couldn’t find that page.</h1>
+    <p class="lead">It may have moved when the site left Google Sites. Try search, or start from one of these.</p>
+    <div class="btn-row">
+      <button class="btn btn-cyan" data-search-open>{{ icon("search", "ico ico-sm") }} Search the site</button>
+      <a class="btn btn-ghost" href="./">Home</a>
+      <a class="btn btn-ghost" href="projects.html">Projects</a>
+      <a class="btn btn-ghost" href="resources.html">Resources</a>
+    </div>
+  </div>
+</section>
+<script>
+  /* Old Google Sites paths (/projects/ai-language-hub, /home …) → the new flat pages */
+  (function () {
+    var known = {{ site.pages | json | safe }}.map(function (p) { return p.file; }).filter(Boolean);
+    var path = location.pathname.replace(/\/+$/, "");
+    var last = path.split("/").pop() || "";
+    var target = last === "home" ? "index.html" : last.replace(/\.html$/, "") + ".html";
+    if (known.indexOf(target) < 0 || target === last) return;
+    var m = path.match(/^(.*?\/)(?:home|about-us|projects|resources|updates)(?:\/|$)/);
+    var base = m ? m[1] : path.replace(/[^/]*$/, "");
+    location.replace(base + target);
+  })();
+</script>
