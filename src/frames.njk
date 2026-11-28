@@ -13,17 +13,31 @@ eleventyComputed:
     <span class="card-ico">{{ icon(fp.icon) }}</span>
     <div class="frame-title">
       <nav class="crumbs-mini" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><a href="{{ g.file }}">{{ g.title }}</a></nav>
-      <h1>{{ fp.title }}</h1>
+      <h1>{{ fp.title }}{% if fp.members %} <span class="lock">{{ icon("lock") }} FSM only</span>{% endif %}</h1>
     </div>
     <div class="frame-actions">
       <button class="btn btn-sm btn-outline" data-share="" data-share-title="{{ fp.title }} · {{ site.name }}" aria-label="Share">{{ icon("share", "ico ico-sm") }}<span>Share</span></button>
-      <a class="btn btn-sm btn-ink" href="{{ src }}" target="_blank" rel="noopener" aria-label="Open {{ fp.title }} full screen">{{ icon("expand", "ico ico-sm") }}<span>Full screen</span></a>
+      <button class="btn btn-sm btn-ink" data-fullscreen aria-label="Show {{ fp.title }} full screen">{{ icon("expand", "ico ico-sm") }}<span>Full screen</span></button>
     </div>
   </div>
 </div>
 <div class="frame-wrap" data-online="{{ 'required' if fp.kind == 'app' else 'optional' }}">
   <div class="frame-loading" aria-hidden="true"><div>Loading {{ fp.appTitle or fp.title }}…</div></div>
-  <iframe src="{{ src }}" title="{{ fp.appTitle or fp.title }}"{% if fp.kind == "app" %} allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"{% else %} allow="clipboard-read; clipboard-write; fullscreen; web-share"{% endif %}></iframe>
+  <iframe {% if fp.members %}data-src{% else %}src{% endif %}="{{ src }}" title="{{ fp.appTitle or fp.title }}"{% if fp.kind == "app" %} allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"{% else %} allow="clipboard-read; clipboard-write; fullscreen; web-share"{% endif %}></iframe>
+  {%- if fp.members %}
+  <div class="gate" data-gate>
+    <div class="gate-card" role="dialog" aria-modal="false" aria-labelledby="gate-title">
+      <div class="gate-ico">{{ icon("lock") }}</div>
+      <h2 id="gate-title">FSM members only</h2>
+      <p>{{ fp.appTitle or fp.title }} contains internal data of Fatih Sultan Mehmet Vakıf University. You need permission to open it: sign in with your <b>@fsm.edu.tr</b> Google account.</p>
+      <div class="btn-row">
+        <button class="btn btn-cyan" data-gate-open>{{ icon("lock", "ico ico-sm") }} I’m an FSM member – open</button>
+        <a class="btn btn-outline" href="./">Back to home</a>
+      </div>
+      <p class="fine">Not an FSM member? You don’t have permission to view this page. If the app doesn’t load after signing in, <a href="{{ src }}" target="_blank" rel="noopener">open it in a new tab</a>.</p>
+    </div>
+  </div>
+  {%- endif %}
   <div class="frame-offline" hidden>
     {{ icon("wifi-off") }}
     <h2>You’re offline</h2>

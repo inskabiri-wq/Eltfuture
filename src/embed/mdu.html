@@ -70,7 +70,7 @@
     .content-title {
       font-size: clamp(2.5rem, 5vw, 3.5rem);
       font-weight: 800;
-      background: linear-gradient(90deg, #a5c3f7, #c6a7ff);
+      background: linear-gradient(90deg, #F0F4F8, #5EC5E5);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -281,7 +281,7 @@
     }
 
     .btn-launch:hover {
-      background-color: #a5c3f7;
+      background-color: #F0F4F8;
       transform: scale(1.02);
     }
 
@@ -317,6 +317,25 @@
       }
     }
   </style>
+
+<!--fsm-theme-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style id="fsm-theme">
+html, body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important; -webkit-font-smoothing: antialiased; }
+code, pre, kbd, .mono, [class*="mono"] { font-family: 'JetBrains Mono', ui-monospace, monospace !important; }
+h1, h2, h3, h4 { font-family: 'Inter', system-ui, sans-serif !important; letter-spacing: -.02em; }
+::selection { background: #00B4D8; color: #0D1B2A; }
+:focus-visible { outline: 3px solid #00B4D8 !important; outline-offset: 2px; }
+* { scrollbar-color: #415A77 transparent; }
+
+:root {
+  --bg-main:#0D1B2A; --bg-card:#1B263B; --text-primary:#F0F4F8; --text-secondary:#8D9DB4;
+  --accent-primary:#00B4D8; --accent-secondary:#5EC5E5; --border-color:#2E4060;
+  --button-bg:#00B4D8; --button-text:#0D1B2A;
+}
+h1 { background-image: linear-gradient(90deg, #F0F4F8, #5EC5E5) !important; }
+</style>
+<!--/fsm-theme-->
 </head>
 <body>
   <div class="dashboard">

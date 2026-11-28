@@ -170,6 +170,35 @@
     if (!navigator.onLine && wrap.dataset.online === "required") $(".frame-offline", wrap)?.removeAttribute("hidden");
   });
 
+  /* ---------- FSM members-only gate + in-page full screen ---------- */
+  $$("[data-gate]").forEach((gate) => {
+    const wrap = gate.closest(".frame-wrap");
+    const frame = $("iframe", wrap);
+    const open = () => {
+      if (!frame.src) frame.src = frame.dataset.src;
+      gate.hidden = true;
+      try { sessionStorage.setItem("fsm-member", "1"); } catch {}
+    };
+    $("[data-gate-open]", gate).addEventListener("click", open);
+    let ok = false; try { ok = sessionStorage.getItem("fsm-member") === "1"; } catch {}
+    if (ok) open(); else wrap.classList.add("is-loaded");
+  });
+  $$("[data-fullscreen]").forEach((b) => b.addEventListener("click", () => {
+    const wrap = $(".frame-wrap");
+    if (!wrap) return;
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => wrap.classList.toggle("is-max"));
+    else wrap.classList.toggle("is-max");
+  }));
+
+  /* ---------- Home: 3D robot ---------- */
+  const robot = $("[data-robot]");
+  if (robot) {
+    const ready = () => robot.classList.add("is-ready");
+    $("spline-viewer", robot)?.addEventListener("load-complete", ready);
+    setTimeout(ready, 15000);
+  }
+
   /* ---------- PWA: install button + service worker ---------- */
   let deferred = null;
   const installBtns = $$("[data-install]");

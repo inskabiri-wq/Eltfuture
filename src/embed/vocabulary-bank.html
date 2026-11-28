@@ -17,12 +17,12 @@
         theme: {
           extend: {
             colors: {
-              'navy-dark': '#0a192f',
-              'navy-light': '#112240',
-              'slate-light': '#a8b2d1',
-              'slate-dark': '#8892b0',
-              'accent-orange': '#ff7a18',
-              'accent-cyan': '#64ffda',
+              'navy-dark': '#0D1B2A',
+              'navy-light': '#1B263B',
+              'slate-light': '#C3CEDC',
+              'slate-dark': '#8D9DB4',
+              'accent-orange': '#00B4D8',
+              'accent-cyan': '#5EC5E5',
             },
             animation: {
               'fade-in-up': 'fade-in-up 0.8s ease-out forwards',
@@ -46,8 +46,8 @@
 <style>
     /* Base styling for the dark theme */
     body {
-      background-color: #0a192f; /* navy-dark */
-      color: #a8b2d1; /* slate-light */
+      background-color: #0D1B2A; /* navy-dark */
+      color: #C3CEDC; /* slate-light */
       overflow-x: hidden;
     }
 
@@ -64,7 +64,7 @@
         height: 100vh;
         top: 0;
         left: 0;
-        background: #0a192f;
+        background: #0D1B2A;
         overflow: hidden;
         z-index: -1;
     }
@@ -83,7 +83,7 @@
     }
 
     .background span:nth-child(1) {
-        color: #ff7a18;
+        color: #00B4D8;
         top: 5%;
         left: 20%;
         animation-duration: 40s;
@@ -92,7 +92,7 @@
         box-shadow: -40vmin 0 5.2699805904vmin currentColor;
     }
     .background span:nth-child(2) {
-        color: #64ffda;
+        color: #5EC5E5;
         top: 80%;
         left: 10%;
         animation-duration: 45s;
@@ -101,7 +101,7 @@
         box-shadow: 40vmin 0 5.875322895vmin currentColor;
     }
     .background span:nth-child(3) {
-        color: #ff7a18;
+        color: #00B4D8;
         top: 90%;
         left: 85%;
         animation-duration: 50s;
@@ -110,7 +110,7 @@
         box-shadow: 40vmin 0 5.097024887vmin currentColor;
     }
     .background span:nth-child(4) {
-        color: #64ffda;
+        color: #5EC5E5;
         top: 50%;
         left: 50%;
         animation-duration: 42s;
@@ -119,7 +119,7 @@
         box-shadow: -40vmin 0 5.1787010271vmin currentColor;
     }
     .background span:nth-child(5) {
-        color: #ff7a18;
+        color: #00B4D8;
         top: 10%;
         left: 90%;
         animation-duration: 48s;
@@ -138,6 +138,22 @@
   }
 }
 </script>
+
+<!--fsm-theme-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style id="fsm-theme">
+html, body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important; -webkit-font-smoothing: antialiased; }
+code, pre, kbd, .mono, [class*="mono"] { font-family: 'JetBrains Mono', ui-monospace, monospace !important; }
+h1, h2, h3, h4 { font-family: 'Inter', system-ui, sans-serif !important; letter-spacing: -.02em; }
+::selection { background: #00B4D8; color: #0D1B2A; }
+:focus-visible { outline: 3px solid #00B4D8 !important; outline-offset: 2px; }
+* { scrollbar-color: #415A77 transparent; }
+
+body, .background { background-color:#0D1B2A !important; color:#C3CEDC !important; }
+.background span { display:none !important; }
+.background { background-image: linear-gradient(rgba(119,141,169,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(119,141,169,.07) 1px, transparent 1px) !important; background-size: 48px 48px !important; }
+</style>
+<!--/fsm-theme-->
 </head>
   <body>
     <!-- Animated Background -->

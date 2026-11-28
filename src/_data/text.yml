@@ -97,7 +97,7 @@ lessonPlans:
   intro: >-
     Unlock your potential with our cutting-edge AI classes — tailored lesson plans, real-world
     practice, and instant feedback across seven core skills.
-  note: Each category opens a curated Google Drive folder with AI-built lesson plans.
+  note: Each category opens a curated Google Drive folder with AI-built lesson plans. The folders open for FSM members signed in with an fsm.edu.tr Google account.
   categories:
     - title: Reading
       icon: book
@@ -126,7 +126,6 @@ lessonPlans:
     - title: Pronunciation
       icon: wave
       description: Perfect your accent with detailed phonetic feedback and guided practice.
-      # On the Google Site this pointed to the same folder as Vocabulary – please check.
       href: https://drive.google.com/drive/folders/155OWcJLE1hBY_Dt8wJxYlN87mVpn8r2-
 
 companion:

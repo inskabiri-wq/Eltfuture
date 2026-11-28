@@ -179,7 +179,7 @@ main:focus { outline: none; }
 .hero .btn-row { margin-top: 28px; }
 .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line-dark); font-size: var(--fs-sm); color: var(--mist); }
 .hero-meta b { color: var(--light); font-size: 1.35rem; display: block; font-weight: 800; letter-spacing: -.02em; }
-.scroll-cue { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: .68rem; letter-spacing: .25em; text-transform: uppercase; color: var(--mist); display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; }
+.scroll-cue { z-index: 3; position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: .68rem; letter-spacing: .25em; text-transform: uppercase; color: var(--mist); display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; }
 .scroll-cue .ico { color: var(--cyan); animation: bob 1.6s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(5px); } }
 
@@ -457,3 +457,63 @@ a.pcard:hover .pcard-visual .ico { transform: scale(1.1) rotate(-4deg); }
   .scroll-cue { display: none; }
   .big-quote { font-size: 1.2rem; }
 }
+
+/* ---------- Home hero: 3D robot (Spline scene from the original home page) ---------- */
+.hero-robot { position: absolute; inset: 0; z-index: 0; }
+.hero-robot spline-viewer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.robot-loader { position: absolute; right: 22%; top: 45%; width: 48px; height: 48px; border-radius: 50%; border: 5px solid var(--steel); border-bottom-color: var(--cyan); animation: spin 1s linear infinite; }
+.hero-robot.is-ready .robot-loader { display: none; }
+.hero-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(5, 11, 19, .82) 0%, rgba(5, 11, 19, .45) 38%, transparent 62%), linear-gradient(0deg, #050B13 0%, transparent 30%); }
+.hero > .wrap { position: relative; z-index: 2; pointer-events: none; }
+.hero .btn, .hero a { pointer-events: auto; }
+.hero { min-height: min(92vh, 900px); }
+@media (max-width: 760px) {
+  .hero { min-height: 92vh; }
+  .hero-shade { background: linear-gradient(0deg, rgba(5, 11, 19, .96) 0%, rgba(5, 11, 19, .7) 45%, rgba(5, 11, 19, .15) 75%); }
+  .robot-loader { right: 50%; top: 30%; transform: translateX(50%); }
+}
+
+/* ---------- News ---------- */
+.section-news { background: var(--white); border-bottom: 1px solid var(--line); }
+.news-count { font-weight: 500; opacity: .7; font-size: .78rem; }
+.news-card { gap: 10px; }
+.news-card h3 { font-size: 1.12rem; line-height: 1.3; margin: 0; }
+.news-card h3 a { text-decoration: none; }
+.news-card h3 a:hover { color: var(--brand); text-decoration: underline; }
+.news-card p { margin: 0; font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.news-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .8rem; color: var(--muted); }
+.news-foot { margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.news-foot .source { margin: 0; padding: 0; }
+.news-featured { padding: clamp(24px, 3.4vw, 40px); border-radius: var(--r-lg); background: linear-gradient(135deg, var(--ink), var(--ink-2)); color: var(--light); min-height: 220px; box-shadow: var(--shadow); }
+.news-featured h2 { font-size: var(--fs-2xl); color: #fff; margin: 14px 0 10px; }
+.news-featured h2 a { text-decoration: none; }
+.news-featured h2 a:hover { color: var(--cyan); }
+.news-featured .lead { color: #B4C3D6; margin-bottom: 0; }
+.news-featured .news-meta { color: var(--mist); }
+.news-featured .btn-row { margin-top: 22px; }
+.news-featured .btn-outline { color: var(--light); }
+.news-featured .empty { color: var(--mist); border-color: var(--line-dark); }
+.news-loading { display: flex; align-items: center; gap: 12px; color: var(--mist); min-height: 160px; }
+.spinner { width: 22px; height: 22px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .15); border-top-color: var(--cyan); animation: spin .9s linear infinite; display: inline-block; }
+.is-loading .sk { display: block; height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--paper-2), #F7F9FB, var(--paper-2)); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+.is-loading .sk-tag { width: 90px; height: 20px; border-radius: 99px; }
+.is-loading .sk-title { height: 20px; width: 85%; }
+.is-loading .sk-short { width: 55%; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+@media (min-width: 1000px) { .hero-robot { left: 30%; } }
+
+/* ---------- FSM members-only lock ---------- */
+.lock { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: .64rem; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: #FDECEC; color: #A32020; font-weight: 500; }
+.lock .ico { width: 11px; height: 11px; }
+.gate { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 24px; background: radial-gradient(60% 60% at 50% 0%, rgba(0, 180, 216, .12), transparent 70%), var(--paper); overflow-y: auto; }
+.gate-card { width: min(520px, 100%); background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-lg); padding: clamp(24px, 4vw, 36px); text-align: center; animation: pop .25s var(--ease); }
+.gate-ico { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 18px; display: grid; place-items: center; background: var(--ink); color: var(--cyan); }
+.gate-ico .ico { width: 30px; height: 30px; }
+.gate-card h2 { font-size: 1.45rem; margin-bottom: 8px; }
+.gate-card p { color: var(--muted); font-size: .95rem; }
+.gate-card .btn-row { justify-content: center; margin-top: 20px; }
+.gate-card .fine { font-size: .78rem; color: var(--muted); margin: 18px 0 0; }
+.gate-card .fine a { color: var(--brand); }
+.frame-wrap:fullscreen iframe, .frame-wrap.is-max iframe { height: 100vh; height: 100dvh; }
+.frame-wrap.is-max { position: fixed; inset: 0; z-index: 85; }

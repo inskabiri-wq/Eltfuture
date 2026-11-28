@@ -2,6 +2,7 @@
 layout: layouts/base.njk
 permalink: index.html
 bodyClass: home
+scripts: [news]
 ---
 {% from "partials/icons.njk" import icon %}
 {%- set projectCount = (site.pages | where("group", "projects") | whereNot("kind", "hub")).length -%}
@@ -9,13 +10,12 @@ bodyClass: home
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-bg" aria-hidden="true">
     <div class="hero-grid"></div>
-    <div class="hero-orb">
-      <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-      <div class="orbit"><span class="node" style="left:50%;top:-5px"></span><span class="node" style="left:6%;top:72%"></span></div>
-      <div class="orbit rev"><span class="node" style="right:2%;top:30%"></span></div>
-      <div class="core">AI</div>
-    </div>
   </div>
+  <div class="hero-robot" data-robot>
+    <span class="robot-loader" aria-hidden="true"></span>
+    <spline-viewer url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" loading-anim-type="none" aria-label="Interactive 3D robot"></spline-viewer>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-content">
       <p class="eyebrow rise">English Preparatory Program · FSMVÜ</p>
@@ -32,7 +32,20 @@ bodyClass: home
       </div>
     </div>
   </div>
-  <a class="scroll-cue" href="#about" aria-label="Scroll to About us">Scroll{{ icon("chev", "ico ico-sm") }}</a>
+  <a class="scroll-cue" href="#news" aria-label="Scroll to AI Daily News">Scroll{{ icon("chev", "ico ico-sm") }}</a>
+</section>
+
+<section class="section-tight section-news" id="news" data-news-api="{{ site.newsApi }}">
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="section-head mb-0">
+        <p class="eyebrow">AI Daily News</p>
+        <h2 class="h-section">Today in AI</h2>
+      </div>
+      <a class="btn btn-ink" href="news.html">{{ icon("news", "ico ico-sm") }} All news <span class="news-count"><span data-news-total>77</span> articles</span></a>
+    </div>
+    <div class="grid grid-3" data-news-feed="3"></div>
+  </div>
 </section>
 
 <section class="section section-ink-2" id="about">

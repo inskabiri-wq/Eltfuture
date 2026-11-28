@@ -1,0 +1,47 @@
+---
+layout: layouts/base.njk
+permalink: news.html
+bodyClass: dark-top
+scripts: [news]
+---
+{% from "partials/icons.njk" import icon %}
+<div data-news-api="{{ site.newsApi }}" hidden></div>
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("news") }}</div>
+    <p class="eyebrow">AI Daily News</p>
+    <h1>AI Daily News</h1>
+    <p class="lead">Curated AI updates for the FSMVÜ community.</p>
+  </div>
+</section>
+
+<section class="section-tight" data-news-app>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Category">
+        <button class="chip" data-news-cat="all">🌐 All</button>
+        <button class="chip" data-news-cat="ai-tools">🛠️ AI Tools</button>
+        <button class="chip" data-news-cat="research">🔬 Research</button>
+        <button class="chip" data-news-cat="industry">💼 Industry</button>
+        <button class="chip" data-news-cat="education">🎓 Education AI</button>
+      </div>
+      <span class="muted" style="font-size:.85rem" data-news-count></span>
+    </div>
+
+    <article class="news-featured" aria-live="polite" data-news-featured></article>
+    <div class="btn-row" style="margin-top:16px">
+      <button class="btn btn-ink" data-news-random>🎲 Random Article</button>
+      <button class="btn btn-outline" data-news-prev disabled>← Previous</button>
+    </div>
+
+    <div class="toolbar mt-l">
+      <div class="section-head mb-0">
+        <p class="eyebrow">More stories</p>
+        <h2 class="h-section">Keep reading</h2>
+      </div>
+      <button class="btn btn-outline btn-sm" data-news-more>{{ icon("loop", "ico ico-sm") }} Show other stories</button>
+    </div>
+    <div class="grid grid-3" data-news-grid></div>
+    <p class="muted" style="margin-top:28px;font-size:.85rem">Made with 💜 for the <a href="https://prep.fsm.edu.tr" target="_blank" rel="noopener">FSMVÜ Prep</a> community.</p>
+  </div>
+</section>
