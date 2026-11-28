@@ -65,5 +65,11 @@
   {% include "partials/search.njk" %}
   <div class="toast" role="status" aria-live="polite" hidden></div>
   <script src="assets/js/site.js?v={{ buildId }}" defer></script>
+  {%- for s in scripts or [] %}
+  <script src="assets/js/{{ s }}.js?v={{ buildId }}" defer></script>
+  {%- endfor %}
+  {%- if selfFile == "index.html" %}
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@2.0.225/build/spline-viewer.js"></script>
+  {%- endif %}
 </body>
 </html>
