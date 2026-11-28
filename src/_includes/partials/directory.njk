@@ -18,7 +18,7 @@
     <a class="dir-item" href="{{ k | pageHref }}" data-tags="{{ k.kind }}"{% if k.kind == "external" %} target="_blank" rel="noopener"{% endif %}>
       <span class="card-ico">{{ icon(k.icon) }}</span>
       <span>
-        <h3>{{ k.title }}{% if k.kind == "external" %} <span class="ext">↗</span>{% endif %} <span class="kind kind-{{ k.kind }}">{{ kindNames[k.kind] }}</span></h3>
+        <h3>{{ k.title }}{% if k.kind == "external" %} <span class="ext">↗</span>{% endif %} <span class="kind kind-{{ k.kind }}">{{ kindNames[k.kind] }}</span>{% if k.members %} <span class="lock">{{ icon("lock") }} FSM only</span>{% endif %}</h3>
         <p>{{ k.description }}</p>
       </span>
     </a>

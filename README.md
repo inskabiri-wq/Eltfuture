@@ -6,7 +6,7 @@ The website of the **FSM V.U. Artificial Intelligence Unit**, moved from Google 
 **Live:** https://inskabiri-wq.github.io/Eltfuture/
 
 - Built with [Eleventy](https://www.11ty.dev/) from the files in `src/`.
-- Published automatically by GitHub Actions (`.github/workflows/deploy.yml`) on every push to `main`. A change is live about a minute later.
+- Published from the **`gh-pages` branch**, which holds the built files. After editing `main`, rebuild and push it (see *Publishing* below). If GitHub Actions is allowed for the repo, `.github/workflows/deploy.yml` can publish on every push instead.
 - Installable as an app (PWA) and works offline for pages you have visited.
 - `original/` holds the untouched capture of the Google Site: the HTML of all 26 pages, the source code of every embed, and screenshots.
 
@@ -18,7 +18,9 @@ Open the file on GitHub, click the pencil icon, edit, and **Commit changes**. No
 | --- | --- |
 | Menu, page titles, page descriptions, project list, Apps Script links, roadmaps, contact e-mail, social links | `src/_data/site.json` |
 | Home page texts, What We Do, featured projects, team, Need to Know, handbooks, lesson-plan folders, Classroom Companion, articles, videos, essential resources, events, business card | `src/_data/text.yml` |
-| Interactive tools (AI Language Hub, Vocabulary Bank, Online Report Calculator, Claude Power Vocabulary, MDU) | `src/embed/*.html` – the original embed code, unchanged |
+| Interactive tools (AI Language Hub, Vocabulary Bank, Online Report Calculator, Claude Power Vocabulary, MDU) | `src/embed/*.html` – the original embed code plus a site-theme block added by `tools/theme-tools.py` |
+| AI Daily News (home page section and News page) | Live from the AI Daily News Apps Script API (`newsApi` in `site.json`); articles are managed in that app's Sheet |
+| Look of the Apps Script apps, and FSM-only access | `apps-script/` – theme blocks to paste and step-by-step instructions |
 | Colours, fonts, spacing | `src/assets/css/main.css` (tokens at the top, in `:root`) |
 | Logo, icons, share image | `src/assets/img/`, `src/assets/icons/` |
 
@@ -36,12 +38,27 @@ Open the file on GitHub, click the pencil icon, edit, and **Commit changes**. No
 
 | Type | Pages | How it works |
 | --- | --- | --- |
-| Page | Home, About us, Keep in Touch, AI Lesson Plans, Classroom Companion, Needs Analysis, Handbook, Events, Articles, the 3 hubs | Rebuilt in the new design from the original text and links |
+| Page | Home (with the 3D robot and AI Daily News), About us, Keep in Touch, AI Lesson Plans, Classroom Companion, Needs Analysis, Handbook, Events, Articles, the 3 hubs | Rebuilt in the new design from the original text and links |
 | Interactive tool | AI Language Hub, Vocabulary Bank, Online Report Calculator, Claude Power Vocabulary, MDU | The original embed code, shown full-height under the site header |
-| Live app | Result Analysis, Feedback Dashboard, Lab Appointment System, AI / MDU / CPD / SaSu / Testing Roadmaps, News | The Google Apps Script web app, embedded; it still runs on Google |
+| Live app (🔒 FSM only) | Result Analysis, Feedback Dashboard, Lab Appointment System, AI / MDU / CPD / SaSu / Testing Roadmaps | The Google Apps Script web app, embedded behind an "FSM members only" screen; it still runs on Google. Restrict real access in Apps Script, see `apps-script/README.md` |
+| News | News page and the home page | Built in the site design from the public AI Daily News API |
 | External link | EAP Dashboard | Opens the Apps Script dashboard in a new tab, as on the Google Site |
 
 Old Google Sites addresses such as `/projects/ai-language-hub` are redirected to the new pages by `404.html`.
+
+## Publishing
+
+```bash
+npm ci && npm run build
+cd _site && git init -q -b gh-pages && git add -A && git commit -qm "Build" \
+  && git push -f https://github.com/inskabiri-wq/Eltfuture gh-pages
+```
+
+GitHub Pages serves the `gh-pages` branch: **Settings → Pages → Deploy from a branch → gh-pages / root**.
+
+## Members-only pages
+
+Pages with `"members": true` in `site.json` show an "FSM members only" screen and load nothing until the visitor confirms. They also get a 🔒 badge in menus and lists. Because the site is public, the real protection is Google's "Who has access" setting on each Apps Script app; see `apps-script/README.md`.
 
 ## Run locally
 

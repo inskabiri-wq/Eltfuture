@@ -1,0 +1,62 @@
+# Google Apps Script apps: theme and FSM-only access
+
+Eight apps on the site run on Google Apps Script. Their data stays in Google Sheets, so two things are set inside each Apps Script project, not on this website:
+1. **The look:** paste the matching theme block so the app has the same design as the site.
+2. **Who can open it:** limit it to FSM accounts, so outsiders get Google's own "You need permission" page.
+
+| App on the site | Theme block to paste | Apps Script web app |
+| --- | --- | --- |
+| AI Roadmap | `theme-ai-roadmap.html` | AI Teaching Initiatives Roadmap |
+| MDU Roadmap | `theme-mdu-roadmap.html` | MDU Roadmap 2025-2026 |
+| CPD Roadmap | `theme-cpd-roadmap.html` | CPD Roadmap 2025-2026 |
+| SaSu Roadmap | `theme-sasu-roadmap.html` | Project Roadmap |
+| Testing Roadmap | `theme-testing-roadmap.html` | Testing Unit Roadmap |
+| Result Analysis | `theme-result-analysis.html` | Prep Results Analyzer |
+| Feedback Dashboard | `theme-feedback-dashboard.html` | FSM Prep Feedback Dashboard |
+| Lab Appointment System | `theme-lab-appointment-system.html` | FSM Lab Booking |
+
+The exact web-app links are in `src/_data/site.json` (the `"app"` field of each page).
+
+**Not in this list:**
+- **AI Daily News:** the site now shows it natively and reads its public news API. Leave that app's access as **Anyone**, or the news on the home page stops working.
+- **EAP Dashboard:** left as it is for now.
+
+---
+
+## 1. Apply the theme (about 2 minutes per app)
+
+1. Open the app's project at [script.google.com](https://script.google.com).
+2. Open the HTML file that holds the page, usually `Index.html`. It's the one with `<head>` near the top.
+3. On GitHub, open the matching `theme-….html` file in this folder, click **Raw**, and copy everything.
+4. Paste it on a new line **just before `</head>`**, then save with Ctrl+S.
+5. Publish it: **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**.
+   - Editing the existing deployment keeps the **same URL**, so the website needs no change.
+   - Don't use "New deployment": it creates a new URL.
+
+**To undo:** delete everything between `FSM AI site theme · START` and `FSM AI site theme · END`, save, and deploy again.
+
+The block only changes colours and fonts. Status colours are kept (done green, in progress amber, paused purple, errors red), and the app's code, data and passwords are untouched.
+
+## 2. Make the app FSM-only (about 1 minute per app)
+
+Do this for every app in the table above:
+
+1. **Deploy → Manage deployments → ✏️ Edit**.
+2. Set **Execute as** to **Me**. This keeps reading your Sheets working.
+3. Set **Who has access** to **Anyone within your university**.
+4. Choose **Version: New version**, then click **Deploy**. The URL stays the same.
+
+After this:
+- **Outside FSM:** someone without an fsm.edu.tr account who opens the app, from the website or directly, gets Google's **"You need permission"** page. They never see the data.
+- **FSM member, already signed in:** the app opens normally inside the website.
+- **FSM member, not signed in:** Google asks them to sign in. Some browsers (Safari, Firefox) block that sign-in inside an embedded frame. In that case the website's lock screen offers **open it in a new tab**, where sign-in always works.
+
+The "FSM members only" screen on the website is a notice, not a lock: the website is public. The real lock is the **Who has access** setting above.
+
+## Regenerating the blocks
+
+The blocks come from `tools/make-apps-script-themes.py`. Change colours there and run:
+
+```bash
+python3 tools/make-apps-script-themes.py
+```
