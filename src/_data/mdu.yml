@@ -1,0 +1,67 @@
+# MDU · AI Language Learning Toolkits (rendered by src/mdu.njk).
+# Formerly the embedded tool src/embed/mdu.html.
+title: AI Language Learning Toolkits
+intro: AI platforms, interactive tools and publisher platforms for every part of language learning and teaching.
+
+categories:
+  - id: interactive
+    title: Interactive Learning & Games
+    icon: puzzle
+    summary: Games, quizzes and classroom activities that get every student taking part.
+    items:
+      - name: Wordwall
+        url: https://www.wordwall.net
+        tags: [Interactive]
+        description: Create interactive games, quizzes and activities for classroom use. Perfect for engaging students with customisable content.
+      - name: Wayground
+        url: https://wayground.com/
+        tags: [Quiz Platform]
+        description: Interactive quiz platform (formerly Quizizz) for engaging student assessments and real-time feedback.
+      - name: Quizizz
+        url: https://www.quizizz.com
+        tags: [Gamified]
+        description: Gamified quizzes and interactive learning activities that make assessment fun and engaging for students.
+      - name: Gimkit
+        url: https://www.gimkit.com
+        tags: [Live Gaming]
+        description: Live learning game platform with student-created content and competitive gameplay elements.
+      - name: Teach This
+        url: https://www.teach-this.com
+        tags: [ESL Resources]
+        description: Comprehensive ESL worksheets, activities and teaching resources for English language instruction.
+      - name: Blooket
+        url: https://www.blooket.com/
+        tags: [Gamified]
+        description: Engaging game-based learning platform where students compete in various game modes while reviewing content.
+
+  - id: publishers
+    title: Publisher Platforms
+    icon: book
+    summary: Digital coursebooks and learning resources from the major ELT publishers.
+    items:
+      - name: Cambridge One
+        url: https://www.cambridgeone.org/login
+        tags: [Publisher]
+        description: Cambridge University Press digital learning platform with comprehensive coursebooks and resources.
+      - name: Macmillan Education
+        url: https://www.macmillaneducationeverywhere.com/
+        tags: [Digital Books]
+        description: Macmillan's comprehensive digital textbooks and interactive resources platform.
+      - name: Oxford Bookshelf
+        url: https://www.oxfordlearnersbookshelf.com/
+        tags: [Oxford Press]
+        description: Oxford University Press digital textbooks and comprehensive learning resources.
+      - name: National Geographic
+        url: https://learn.eltngl.com/
+        tags: [Content Rich]
+        description: National Geographic Learning's digital resources with authentic content and coursebooks.
+
+  - id: institutional
+    title: Institutional Platform
+    icon: clipboard
+    summary: Platforms licensed by the institution for placement and exams.
+    items:
+      - name: EFS+
+        url: https://learn.elltechnologies.com/login
+        tags: [Institutional]
+        description: EFS+ placement and exam platform access for institutional use.

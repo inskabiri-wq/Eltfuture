@@ -1,4 +1,4 @@
-/* Prep AI Unit – site behaviours (no dependencies) */
+/* Prep AI – site behaviours (no dependencies) */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];

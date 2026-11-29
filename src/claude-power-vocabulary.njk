@@ -1,0 +1,99 @@
+---js
+{
+  layout: "layouts/base.njk",
+  permalink: "claude-power-vocabulary.html",
+  title: "Claude Power Vocabulary",
+  bodyClass: "dark-top",
+  scripts: ["power"],
+  eleventyComputed: { pp: (data) => data["power-phrases"] }
+}
+---
+{% from "partials/icons.njk" import icon %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("terminal") }}</div>
+    <p class="eyebrow">Prep AI · Prompting</p>
+    <h1>Claude Power Vocabulary</h1>
+    <p class="lead">{{ pp.phrases.length }} short phrases that make Claude give you better teaching materials. Copy one, add it to your prompt, done.</p>
+  </div>
+</section>
+
+<section class="section-tight pp">
+  <div class="wrap">
+    <ol class="pp-steps" aria-label="How to use">
+      <li><span class="pp-num" aria-hidden="true">1</span><span><b>Pick a goal</b> – what do you want to fix?</span></li>
+      <li><span class="pp-num" aria-hidden="true">2</span><span><b>Copy a phrase</b> – tap it to copy.</span></li>
+      <li><span class="pp-num" aria-hidden="true">3</span><span><b>Add it to your prompt</b> – at the end is fine.</span></li>
+    </ol>
+
+    <form class="pp-builder" data-pp-builder aria-labelledby="pp-b-title" onsubmit="return false">
+      <div class="pp-b-head">
+        <h2 id="pp-b-title">Prompt builder</h2>
+        <p>Choose a task and level, tick up to 3 phrases, then copy.</p>
+      </div>
+      <div class="pp-b-row">
+        <label class="pp-field"><span>Task</span>
+          <select data-pp-task>
+            {%- for t in pp.tasks %}<option value="{{ t.prompt }}">{{ t.label }}</option>{% endfor %}
+          </select>
+        </label>
+        <label class="pp-field"><span>Level (CEFR)</span>
+          <select data-pp-level>
+            {%- for l in pp.levels %}<option{% if l == "B1" %} selected{% endif %}>{{ l }}</option>{% endfor %}
+          </select>
+        </label>
+      </div>
+      <fieldset class="pp-ticks">
+        <legend>Add phrases <span class="pp-count" data-pp-count aria-live="polite">0 of 3</span></legend>
+        {%- for p in pp.phrases %}{% if p.add %}
+        <label class="pp-tick"><input type="checkbox" value="{{ p.add }}"><span>{{ p.phrase }}</span></label>
+        {%- endif %}{% endfor %}
+      </fieldset>
+      <div class="pp-preview-wrap">
+        <p class="pp-label" id="pp-prev-label">Your prompt</p>
+        <p class="pp-preview" data-pp-preview aria-labelledby="pp-prev-label"></p>
+        <button type="button" class="btn btn-cyan btn-sm" data-pp-copy data-copy="">{{ icon("copy", "ico ico-sm") }}<span data-copy-label>Copy prompt</span></button>
+      </div>
+    </form>
+
+    <div data-filter-scope>
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Filter by goal">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          {%- for g in pp.goals %}
+          <button type="button" class="chip" data-filter="{{ g.key }}" aria-pressed="false">{{ g.title }}</button>
+          {%- endfor %}
+        </div>
+      </div>
+
+      {%- for g in pp.goals %}
+      <section class="pp-group" data-tags="{{ g.key }}" aria-labelledby="pp-g-{{ g.key }}">
+      <h2 class="pp-goal" id="pp-g-{{ g.key }}">{{ icon(g.icon) }}{{ g.title }}</h2>
+      <div class="pp-grid">
+        {%- for p in pp.phrases %}{% if p.goal == g.key %}
+        <article class="pp-card">
+          <button type="button" class="pp-chip" data-copy="{{ p.phrase }}" aria-label="Copy phrase: {{ p.phrase }}">
+            <code>{{ p.phrase }}</code><span class="pp-chip-act" aria-hidden="true">{{ icon("copy", "ico ico-sm") }}<span data-copy-label>Copy</span></span>
+          </button>
+          <p class="pp-does">{{ p.does }}</p>
+          {%- if p.example %}
+          <details class="pp-ex">
+            <summary>Example</summary>
+            <p>{{ p.example }}</p>
+            <button type="button" class="pp-ex-copy" data-copy="{{ p.example }}">{{ icon("copy", "ico ico-sm") }}<span data-copy-label>Copy example</span></button>
+          </details>
+          {%- endif %}
+        </article>
+        {%- endif %}{% endfor %}
+      </div>
+      </section>
+      {%- endfor %}
+      <p class="empty" data-filter-empty hidden>Nothing matches that filter.</p>
+    </div>
+
+    <div class="notice mt-l">
+      {{ icon("spark") }}
+      <div><h3>Tip: two or three is enough</h3><p>A couple of clear phrases in your first message work better than a long paragraph of explanation.</p></div>
+    </div>
+  </div>
+</section>

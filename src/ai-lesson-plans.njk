@@ -36,3 +36,29 @@ bodyClass: dark-top
     </div>
   </div>
 </section>
+
+{%- set pl = text.planner %}
+<section class="section section-ink planner" id="lesson-planner" aria-labelledby="planner-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{{ pl.kicker }}</p>
+      <h2 id="planner-title" class="mf-statement" style="color:#fff">{{ pl.title }}</h2>
+      <p class="lead">{{ pl.lead }}</p>
+      <div class="tags" style="margin:20px 0 28px">{% for f in pl.features %}<span class="tag tag-ink">{{ f }}</span>{% endfor %}</div>
+      <div class="btn-row">
+        {%- if pl.href %}
+        <a class="btn btn-cyan btn-lg" href="{{ pl.href }}" target="_blank" rel="noopener">{{ icon("spark", "ico ico-sm") }} Open the planner in Claude</a>
+        {%- else %}
+        <a class="btn btn-cyan btn-lg" href="mailto:{{ site.contact.email }}?subject=Prep%20Lesson%20Planner%20access">{{ icon("mail", "ico ico-sm") }} Ask for access</a>
+        {%- endif %}
+      </div>
+      <p class="muted" style="margin-top:14px;font-size:.88rem;color:var(--mist)">Runs in Claude (claude.ai). You need a Claude account to use it.</p>
+    </div>
+    <ol class="planner-steps">
+      {%- for st in pl.steps %}
+      <li><span class="mf-num">{{ "0" ~ loop.index }}</span><div><h3>{{ st.title }}</h3><p>{{ st.text }}</p></div></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
