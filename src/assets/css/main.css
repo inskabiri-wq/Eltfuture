@@ -897,3 +897,28 @@ a.pcard:hover .pcard-visual .ico { transform: scale(1.1) rotate(-4deg); }
 
 .lock { font-size: .74rem; }
 .mdu-meta .tag { font-size: .76rem; }
+
+/* ===== Same colour for every card in a set (no single dark card among white ones) ===== */
+.talk-next { background: #fff; border-color: var(--line); color: inherit; }
+.talk-next h3, .talk-next .talk-title { color: var(--ink); }
+.talk-next .talk-meta { color: var(--muted); }
+.talk-next .talk-theme { color: var(--steel); }
+.talk-next .talk-place, .talk-next .arrow-link { color: var(--brand); }
+.talk-next .talk-sessions, .talk-next .talk-sessions li { border-color: var(--line); }
+.skill-planner { background: #fff; border-color: var(--line); color: inherit; }
+.skill-planner h3 { color: var(--ink); }
+.skill-planner p { color: var(--muted); }
+.skill-planner .arrow-link { color: var(--brand); }
+@media (min-width: 900px) {
+  .ed-lead { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+  .ed-lead .ed-num { color: var(--mist); }
+  .ed-lead .ed-kicker { color: var(--brand); }
+  .ed-lead .ed-meta { color: var(--muted); }
+  .ed-lead .ed-go { border-color: var(--line); color: var(--ink); }
+  .ed-lead:hover .ed-go { background: var(--ink); border-color: var(--ink); color: #fff; }
+}
+/* one colour per set: icons, project headers, video headers, MDU badges */
+.skill .card-ico, .skill:nth-child(3n+2) .card-ico, .skill:nth-child(3n) .card-ico, .skill-planner .card-ico { background: var(--cyan-50); color: var(--brand); }
+.pcard-visual.v2, .pcard-visual.v3 { background: linear-gradient(135deg, var(--ink-2), var(--brand)); color: var(--sky); }
+.lcard-visual.v-cyan, .lcard-visual.v-ink { background: linear-gradient(135deg, #050B13, var(--ink-2)); color: var(--cyan); }
+.mdu-grid > li:nth-child(3n+2) .mdu-mono, .mdu-grid > li:nth-child(3n) .mdu-mono { background: var(--cyan-50); color: var(--brand); }
