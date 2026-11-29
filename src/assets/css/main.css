@@ -731,3 +731,42 @@ a.pcard:hover .pcard-visual .ico { transform: scale(1.1) rotate(-4deg); }
 .news-featured h2 { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.8rem); line-height: 1.05; }
 .news-card h3 { font-size: 1.5rem; line-height: 1.12; }
 .vcard-top h1, .frame-title h1 { font-family: var(--font); }
+
+/* ===== Prompt builder v2 ===== */
+.pp-builder { gap: 26px; padding: clamp(22px, 3.4vw, 40px); }
+.pp-b-head .eyebrow { color: var(--sky); }
+.pp-b-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 1.5rem + 2vw, 3rem); line-height: 1.02; letter-spacing: -.005em; color: #fff; margin: 0 0 10px; }
+.pp-b-head h2 em { font-style: italic; color: var(--cyan); }
+.pp-b-head p { font-size: var(--fs-md); max-width: 60ch; }
+.pp-step { border: 0; padding: 0; margin: 0; min-width: 0; }
+.pp-step legend, .pp-legend { display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 12px; font-size: var(--fs-sm); font-weight: 600; color: #fff; }
+.pp-sn { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--cyan); color: var(--cyan); font-family: var(--mono); font-size: .72rem; }
+.pp-tasks { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.pp-task, .pp-level { position: relative; display: grid; gap: 4px; padding: 16px; border-radius: var(--r); border: 1px solid var(--line-dark); background: rgba(255, 255, 255, .03); cursor: pointer; transition: border-color .2s, background-color .2s, transform .2s var(--ease); }
+.pp-task:hover, .pp-level:hover { border-color: rgba(0, 180, 216, .5); transform: translateY(-2px); }
+.pp-task input, .pp-level input { position: absolute; opacity: 0; pointer-events: none; }
+.pp-task-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(0, 180, 216, .12); color: var(--cyan); margin-bottom: 8px; }
+.pp-task b, .pp-level b { color: #fff; font-size: .98rem; }
+.pp-task small, .pp-level small { color: var(--mist); font-size: .8rem; }
+.pp-task:has(input:checked), .pp-level:has(input:checked) { border-color: var(--cyan); background: linear-gradient(160deg, rgba(0, 180, 216, .2), rgba(0, 180, 216, .05)); box-shadow: 0 0 0 1px var(--cyan) inset; }
+.pp-task:has(input:checked) .pp-task-ico { background: var(--cyan); color: var(--ink); }
+.pp-task:has(input:focus-visible), .pp-level:has(input:focus-visible) { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.pp-two { display: grid; gap: 26px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .pp-two { grid-template-columns: 1.3fr 1fr; } }
+.pp-levels { display: grid; gap: 8px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pp-level { padding: 12px 8px; text-align: center; justify-items: center; }
+.pp-level b { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1; }
+.pp-level small { font-size: .7rem; }
+.pp-topic { width: 100%; min-height: 64px; padding: 0 18px; border-radius: var(--r); border: 1px solid var(--line-dark); background: rgba(255, 255, 255, .05); color: #fff; font: inherit; font-size: 1.02rem; }
+.pp-topic::placeholder { color: var(--mist); }
+.pp-topic:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 180, 216, .25); }
+.pp-tick-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.pp-ticks legend { text-transform: none; letter-spacing: 0; font-size: var(--fs-sm); color: #fff; }
+.pp-preview { font-size: .9rem; padding: 18px 20px; border-color: rgba(0, 180, 216, .3); }
+@media (max-width: 480px) { .pp-level small { display: none; } .pp-level b { font-size: 1.3rem; } }
+.talk-next { background: linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 60%, var(--brand) 160%); border-color: transparent; color: var(--light); }
+.talk-next h3, .talk-next .talk-title { color: #fff; }
+.talk-next .talk-meta, .talk-next .talk-theme { color: #C3CEDC; }
+.talk-next .talk-place, .talk-next .arrow-link { color: var(--sky); }
+.talk-next .talk-sessions, .talk-next .talk-sessions li { border-color: var(--line-dark); }
+.talk-badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: var(--pill); background: var(--cyan); color: var(--ink); letter-spacing: .06em; }

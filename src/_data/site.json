@@ -95,7 +95,7 @@
     { "file": "news.html", "title": "News", "group": "updates", "kind": "page", "icon": "news", "tag": "Daily",
       "description": "AI Daily News: curated AI updates for the Prep community – AI tools, research, industry and education." },
     { "file": "events.html", "title": "Events", "group": "updates", "kind": "page", "icon": "mic", "tag": "Conferences",
-      "description": "Our Eaquals-funded event, and the conferences where we presented: Eaquals Malta 2025 and Berlin 2026, TESOL Türkiye Bodrum 2026 and INGED Tokat 2026." },
+      "description": "Our Eaquals-funded event, and the conferences where we presented: Eaquals Malta 2025, Berlin 2026 and Seville 2027, TESOL Türkiye Bodrum 2026 and INGED Tokat 2026." },
     { "file": "articles.html", "title": "Articles", "group": "updates", "kind": "page", "icon": "doc", "tag": "Reading",
       "description": "Featured articles, educational videos and essential resources on AI in language education." },
 

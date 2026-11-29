@@ -46,13 +46,10 @@ bodyClass: dark-top
       <p class="lead">{{ pl.lead }}</p>
       <div class="tags" style="margin:20px 0 28px">{% for f in pl.features %}<span class="tag tag-ink">{{ f }}</span>{% endfor %}</div>
       <div class="btn-row">
-        {%- if pl.href %}
-        <a class="btn btn-cyan btn-lg" href="{{ pl.href }}" target="_blank" rel="noopener">{{ icon("spark", "ico ico-sm") }} Open the planner in Claude</a>
-        {%- else %}
-        <a class="btn btn-cyan btn-lg" href="mailto:{{ site.contact.email }}?subject=Prep%20Lesson%20Planner%20access">{{ icon("mail", "ico ico-sm") }} Ask for access</a>
-        {%- endif %}
+        <a class="btn btn-cyan btn-lg" href="{{ pl.href or ('https://claude.ai/new?q=' ~ (pl.prompt | urlencode)) }}" target="_blank" rel="noopener">{{ icon("spark", "ico ico-sm") }} Open the planner in Claude</a>
+        <button type="button" class="btn btn-ghost btn-lg" data-copy="{{ pl.prompt }}">{{ icon("copy", "ico ico-sm") }} Copy the prompt</button>
       </div>
-      <p class="muted" style="margin-top:14px;font-size:.88rem;color:var(--mist)">Runs in Claude (claude.ai). You need a Claude account to use it.</p>
+      <p class="muted" style="margin-top:14px;font-size:.88rem;color:var(--mist)">Opens Claude with the planner ready: press Enter and answer its questions. You need a free Claude account. Using another AI? Copy the prompt instead.</p>
     </div>
     <ol class="planner-steps">
       {%- for st in pl.steps %}
