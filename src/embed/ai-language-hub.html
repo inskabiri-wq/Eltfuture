@@ -180,6 +180,29 @@ body{
 }
 #mob-hdr{display:none;position:fixed;top:0;left:0;right:0;height:56px;background:rgba(10,20,32,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);align-items:center;justify-content:space-between;padding:0 1rem;z-index:40}
 @media(max-width:768px){#mob-hdr{display:flex}}
+/* ═══ MOBILE: tabs + category chips instead of a drawer ═══ */
+@media(max-width:768px){
+  #sb{display:none}
+  #mob-hdr{height:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:8px 0 0;gap:8px}
+  #ov-pane{padding-top:112px}
+  #ct-pane{padding:112px 1rem 1.5rem}
+  body.mh-searching #ov-pane, body.mh-searching #ct-pane{padding-top:160px}
+}
+.mh-row{display:flex;align-items:center;gap:8px;padding:0 12px}
+.mh-tabs{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--border)}
+.mh-tab{border:0;background:none;color:var(--text-3);font:inherit;font-size:.8rem;font-weight:700;padding:8px 6px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.mh-tab.on{background:var(--orange);color:#0D1B2A}
+.mh-fav{padding:8px 10px}
+.mh-search-btn{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text-2);cursor:pointer}
+.mh-search{padding:0 12px}
+.mh-search input{width:100%;height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--border-2);background:rgba(0,0,0,.25);color:var(--text);font:inherit;font-size:.95rem}
+.mh-search input:focus{outline:none;border-color:var(--orange)}
+.mh-chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.mh-chips::-webkit-scrollbar{display:none}
+.mh-chip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border-2);background:rgba(255,255,255,.04);color:var(--text-2);font:inherit;font-size:.8rem;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer}
+.mh-chip b{font-weight:600;font-size:.7rem;color:var(--text-4)}
+.mh-chip.on{background:rgba(0,180,216,.16);border-color:var(--orange);color:#fff}
+.mh-chip.on b{color:var(--orange-2)}
 #mob-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:45;backdrop-filter:blur(3px)}
 
 /* ═══ CARDS ═══ */
@@ -426,12 +449,17 @@ h1, h2, h3, h4 { font-family: 'Inter', system-ui, sans-serif !important; letter-
 <!-- ═══ MOBILE HEADER ═══ -->
 <div id="mob-ov" onclick="closeMobile()"></div>
 <header id="mob-hdr">
-  <div style="display:flex;align-items:center;gap:.55rem">
-    <span class="gt" style="font-family:'Fraunces',serif;font-size:.95rem;font-weight:900">Language HUB</span>
+  <div class="mh-row">
+    <div class="mh-tabs" role="tablist" aria-label="Hub sections">
+      <button class="mh-tab" data-msec="toolkits" onclick="setSection('toolkits')">Tools</button>
+      <button class="mh-tab" data-msec="prompts" onclick="setSection('prompts')">Prompts</button>
+      <button class="mh-tab" data-msec="artifacts" onclick="setSection('artifacts')">Artifacts</button>
+      <button class="mh-tab mh-fav" data-msec="fav" onclick="toggleFavView()" aria-label="Favourites">★ <span id="mh-fav-n">0</span></button>
+    </div>
+    <button class="mh-search-btn" onclick="toggleMSearch()" aria-label="Search the hub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
   </div>
-  <button onclick="toggleMobile()" style="background:none;border:none;cursor:pointer;color:var(--khaki-2);padding:.4rem">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-  </button>
+  <div class="mh-search" id="mh-search" hidden><input id="msrch" type="search" placeholder="Search tools, prompts, artifacts…" autocomplete="off" oninput="document.getElementById('srch').value=this.value;onSearch(this.value)"></div>
+  <div class="mh-chips" id="mh-chips" role="tablist" aria-label="Categories"></div>
 </header>
 
 <!-- ═══ KEYBOARD SHORTCUTS MODAL ═══ -->
@@ -1105,7 +1133,7 @@ function renderSidebar(){
   document.querySelectorAll('.sec-btn').forEach(b=>b.classList.toggle('on',b.dataset.sec===SEC && VIEW==='normal'));
   document.getElementById('fav-btn').classList.toggle('on',VIEW==='favorites');
   const nav=document.getElementById('catnav');
-  if(VIEW==='favorites'){nav.innerHTML='';return;}
+  if(VIEW==='favorites'){nav.innerHTML='';renderMobileNav();return;}
   const cm={};
   const src=SEC==='toolkits'?TOOLS:SEC==='prompts'?PROMPTS:ARTIFACTS;
   Object.entries(src).forEach(([k,v])=>{cm[k]=v.items.length;});
@@ -1116,6 +1144,22 @@ function renderSidebar(){
     </button>`).join('');
   updateFavCount();
   document.getElementById('total-cnt').textContent=getTotalCount();
+  renderMobileNav(cm);
+}
+function renderMobileNav(cm){
+  const fav=VIEW==='favorites';
+  document.querySelectorAll('.mh-tab').forEach(b=>b.classList.toggle('on',fav?b.dataset.msec==='fav':b.dataset.msec===SEC));
+  const fn=document.getElementById('mh-fav-n'); if(fn) fn.textContent=FAVS.size;
+  const chips=document.getElementById('mh-chips'); if(!chips) return;
+  if(fav){chips.innerHTML='';return;}
+  chips.innerHTML=NAV[SEC].map(x=>`<button class="mh-chip ${CAT===x.k?'on':''}" onclick="setCategory('${x.k}')">${x.k==='overview'?'All':x.l}${cm&&cm[x.k]?` <b>${cm[x.k]}</b>`:''}</button>`).join('');
+  const on=chips.querySelector('.on'); if(on) on.scrollIntoView({block:'nearest',inline:'center'});
+}
+function toggleMSearch(){
+  const box=document.getElementById('mh-search'); box.hidden=!box.hidden;
+  document.body.classList.toggle('mh-searching',!box.hidden);
+  if(!box.hidden) document.getElementById('msrch').focus();
+  else { document.getElementById('msrch').value=''; document.getElementById('srch').value=''; onSearch(''); }
 }
 
 /* ═══════════════════════════════════════════
