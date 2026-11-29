@@ -14,6 +14,7 @@ const PRECACHE = [
   {%- for p in site.pages %}{% if p.file and p.file != "index.html" %}
   "{{ p.file }}",{% endif %}{% if p.embed %}
   "{{ p.embed }}",{% endif %}{% endfor %}
+  "assets/img/robot-d.webp", "assets/img/robot-m.webp",
   "assets/img/ali-reza-kabiri-320.webp"
 ];
 
