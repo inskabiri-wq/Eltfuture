@@ -36,15 +36,17 @@
 
   /* ---------- Mobile menu ---------- */
   const menu = $("#mobile-menu");
-  const menuBtn = $("[data-menu-open]");
+  const menuBtns = $$("[data-menu-open]");
+  let lastMenuBtn = null;
   const setMenu = (open) => {
     if (!menu) return;
     menu.hidden = !open;
-    menuBtn?.setAttribute("aria-expanded", String(open));
+    menuBtns.forEach((b) => b.setAttribute("aria-expanded", String(open)));
     document.documentElement.style.overflow = open ? "hidden" : "";
-    if (open) $("[data-menu-close]", menu)?.focus(); else menuBtn?.focus();
+    if (open) $("[data-menu-close]", menu)?.focus(); else lastMenuBtn?.focus();
   };
-  menuBtn?.addEventListener("click", () => setMenu(true));
+  menuBtns.forEach((b) => b.addEventListener("click", () => { lastMenuBtn = b; setMenu(true); }));
+  if (menu) $$("[data-search-open]", menu).forEach((b) => b.addEventListener("click", () => { menu.hidden = true; document.documentElement.style.overflow = ""; }));
   $("[data-menu-close]")?.addEventListener("click", () => setMenu(false));
 
   /* ---------- Search ---------- */

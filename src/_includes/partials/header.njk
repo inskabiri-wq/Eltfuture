@@ -42,23 +42,45 @@
   </div>
 </header>
 
+{%- set tabIcons = { home: "home", projects: "grid", resources: "folder", updates: "bell", about: "users" } %}
 <div class="mobile-menu" id="mobile-menu" hidden>
-  <div class="mobile-top wrap">
-    <a class="brand" href="./"><img src="assets/img/logo.webp" alt="" width="36" height="36"><span class="brand-word">Prep<b>AI</b></span></a>
+  <div class="mm-top">
+    <a class="brand" href="./"><img src="assets/img/logo.webp" alt="" width="34" height="34"><span class="brand-word">Prep<b>AI</b></span></a>
     <button class="btn-icon" data-menu-close aria-label="Close menu">{{ icon("close") }}</button>
   </div>
-  <nav class="wrap mobile-nav" aria-label="Mobile">
-    {%- for g in site.groups %}
-    {%- set kids = site.pages | where("group", g.key) | whereNot("file", g.file) %}
-    <div class="m-group">
-      <a class="m-head" href="{{ g.file }}">{{ g.title }}</a>
+  <div class="mm-body">
+    <button class="mm-search" data-search-open type="button">{{ icon("search", "ico ico-sm") }}<span>Search pages, tools and apps</span></button>
+    <nav class="mm-nav" aria-label="Mobile">
+      {%- for g in site.groups %}
+      {%- set kids = site.pages | where("group", g.key) | whereNot("file", g.file) %}
       {%- if kids.length %}
-      <div class="m-kids">
-        {%- for k in kids %}<a href="{{ k | pageHref }}"{% if k.kind == "external" %} target="_blank" rel="noopener"{% endif %}>{{ k.title }}{% if k.kind == "external" %} ↗{% endif %}</a>{% endfor %}
-      </div>
+      <details class="mm-group"{% if current and current.group == g.key %} open{% endif %}>
+        <summary><span class="mm-gico">{{ icon(tabIcons[g.key]) }}</span><span class="mm-gtitle">{{ g.title }}</span><span class="mm-gcount">{{ kids.length }}</span>{{ icon("chev", "ico ico-sm mm-chev") }}</summary>
+        <div class="mm-list">
+          <a class="mm-row mm-all" href="{{ g.file }}"><span>All {{ g.title | lower }}</span>{{ icon("arrow", "ico ico-sm") }}</a>
+          {%- for k in kids %}
+          <a class="mm-row" href="{{ k | pageHref }}"{% if k.kind == "external" %} target="_blank" rel="noopener"{% endif %}{% if current and current.file == k.file %} aria-current="page"{% endif %}>
+            <span class="mm-ico">{{ icon(k.icon) }}</span>
+            <span class="mm-txt"><b>{{ k.title }}{% if k.kind == "external" %} ↗{% endif %}</b>{% if k.tag or k.members %}<small>{{ k.tag or "" }}{% if k.members %}{% if k.tag %} · {% endif %}🔒 Prep AI only{% endif %}</small>{% endif %}</span>
+          </a>
+          {%- endfor %}
+        </div>
+      </details>
+      {%- else %}
+      <a class="mm-group mm-single" href="{{ g.file }}"><span class="mm-gico">{{ icon(tabIcons[g.key]) }}</span><span class="mm-gtitle">{{ g.title }}</span>{{ icon("arrow", "ico ico-sm") }}</a>
       {%- endif %}
+      {%- endfor %}
+    </nav>
+    <div class="mm-actions">
+      <a class="btn btn-ghost" href="mailto:{{ site.contact.email }}">{{ icon("mail", "ico ico-sm") }} Contact</a>
+      <button class="btn btn-cyan install-btn" data-install hidden>{{ icon("install", "ico ico-sm") }}<span>Install app</span></button>
     </div>
-    {%- endfor %}
-    <button class="btn btn-cyan install-btn m-install" data-install hidden>{{ icon("install", "ico ico-sm") }}<span>Install app</span></button>
-  </nav>
+  </div>
 </div>
+
+<nav class="tabbar" aria-label="App">
+  {%- for g in site.groups %}{% if g.key != "about" %}
+  <a class="tab{% if (current and current.group == g.key) or (not current and g.key == 'home') %} is-on{% endif %}" href="{{ g.file }}"{% if current and current.file == g.file %} aria-current="page"{% endif %}>{{ icon(tabIcons[g.key]) }}<span>{{ g.title }}</span></a>
+  {%- endif %}{% endfor %}
+  <button class="tab" type="button" data-menu-open aria-controls="mobile-menu" aria-expanded="false">{{ icon("menu") }}<span>Menu</span></button>
+</nav>
