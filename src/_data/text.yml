@@ -153,6 +153,17 @@ planner:
     Our own AI lesson planner, built as a Claude skill. Tell it the unit, level and lesson aims, and it
     writes a full CELTA/DELTA-standard lesson plan in the Prep format, ready for observation or inspection.
   href: ""
+  # Opened in Claude when "href" is empty: works for any teacher with a Claude account.
+  prompt: >-
+    Act as the Prep Lesson Planner, an expert CELTA/DELTA teacher trainer for a university English
+    preparatory programme. Before writing anything, ask me these intake questions one short list at a
+    time: coursebook unit and page, CEFR level, lesson type and main aim (and subsidiary aims), lesson
+    length, class profile (size, strengths, problems), and anything I want included. Then write a
+    complete CELTA/DELTA-standard lesson plan that would pass an Eaquals inspection: aims, assumptions,
+    anticipated problems with solutions, materials, and a stage-by-stage procedure table (stage, aim,
+    timing, interaction pattern, teacher and student activity). After the plan, offer the optional extras:
+    a graded teacher script, an assessment rubric, a materials pack and a review stage. When I confirm,
+    produce the final plan as a Word document (.docx) I can download.
   steps:
     - { title: Answer a few questions, text: "Level, unit, lesson type, timing, class profile and aims." }
     - { title: Get the full plan, text: "Stages, timings, interaction patterns, anticipated problems and solutions." }
@@ -261,8 +272,19 @@ event:
       meta: H4 Hotel Alexanderplatz · 12–14 March 2026
       cta: View Event
       href: https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/
-  talksIntro: Sessions our team presented at national ELT conferences in Türkiye in 2026.
+  talksIntro: Sessions our team has presented, or will present, at international ELT conferences.
   talks:
+    - place: Seville · March 2027
+      upcoming: true
+      title: Eaquals International Conference 2027
+      meta: Seville, Spain · 11–13 March 2027
+      note: Two sessions accepted
+      href: https://www.eaquals.org/
+      sessions:
+        - title: Mediating AI Use in ELT
+          type: Accepted session
+        - title: What the Numbers Tell Us
+          type: Accepted session · with Dr Koray Tunç
     - place: Tokat · November 2026
       title: 23rd INGED International ELT Conference
       meta: Tokat Gaziosmanpaşa University · 6–8 November 2026
@@ -283,8 +305,24 @@ event:
           type: Interactive paper
         - title: "Practical AI Mediation for Classroom Communication: Automating Speaking and Vocabulary Tasks with Agents and Artifacts"
           type: Interactive paper
-        - title: Reframing AI in EAP Writing
+        - title: "Reframing AI in EAP Writing: From Research Findings to Classroom Practice"
           type: Interactive paper
+    - place: Berlin · March 2026
+      title: Eaquals International Conference 2026
+      meta: H4 Hotel Alexanderplatz, Berlin · 12–14 March 2026
+      note: Second consecutive Eaquals presentation
+      href: https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/
+      sessions:
+        - title: "Schools in the Age of Automation: AI as a Managerial Partner for Productivity and Effectiveness"
+          type: Presentation · with Dr Koray Tunç
+    - place: Malta · March 2025
+      title: Eaquals International Conference 2025
+      meta: InterContinental Malta · 27–29 March 2025
+      note: First Eaquals presentation
+      href: https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2025/speakers/
+      sessions:
+        - title: The Role of AI in IELTS Writing Task 2 Assessment
+          type: Presentation · hybrid AI/human evaluation model
   links:
     - { title: Prep AI Education Hub, href: "https://sites.google.com/fsm.edu.tr/ememfo/home" }
     - { title: Eaquals 2026 Berlin, href: "https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/" }

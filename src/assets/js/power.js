@@ -20,21 +20,25 @@
   const form = root.querySelector("[data-pp-builder]");
   if (!form) return;
   const MAX = 3;
-  const task = form.querySelector("[data-pp-task]");
-  const level = form.querySelector("[data-pp-level]");
   const ticks = [...form.querySelectorAll(".pp-ticks input")];
+  const topic = form.querySelector("[data-pp-topic]");
   const preview = form.querySelector("[data-pp-preview]");
   const copy = form.querySelector("[data-pp-copy]");
+  const open = form.querySelector("[data-pp-open]");
   const count = form.querySelector("[data-pp-count]");
+  const val = (n) => (form.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
 
   const update = () => {
     const on = ticks.filter((t) => t.checked);
     ticks.forEach((t) => { t.disabled = !t.checked && on.length >= MAX; });
     count.textContent = `${on.length} of ${MAX}`;
-    const text = [task.value, ...on.map((t) => t.value)].join(" ").replace(/\{level\}/g, level.value);
+    const lv = val("pp-level"), tp = topic.value.trim() || "[topic]";
+    const text = [val("pp-task"), ...on.map((t) => t.value)].join(" ").replace(/\{level\}/g, lv).replace(/\{topic\}/g, tp).replace(/\[topic\]/g, tp);
     preview.textContent = text;
     copy.dataset.copy = text;
+    open.href = "https://claude.ai/new?q=" + encodeURIComponent(text);
   };
+  topic.addEventListener("input", update);
   form.addEventListener("change", update);
   update();
 })();
