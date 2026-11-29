@@ -3,7 +3,7 @@
   <div class="wrap header-row">
     <a class="brand" href="./" aria-label="{{ site.fullName }} – home">
       <img src="assets/img/logo.webp" alt="" width="40" height="40">
-      <span class="brand-word">FSM<b>AI</b></span>
+      <span class="brand-word">Prep<b>AI</b></span>
     </a>
 
     <nav class="nav" aria-label="Main">
@@ -19,7 +19,7 @@
               {%- for k in kids %}
               <a class="dd-link" href="{{ k | pageHref }}"{% if k.kind == "external" %} target="_blank" rel="noopener"{% endif %}{% if current and current.file == k.file %} aria-current="page"{% endif %}>
                 <span class="dd-ico">{{ icon(k.icon) }}</span>
-                <span><span class="dd-title">{{ k.title }}{% if k.kind == "external" %} <span class="ext">↗</span>{% endif %}</span><span class="dd-desc">{{ k.tag or "" }}{% if k.members %} · 🔒 FSM only{% endif %}</span></span>
+                <span><span class="dd-title">{{ k.title }}{% if k.kind == "external" %} <span class="ext">↗</span>{% endif %}</span><span class="dd-desc">{{ k.tag or "" }}{% if k.members %} · 🔒 Prep AI only{% endif %}</span></span>
               </a>
               {%- endfor %}
             </div>
@@ -44,7 +44,7 @@
 
 <div class="mobile-menu" id="mobile-menu" hidden>
   <div class="mobile-top wrap">
-    <a class="brand" href="./"><img src="assets/img/logo.webp" alt="" width="36" height="36"><span class="brand-word">FSM<b>AI</b></span></a>
+    <a class="brand" href="./"><img src="assets/img/logo.webp" alt="" width="36" height="36"><span class="brand-word">Prep<b>AI</b></span></a>
     <button class="btn-icon" data-menu-close aria-label="Close menu">{{ icon("close") }}</button>
   </div>
   <nav class="wrap mobile-nav" aria-label="Mobile">

@@ -7,7 +7,7 @@ bodyClass: dark-top
 <section class="page-hero has-crumbs">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">School of Languages · FSM AI Unit</p>
+      <p class="eyebrow">School of Languages · Prep AI</p>
       <h1>Articles, videos &amp; resources</h1>
       <p class="lead">{{ site.tagline }}</p>
       <div class="btn-row"><a class="btn btn-cyan" href="{{ site.contact.prep }}" target="_blank" rel="noopener">Learn More {{ icon("arrow", "ico ico-sm") }}</a></div>
@@ -28,24 +28,25 @@ bodyClass: dark-top
   </div>
 </section>
 
-<section class="section-tight" id="featured">
+<section class="section editorial" id="featured" aria-labelledby="featured-title">
   <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Latest Updates</p>
-      <h2 class="h-section">Featured Articles</h2>
-      <p class="lead">Stay informed with our latest insights, conference highlights, and educational innovations.</p>
-    </div>
-    <div class="grid grid-3">
-      {%- set vis = ["v-cyan", "", "v-ink"] %}{% set ics = ["mic", "brain", "terminal"] %}
+    <header class="ed-head">
+      <p class="eyebrow">Reading list</p>
+      <h2 id="featured-title" class="ed-title">Featured <em>articles</em></h2>
+      <p class="ed-intro">Conference highlights, research and guides we keep coming back to.</p>
+    </header>
+    <div class="ed-grid">
       {%- for a in text.articles %}
-      <a class="card" href="{{ a.href }}" target="_blank" rel="noopener">
-        <div class="lcard-visual {{ vis[loop.index0] }}"><span class="tag tag-ink src">{{ a.badge }}</span>{{ icon(ics[loop.index0]) }}</div>
+      <a class="ed-item{% if loop.first %} ed-lead{% endif %}" href="{{ a.href }}" target="_blank" rel="noopener">
+        <span class="ed-num">{{ "0" ~ loop.index }}</span>
+        <span class="ed-kicker">{{ a.badge }}</span>
         <h3>{{ a.title }}</h3>
-        <p class="source">{{ a.meta }}</p>
+        <span class="ed-meta">{{ a.meta }}</span>
+        <span class="ed-go" aria-hidden="true">{{ icon("arrow") }}</span>
       </a>
       {%- endfor %}
     </div>
-    <p class="mt-l"><a class="arrow-link" href="{{ text.articlesMore.href }}" target="_blank" rel="noopener">{{ text.articlesMore.title }} {{ icon("arrow") }}</a></p>
+    <p class="ed-more"><a class="arrow-link" href="{{ text.articlesMore.href }}" target="_blank" rel="noopener">{{ text.articlesMore.title }} {{ icon("arrow") }}</a></p>
   </div>
 </section>
 
