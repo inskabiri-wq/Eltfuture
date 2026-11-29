@@ -5,16 +5,11 @@ bodyClass: dark-top
 ---
 {% from "partials/icons.njk" import icon %}
 <section class="page-hero has-crumbs">
-  <div class="wrap split">
+  <div class="wrap">
     <div>
       <p class="eyebrow">School of Languages · Prep AI</p>
       <h1>Articles, videos &amp; resources</h1>
-      <p class="lead">{{ site.tagline }}</p>
-      <div class="btn-row"><a class="btn btn-cyan" href="{{ site.contact.prep }}" target="_blank" rel="noopener">Learn More {{ icon("arrow", "ico ico-sm") }}</a></div>
-    </div>
-    <div class="notice notice-ink">
-      {{ icon("bell") }}
-      <div><h3>{{ text.announcements.title }}</h3><p>{{ text.announcements.text }}</p></div>
+      <p class="lead">Conference highlights, research, videos and the documents we keep coming back to.</p>
     </div>
   </div>
 </section>
@@ -23,7 +18,7 @@ bodyClass: dark-top
   <div class="wrap">
     <a class="banner" href="{{ text.eaqualsBadge.href }}" target="_blank" rel="noopener">
       <div><small>{{ text.eaqualsBadge.label }}</small><h2>{{ text.eaqualsBadge.title }}</h2><p>{{ text.eaqualsBadge.text }}</p></div>
-      <span class="btn btn-cyan">Berlin 2026 {{ icon("arrow", "ico ico-sm") }}</span>
+      <span class="btn btn-cyan">Visit Eaquals {{ icon("arrow", "ico ico-sm") }}</span>
     </a>
   </div>
 </section>

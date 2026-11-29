@@ -9,34 +9,27 @@ bodyClass: dark-top
     <div class="page-hero-icon">{{ icon("bell") }}</div>
     <p class="eyebrow">Updates</p>
     <h1>Nice to Know</h1>
-    <p class="lead">AI news, the events where we presented, featured articles, the unit roadmaps and the needs analysis.</p>
+    <p class="lead">AI news, the conferences where we present, featured reading and the teachers' needs analysis.</p>
   </div>
 </section>
 
 <section class="section-tight">
   <div class="wrap">
     {%- set nice = [
-      { "title": "Articles", "href": "articles.html", "icon": "doc", "text": "Featured articles, videos and essential resources." },
-      { "title": "Roadmap", "href": "ai-roadmap.html", "icon": "route", "text": "AI Teaching Initiatives Roadmap and the other unit roadmaps." },
-      { "title": "News", "href": "news.html", "icon": "news", "text": "AI Daily News." },
-      { "title": "Events", "href": "events.html", "icon": "mic", "text": "Standardizing AI in Higher Education and the Eaquals conferences." },
-      { "title": "Need Analysis", "href": "needs-analysis.html", "icon": "clipboard", "text": "Need Analysis 25-26 for teachers." }
+      { "title": "News", "href": "news.html", "icon": "news", "text": "AI Daily News: curated updates on AI tools, research and education." },
+      { "title": "Events", "href": "events.html", "icon": "mic", "text": "Our Eaquals-funded event and every conference where we present." },
+      { "title": "Articles", "href": "articles.html", "icon": "doc", "text": "Featured articles, educational videos and essential resources." },
+      { "title": "Needs Analysis", "href": "needs-analysis.html", "icon": "clipboard", "text": "Needs Analysis 2025–26: teachers' AI needs survey." }
     ] %}
-    <div class="grid grid-3">
+    <div class="grid grid-2">
       {%- for n in nice %}
-      <a class="card {% if loop.index == 1 %}card-ink {% endif %}" href="{{ n.href }}">
+      <a class="card" href="{{ n.href }}">
         <div class="card-ico">{{ icon(n.icon) }}</div>
         <h3>{{ n.title }}</h3>
         <p>{{ n.text }}</p>
         <span class="arrow-link">Open {{ icon("arrow") }}</span>
       </a>
       {%- endfor %}
-      <a class="card" href="resources.html">
-        <div class="card-ico">{{ icon("folder") }}</div>
-        <h3>All roadmaps</h3>
-        <p>AI, MDU, CPD, SaSu and Testing roadmaps.</p>
-        <span class="arrow-link">Resources {{ icon("arrow") }}</span>
-      </a>
     </div>
   </div>
 </section>
@@ -49,7 +42,7 @@ bodyClass: dark-top
         <h2>{{ text.eaqualsBadge.title }}</h2>
         <p>{{ text.eaqualsBadge.text }}</p>
       </div>
-      <span class="btn btn-cyan">View conference {{ icon("arrow", "ico ico-sm") }}</span>
+      <span class="btn btn-cyan">Visit Eaquals {{ icon("arrow", "ico ico-sm") }}</span>
     </a>
   </div>
 </section>

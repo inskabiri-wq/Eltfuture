@@ -42,7 +42,7 @@
     }
     return { items: out, total };
   };
-  const catTag = (c) => { const k = CATS[c] || CATS.all; return `<span class="tag tag-cyan">${k.icon} ${esc(k.label)}</span>`; };
+  const catTag = (c) => { const k = CATS[c] || CATS.all; return `<span class="tag tag-cyan">${esc(k.label)}</span>`; };
   const card = (n) => {
     const u = safeUrl(n.url), date = fmtDate(n.date_iso);
     const head = u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n.title || "(Untitled)")}</a>` : esc(n.title || "(Untitled)");
@@ -86,11 +86,11 @@
     return `<div class="news-meta">${catTag(n.category)}${date ? `<span>${esc(date)}</span>` : ""}${n.source ? `<span>· ${esc(n.source)}</span>` : ""}</div>
       <h2>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n.title || "(Untitled)")}</a>` : esc(n.title || "(Untitled)")}</h2>
       ${n.summary ? `<p class="lead">${esc(n.summary)}</p>` : ""}
-      ${u ? `<div class="btn-row"><a class="btn btn-cyan" href="${esc(u)}" target="_blank" rel="noopener">🔗 Read Article</a><button class="btn btn-outline" data-copy="${esc(u)}">📋 Copy Link</button></div>` : ""}`;
+      ${u ? `<div class="btn-row"><a class="btn btn-cyan" href="${esc(u)}" target="_blank" rel="noopener">Read article →</a><button class="btn btn-outline" data-copy="${esc(u)}">Copy link</button></div>` : ""}`;
   };
   const bindCopy = (root) => root.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "✓ Link copied"; } catch { b.textContent = "Copy failed"; }
-    setTimeout(() => (b.innerHTML = "📋 Copy Link"), 2000);
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Link copied"; } catch { b.textContent = "Copy failed"; }
+    setTimeout(() => (b.innerHTML = "Copy link"), 2000);
   }));
   const showFeatured = (n) => { featured.innerHTML = featuredHtml(n); bindCopy(featured); setPrev(); };
   const loadRandom = async () => {

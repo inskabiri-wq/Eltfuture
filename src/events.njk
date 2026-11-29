@@ -24,24 +24,28 @@ bodyClass: dark-top
       <h2 class="h-section">Where we <em>present</em></h2>
       <p class="lead">{{ e.talksIntro }}</p>
     </div>
-    <div class="talks">
+    <ol class="tl">
       {%- for t in e.talks %}
-      <article class="talk{% if t.upcoming %} talk-next{% endif %}">
-        <header class="talk-head">
-          <span class="talk-place">{{ t.place }}{% if t.upcoming %} <span class="talk-badge">Upcoming</span>{% endif %}</span>
+      {%- set parts = t.place.split(" · ") %}
+      <li class="tl-item{% if t.upcoming %} is-next{% endif %}">
+        <div class="tl-date">
+          <span class="tl-month">{{ parts[1] }}</span>
+          <span class="tl-city">{{ parts[0] }}</span>
+          {%- if t.upcoming %}<span class="tl-badge">Upcoming</span>{% endif %}
+        </div>
+        <div class="tl-main">
           <h3>{{ t.title }}</h3>
-          <p class="talk-meta">{{ t.meta }}</p>
-          {% if t.theme %}<p class="talk-theme">Theme: <em>{{ t.theme }}</em></p>{% else %}<p class="talk-theme">{{ t.note }}</p>{% endif %}
-        </header>
-        <ol class="talk-sessions">
-          {%- for s in t.sessions %}
-          <li><span class="talk-type">{{ s.type }}</span><span class="talk-title">{{ s.title }}</span></li>
-          {%- endfor %}
-        </ol>
-        <a class="arrow-link" href="{{ t.href }}" target="_blank" rel="noopener">{{ "Conference website" if "eaquals" in t.href else "About the organiser" }} {{ icon("arrow") }}</a>
-      </article>
+          <p class="tl-meta">{{ t.meta }}{% if t.theme %} · Theme: <em>{{ t.theme }}</em>{% elif t.note %} · {{ t.note }}{% endif %}</p>
+          <ul class="tl-sessions">
+            {%- for s in t.sessions %}
+            <li><span class="tl-title">{{ s.title }}</span><span class="tl-type">{{ s.type }}</span></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        <a class="tl-link" href="{{ t.href }}" target="_blank" rel="noopener" aria-label="{{ t.title }} – {{ 'conference website' if 'eaquals' in t.href else 'about the organiser' }}">{{ icon("arrow") }}</a>
+      </li>
       {%- endfor %}
-    </div>
+    </ol>
   </div>
 </section>
 
