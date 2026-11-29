@@ -8,7 +8,7 @@ bodyClass: dark-top
 <section class="page-hero has-crumbs">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">📚 Classroom Companion · AI-Powered Teaching Assistant</p>
+      <p class="eyebrow">Classroom Companion · AI teaching assistant</p>
       <h1>Your Classroom Companion &amp; Lesson Planner</h1>
       <p class="lead">{{ c.lead }}</p>
       <div class="btn-row">
@@ -17,7 +17,7 @@ bodyClass: dark-top
       </div>
     </div>
     <div class="chat" aria-label="Example conversation">
-      <div class="chat-head"><span class="av" aria-hidden="true">🎓</span><div><b>Classroom Companion</b><span>Your AI Lesson Planner</span></div></div>
+      <div class="chat-head"><span class="av" aria-hidden="true">{{ icon("chat") }}</span><div><b>Classroom Companion</b><span>Your AI Lesson Planner</span></div></div>
       <div class="chat-body">
         {%- for m in c.demo %}<div class="bubble {{ m.from }}">{{ m.text }}</div>{% endfor %}
       </div>
@@ -39,7 +39,7 @@ bodyClass: dark-top
     </div>
     <div class="center mt-l">
       <a class="btn btn-ink btn-lg" href="{{ c.chatbot }}" target="_blank" rel="noopener">{{ icon("chat", "ico ico-sm") }} Launch Chatbot</a>
-      <p class="muted" style="margin-top:14px;font-size:.85rem">Built with ❤️ for educators everywhere · Powered by ChatGPT</p>
+      <p class="muted" style="margin-top:14px;font-size:.85rem">Runs in ChatGPT · free account needed</p>
     </div>
   </div>
 </section>

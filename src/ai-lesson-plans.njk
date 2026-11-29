@@ -13,7 +13,7 @@ bodyClass: dark-top
     <p class="lead">{{ lp.intro }}</p>
     <div class="tags" style="margin-top:24px">
       <span class="tag tag-live">{{ lp.categories.length }} categories live</span>
-      <span class="tag tag-ink">Powered by AI · Curated lesson plans</span>
+      <span class="tag tag-ink">Curated by Prep AI</span>
     </div>
   </div>
 </section>
@@ -29,6 +29,12 @@ bodyClass: dark-top
         <span class="arrow-link">Open lessons {{ icon("arrow") }}</span>
       </a>
       {%- endfor %}
+      <a class="card skill skill-planner" href="#lesson-planner">
+        <div class="card-ico">{{ icon("spark") }}</div>
+        <h3>Plan a new lesson</h3>
+        <p>Use the Prep Lesson Planner to write a full lesson plan with AI.</p>
+        <span class="arrow-link">Open planner {{ icon("arrow") }}</span>
+      </a>
     </div>
     <div class="notice mt-l">
       {{ icon("folder") }}
