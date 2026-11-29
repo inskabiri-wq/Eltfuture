@@ -22,7 +22,7 @@
       const id = sec.dataset.mduSection;
       let n = 0;
       $$("[data-mdu-item]", sec).forEach((it) => {
-        const hay = fold(it.dataset.search || it.textContent);
+        const hay = fold(it.dataset.haystack || it.textContent);
         const ok = words.every((w) => hay.includes(w));
         it.hidden = !ok;
         if (ok) n++;

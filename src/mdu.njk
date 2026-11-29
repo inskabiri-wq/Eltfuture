@@ -55,7 +55,7 @@ scripts: [mdu]
         <ul class="mdu-grid" role="list">
           {%- for it in c.items %}
           {%- set words = it.name.split(" ") -%}
-          <li data-mdu-item data-search="{{ it.name }} {{ it.description }} {{ (it.tags or []) | join(' ') }} {{ it.url | host }} {{ c.title }}">
+          <li data-mdu-item data-haystack="{{ it.name }} {{ it.description }} {{ (it.tags or []) | join(' ') }} {{ it.url | host }} {{ c.title }}">
             <a class="mdu-card" href="{{ it.url }}" target="_blank" rel="noopener">
               <span class="mdu-mono" aria-hidden="true">{{ words[0][0] }}{% if words[1] %}{{ words[1][0] }}{% endif %}</span>
               <span class="mdu-body">
