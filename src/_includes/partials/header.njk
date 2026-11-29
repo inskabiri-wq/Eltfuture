@@ -54,18 +54,23 @@
       {%- for g in site.groups %}
       {%- set kids = site.pages | where("group", g.key) | whereNot("file", g.file) %}
       {%- if kids.length %}
-      <details class="mm-group"{% if current and current.group == g.key %} open{% endif %}>
-        <summary><span class="mm-gico">{{ icon(tabIcons[g.key]) }}</span><span class="mm-gtitle">{{ g.title }}</span><span class="mm-gcount">{{ kids.length }}</span>{{ icon("chev", "ico ico-sm mm-chev") }}</summary>
-        <div class="mm-list">
-          <a class="mm-row mm-all" href="{{ g.file }}"><span>All {{ g.title | lower }}</span>{{ icon("arrow", "ico ico-sm") }}</a>
+      {%- set isOpen = current and current.group == g.key %}
+      <div class="mm-group{% if isOpen %} is-open{% endif %}" data-mm-group>
+        <div class="mm-head">
+          <a class="mm-headlink" href="{{ g.file }}"{% if current and current.file == g.file %} aria-current="page"{% endif %}><span class="mm-gico">{{ icon(tabIcons[g.key]) }}</span><span class="mm-gtitle">{{ g.title }}</span></a>
+          <button class="mm-toggle" type="button" aria-expanded="{{ 'true' if isOpen else 'false' }}" aria-controls="mm-list-{{ g.key }}" aria-label="Show {{ g.title }} pages"><span class="mm-gcount">{{ kids.length }}</span>{{ icon("chev", "ico ico-sm mm-chev") }}</button>
+        </div>
+        <div class="mm-collapse" id="mm-list-{{ g.key }}">
+          <div class="mm-list">
           {%- for k in kids %}
           <a class="mm-row" href="{{ k | pageHref }}"{% if k.kind == "external" %} target="_blank" rel="noopener"{% endif %}{% if current and current.file == k.file %} aria-current="page"{% endif %}>
             <span class="mm-ico">{{ icon(k.icon) }}</span>
             <span class="mm-txt"><b>{{ k.title }}{% if k.kind == "external" %} ↗{% endif %}</b>{% if k.tag or k.members %}<small>{{ k.tag or "" }}{% if k.members %}{% if k.tag %} · {% endif %}🔒 Prep AI only{% endif %}</small>{% endif %}</span>
           </a>
           {%- endfor %}
+          </div>
         </div>
-      </details>
+      </div>
       {%- else %}
       <a class="mm-group mm-single" href="{{ g.file }}"><span class="mm-gico">{{ icon(tabIcons[g.key]) }}</span><span class="mm-gtitle">{{ g.title }}</span>{{ icon("arrow", "ico ico-sm") }}</a>
       {%- endif %}
