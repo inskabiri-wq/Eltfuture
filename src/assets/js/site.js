@@ -54,6 +54,16 @@
   if (menu) $$("[data-search-open]", menu).forEach((b) => b.addEventListener("click", () => { menu.hidden = true; document.documentElement.style.overflow = ""; }));
   $("[data-menu-close]")?.addEventListener("click", () => setMenu(false));
 
+  /* ---------- Mobile menu sections: animated open / close ---------- */
+  $$("[data-mm-group]").forEach((g) => {
+    const btn = $(".mm-toggle", g);
+    btn?.addEventListener("click", () => {
+      const open = !g.classList.contains("is-open");
+      g.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
+
   /* ---------- Search ---------- */
   const search = $("[data-search]");
   const input = $("#search-input");

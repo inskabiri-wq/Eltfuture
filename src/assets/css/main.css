@@ -922,3 +922,25 @@ a.pcard:hover .pcard-visual .ico { transform: scale(1.1) rotate(-4deg); }
 .pcard-visual.v2, .pcard-visual.v3 { background: linear-gradient(135deg, var(--ink-2), var(--brand)); color: var(--sky); }
 .lcard-visual.v-cyan, .lcard-visual.v-ink { background: linear-gradient(135deg, #050B13, var(--ink-2)); color: var(--cyan); }
 .mdu-grid > li:nth-child(3n+2) .mdu-mono, .mdu-grid > li:nth-child(3n) .mdu-mono { background: var(--cyan-50); color: var(--brand); }
+
+/* ===== Phone menu: section name opens its page, arrow folds the list (animated) ===== */
+.mm-head { display: flex; align-items: center; min-height: 64px; }
+.mm-headlink { flex: 1; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 8px 0 16px; text-decoration: none; color: #fff; }
+.mm-headlink:active { background: rgba(255, 255, 255, .04); }
+.mm-headlink[aria-current] .mm-gtitle { color: var(--cyan); }
+.mm-toggle { display: flex; align-items: center; gap: 10px; height: 64px; padding: 0 16px 0 14px; border: 0; border-left: 1px solid var(--line-dark); background: none; color: var(--mist); cursor: pointer; font: inherit; }
+.mm-toggle:active { background: rgba(255, 255, 255, .05); }
+.mm-chev { transition: transform .3s var(--ease); }
+.mm-group.is-open .mm-chev { transform: rotate(180deg); color: var(--cyan); }
+.mm-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s var(--ease); }
+.mm-group.is-open .mm-collapse { grid-template-rows: 1fr; }
+.mm-collapse > .mm-list { overflow: hidden; min-height: 0; padding: 0 6px; opacity: 0; transform: translateY(-6px); transition: opacity .25s ease, transform .3s var(--ease), padding .3s var(--ease); }
+.mm-group.is-open .mm-collapse > .mm-list { padding: 6px; opacity: 1; transform: none; border-top: 1px solid var(--line-dark); }
+@media (prefers-reduced-motion: reduce) { .mm-collapse, .mm-collapse > .mm-list, .mm-chev { transition: none; } }
+
+/* ===== Justified text: every line of running text ends on the same right edge ===== */
+main p, main li, .lead, .big-quote, .mf-lead, .profile-summary, .ed-intro, .tl-meta {
+  text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+.center p, .card-center p, .center .lead, .section-head.center p, .gate-card p, .vcard p, .tags, .btn, .pp-preview,
+.mm-txt, .news-meta, .source, .dd-desc, .crumbs, .tl-type, .talk-type, .kbd, footer p, .notice p { text-align: inherit; }
+.center, .card-center, .section-head.center, .gate-card { text-align: center; }
