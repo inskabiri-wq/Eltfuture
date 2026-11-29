@@ -12,25 +12,13 @@ bodyClass: dark-top
     <p class="lead">{{ site.tagline }}</p>
     <div class="btn-row">
       <a class="btn btn-cyan btn-lg" href="{{ site.contact.staffPage }}" target="_blank" rel="noopener">Get In Touch {{ icon("arrow", "ico ico-sm") }}</a>
-      <a class="btn btn-ghost btn-lg" href="keep-in-touch.html">Keep in Touch</a>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="split">
-      <div class="section-head mb-0">
-        <p class="eyebrow">Who we are</p>
-        <h2 class="h-section">Learning, teaching and following the latest in AI</h2>
-      </div>
-      <p class="lead mb-0">{{ text.about }}</p>
+      <a class="btn btn-ghost btn-lg" href="#coordinator">Coordinator profile</a>
     </div>
   </div>
 </section>
 
 {%- set pr = text.profile %}
-<section class="section section-ink profile" aria-labelledby="profile-title">
+<section class="section section-ink profile" id="coordinator" aria-labelledby="profile-title">
   <div class="wrap">
     <div class="profile-top">
       <img class="profile-photo" src="assets/img/ali-reza-kabiri-320.webp" alt="{{ pr.name }}" width="160" height="160" loading="lazy">
@@ -76,6 +64,19 @@ bodyClass: dark-top
       <a class="btn btn-cyan" href="keep-in-touch.html">{{ icon("card", "ico ico-sm") }} Business card</a>
       <a class="btn btn-ghost" href="{{ site.social[2].href }}" target="_blank" rel="noopener">LinkedIn {{ icon("external", "ico ico-sm") }}</a>
       <a class="btn btn-ghost" href="events.html">Conference talks</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div class="section-head mb-0">
+        <p class="eyebrow">Who we are</p>
+        <h2 class="h-section">Learning, teaching and following the latest in AI</h2>
+      </div>
+      <p class="lead mb-0">{{ text.about }}</p>
     </div>
   </div>
 </section>
