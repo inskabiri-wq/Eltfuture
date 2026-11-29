@@ -28,31 +28,52 @@
 
     <form class="pp-builder" data-pp-builder aria-labelledby="pp-b-title" onsubmit="return false">
       <div class="pp-b-head">
-        <h2 id="pp-b-title">Prompt builder</h2>
-        <p>Choose a task and level, tick up to 3 phrases, then copy.</p>
+        <p class="eyebrow">Prompt builder</p>
+        <h2 id="pp-b-title">Build a prompt in <em>four</em> taps</h2>
+        <p>Pick a task, a level and a topic, add up to 3 power phrases, then copy it or open it straight in Claude.</p>
       </div>
-      <div class="pp-b-row">
-        <label class="pp-field"><span>Task</span>
-          <select data-pp-task>
-            {%- for t in pp.tasks %}<option value="{{ t.prompt }}">{{ t.label }}</option>{% endfor %}
-          </select>
-        </label>
-        <label class="pp-field"><span>Level (CEFR)</span>
-          <select data-pp-level>
-            {%- for l in pp.levels %}<option{% if l == "B1" %} selected{% endif %}>{{ l }}</option>{% endfor %}
-          </select>
-        </label>
+
+      <fieldset class="pp-step">
+        <legend><span class="pp-sn">1</span> What do you need?</legend>
+        <div class="pp-tasks">
+          {%- for t in pp.tasks %}
+          <label class="pp-task"><input type="radio" name="pp-task" value="{{ t.prompt }}"{% if loop.first %} checked{% endif %}>
+            <span class="pp-task-ico">{{ icon(t.icon) }}</span><b>{{ t.label }}</b><small>{{ t.hint }}</small></label>
+          {%- endfor %}
+        </div>
+      </fieldset>
+
+      <div class="pp-two">
+        <fieldset class="pp-step">
+          <legend><span class="pp-sn">2</span> Level</legend>
+          <div class="pp-levels">
+            {%- for l in pp.levels %}
+            <label class="pp-level"><input type="radio" name="pp-level" value="{{ l.code }}"{% if l.code == "B1" %} checked{% endif %}><b>{{ l.code }}</b><small>{{ l.name }}</small></label>
+            {%- endfor %}
+          </div>
+        </fieldset>
+        <div class="pp-step">
+          <label class="pp-legend" for="pp-topic"><span class="pp-sn">3</span> Topic</label>
+          <input id="pp-topic" class="pp-topic" type="text" placeholder="e.g. healthy habits, city life, technology" data-pp-topic autocomplete="off">
+        </div>
       </div>
-      <fieldset class="pp-ticks">
-        <legend>Add phrases <span class="pp-count" data-pp-count aria-live="polite">0 of 3</span></legend>
+
+      <fieldset class="pp-step pp-ticks">
+        <legend><span class="pp-sn">4</span> Power phrases <span class="pp-count" data-pp-count aria-live="polite">0 of 3</span></legend>
+        <div class="pp-tick-grid">
         {%- for p in pp.phrases %}{% if p.add %}
         <label class="pp-tick"><input type="checkbox" value="{{ p.add }}"><span>{{ p.phrase }}</span></label>
         {%- endif %}{% endfor %}
+        </div>
       </fieldset>
+
       <div class="pp-preview-wrap">
         <p class="pp-label" id="pp-prev-label">Your prompt</p>
         <p class="pp-preview" data-pp-preview aria-labelledby="pp-prev-label"></p>
-        <button type="button" class="btn btn-cyan btn-sm" data-pp-copy data-copy="">{{ icon("copy", "ico ico-sm") }}<span data-copy-label>Copy prompt</span></button>
+        <div class="btn-row">
+          <button type="button" class="btn btn-cyan" data-pp-copy data-copy="">{{ icon("copy", "ico ico-sm") }}<span data-copy-label>Copy prompt</span></button>
+          <a class="btn btn-ghost" data-pp-open href="https://claude.ai/new" target="_blank" rel="noopener">{{ icon("external", "ico ico-sm") }} Open in Claude</a>
+        </div>
       </div>
     </form>
 

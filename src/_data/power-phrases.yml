@@ -25,17 +25,32 @@ goals:
 
 tasks:
   - label: Reading text
-    prompt: "Write a {level} reading text (about 250 words) on [topic], followed by 5 comprehension questions."
+    icon: book
+    hint: Graded text + questions
+    prompt: "Write a {level} reading text (about 250 words) on {topic}, followed by 5 comprehension questions."
   - label: Vocabulary quiz
-    prompt: "Create a 10-question multiple-choice vocabulary quiz for {level} students on [topic]."
+    icon: layers
+    hint: 10 multiple-choice items
+    prompt: "Create a 10-question multiple-choice vocabulary quiz for {level} students on {topic}."
   - label: Speaking activity
-    prompt: "Design a 15-minute pair speaking activity for {level} students on [topic]."
-  - label: Feedback on writing
-    prompt: "Give feedback on this paragraph by a {level} student: [paste the text]."
+    icon: mic
+    hint: 15-minute pair task
+    prompt: "Design a 15-minute pair speaking activity for {level} students on {topic}."
+  - label: Writing feedback
+    icon: pen
+    hint: Paste a student's text
+    prompt: "Give feedback on this paragraph by a {level} student about {topic}: [paste the text]."
   - label: Lesson plan
-    prompt: "Plan a 50-minute {level} lesson on [topic]."
+    icon: clipboard
+    hint: 50-minute lesson
+    prompt: "Plan a 50-minute {level} lesson on {topic}."
 
-levels: [A1, A2, B1, B2, C1]
+levels:
+  - { code: A1, name: Beginner }
+  - { code: A2, name: Elementary }
+  - { code: B1, name: Intermediate }
+  - { code: B2, name: Upper-int. }
+  - { code: C1, name: Advanced }
 
 phrases:
   # ---------- Get better answers ----------

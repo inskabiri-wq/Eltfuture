@@ -17,49 +17,28 @@ bodyClass: dark-top
   </div>
 </section>
 
-<section class="section section-ink-2">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">EAQUALS International Conferences</p>
-      <h2 class="h-section" style="color:#fff">Where We Presented</h2>
-      <p class="lead">{{ e.conferencesIntro }}</p>
-    </div>
-    <div class="grid grid-2">
-      {%- for c in e.conferences %}
-      <a class="card card-ink conf" href="{{ c.href }}" target="_blank" rel="noopener">
-        <span class="flag" aria-hidden="true">{{ c.flag }}</span>
-        <span class="place">{{ c.place }}</span>
-        <h3>{{ c.title }}</h3>
-        <p>{{ c.meta }}</p>
-        <span class="arrow-link">{{ c.cta }} {{ icon("arrow") }}</span>
-      </a>
-      {%- endfor %}
-    </div>
-  </div>
-</section>
-
 <section class="section section-white">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Conference talks · 2026</p>
-      <h2 class="h-section">TESOL Türkiye &amp; INGED</h2>
+      <p class="eyebrow">Conference talks · 2025–2027</p>
+      <h2 class="h-section">Where we <em>present</em></h2>
       <p class="lead">{{ e.talksIntro }}</p>
     </div>
     <div class="talks">
       {%- for t in e.talks %}
-      <article class="talk">
+      <article class="talk{% if t.upcoming %} talk-next{% endif %}">
         <header class="talk-head">
-          <span class="talk-place">{{ t.place }}</span>
+          <span class="talk-place">{{ t.place }}{% if t.upcoming %} <span class="talk-badge">Upcoming</span>{% endif %}</span>
           <h3>{{ t.title }}</h3>
           <p class="talk-meta">{{ t.meta }}</p>
-          <p class="talk-theme">Theme: <em>{{ t.theme }}</em></p>
+          {% if t.theme %}<p class="talk-theme">Theme: <em>{{ t.theme }}</em></p>{% else %}<p class="talk-theme">{{ t.note }}</p>{% endif %}
         </header>
         <ol class="talk-sessions">
           {%- for s in t.sessions %}
           <li><span class="talk-type">{{ s.type }}</span><span class="talk-title">{{ s.title }}</span></li>
           {%- endfor %}
         </ol>
-        <a class="arrow-link" href="{{ t.href }}" target="_blank" rel="noopener">About the organiser {{ icon("arrow") }}</a>
+        <a class="arrow-link" href="{{ t.href }}" target="_blank" rel="noopener">{{ "Conference website" if "eaquals" in t.href else "About the organiser" }} {{ icon("arrow") }}</a>
       </article>
       {%- endfor %}
     </div>
