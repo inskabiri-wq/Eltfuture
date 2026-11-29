@@ -1,4 +1,4 @@
-/* FSM AI Unit – site behaviours (no dependencies) */
+/* Prep AI – site behaviours (no dependencies) */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -206,7 +206,7 @@
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const showInstall = (on) => installBtns.forEach((b) => (b.hidden = !on));
   window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; showInstall(true); });
-  window.addEventListener("appinstalled", () => { deferred = null; showInstall(false); toast("Installed – find FSM AI on your home screen"); });
+  window.addEventListener("appinstalled", () => { deferred = null; showInstall(false); toast("Installed – find Prep AI on your home screen"); });
   if (isIOS && !standalone) showInstall(true);
   installBtns.forEach((b) => b.addEventListener("click", async () => {
     if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; showInstall(false); }

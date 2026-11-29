@@ -7,6 +7,22 @@ about: >-
   our teachers as future technology leaders by providing them with practical experience alongside
   theoretical knowledge.
 
+# Home page "About" statement (new)
+aboutHome:
+  statement: We help teachers <em>lead</em> the change AI is bringing to the classroom.
+  lead: >-
+    Prep AI is the Artificial Intelligence Unit of the English Preparatory Program at Fatih Sultan
+    Mehmet Vakıf University. We learn alongside our colleagues, test what works, and turn it into
+    practical tools, training and guidelines, so every teacher can use AI with confidence, care and
+    good judgement.
+  pillars:
+    - title: Learn
+      text: We follow the research and the newest tools, and share what is worth your time.
+    - title: Build
+      text: Prompt kits, apps and dashboards designed for our own classrooms and students.
+    - title: Lead
+      text: Training and clear guidelines for ethical, consistent use of AI in teaching and assessment.
+
 activities:
   - icon: brain
     title: Workshops & Training
@@ -53,7 +69,7 @@ team:
   - name: Alireza Kabiri
     role: EdTech & AI Coordinator
     initials: AK
-    bio: Leading AI pedagogy innovation, teacher training programs, and academic integrity frameworks.
+    bio: DELTA and CELTA qualified teacher trainer with 17+ years in ELT. Leads AI integration in teaching, assessment and administration, and trains IELTS teachers for IDP Education.
     contact: https://prep.fsm.edu.tr/Ingilizce-Hazirlik-Programi-Akademik--Akademik-Kadro
   - name: Fatemeh Aziminia
     role: AI Trainer
@@ -73,12 +89,12 @@ needToKnow:
 
 handbooks:
   - title: AI Use Guidelines for Teachers
-    by: FSMVU
+    by: Prep AI
     href: https://drive.google.com/file/d/1txPslYo-Jz9H_-xi2Ho_IgFZTUmwmEkw/view
     type: PDF
     audience: Teachers
   - title: AI Use Guidelines for Students
-    by: FSMVU
+    by: Prep AI
     href: https://docs.google.com/document/d/1Vs3Vz56kyHlbG4KcOsGHoW_112-mBNUQ/edit?usp=drive_link&ouid=113465642402318080345&rtpof=true&sd=true
     type: DOC
     audience: Students
@@ -97,7 +113,7 @@ lessonPlans:
   intro: >-
     Unlock your potential with our cutting-edge AI classes — tailored lesson plans, real-world
     practice, and instant feedback across seven core skills.
-  note: Each category opens a curated Google Drive folder with AI-built lesson plans. The folders open for FSM members signed in with an fsm.edu.tr Google account.
+  note: Each category opens a curated Google Drive folder with AI-built lesson plans. The folders open for Prep AI members signed in with an fsm.edu.tr Google account.
   categories:
     - title: Reading
       icon: book
@@ -127,6 +143,23 @@ lessonPlans:
       icon: wave
       description: Perfect your accent with detailed phonetic feedback and guided practice.
       href: https://drive.google.com/drive/folders/155OWcJLE1hBY_Dt8wJxYlN87mVpn8r2-
+
+# AI Lesson Planner (Claude skill) on the AI Lesson Plans page (new)
+# Paste the share link of the Claude project or skill into "href". While it is empty,
+# the button asks teachers to e-mail the unit for access.
+planner:
+  title: Prep Lesson Planner
+  kicker: New · Claude skill
+  lead: >-
+    Our own AI lesson planner, built as a Claude skill. Tell it the unit, level and lesson aims, and it
+    writes a full CELTA/DELTA-standard lesson plan in the Prep format, ready for observation or inspection.
+  href: ""
+  steps:
+    - { title: Answer a few questions, text: "Level, unit, lesson type, timing, class profile and aims." }
+    - { title: Get the full plan, text: "Stages, timings, interaction patterns, anticipated problems and solutions." }
+    - { title: Add the extras, text: "Optional graded teacher script, rubric and materials pack." }
+    - { title: Download and teach, text: "A Word document in the Prep lesson-plan format, ready to print or share." }
+  features: [CELTA/DELTA standard, Eaquals inspection-ready, Prep format (.docx), Teacher script, Rubric & materials]
 
 companion:
   chatbot: https://chatgpt.com/g/g-698c2fb98c988191a9786ab25ba9af06-classroom-companion-lesson-planner
@@ -229,8 +262,32 @@ event:
       meta: H4 Hotel Alexanderplatz · 12–14 March 2026
       cta: View Event
       href: https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/
+  talksIntro: Sessions our team presented at national ELT conferences in Türkiye in 2026.
+  talks:
+    - place: Tokat · November 2026
+      title: 23rd INGED International ELT Conference
+      meta: Tokat Gaziosmanpaşa University · 6–8 November 2026
+      theme: "Teaching Beyond the Machine: Humanity, Peace, Resilience, and Technology"
+      href: https://inged.org.tr/
+      sessions:
+        - title: "Mediating AI Use in a University Prep Programme: From Policy to Classroom Practice"
+          type: Workshop / Demonstration
+        - title: "Practical AI Mediation for Classroom Communication: Automating Speaking and Vocabulary Tasks"
+          type: Workshop · with Zeynep Bilgehan Can
+    - place: Bodrum · May 2026
+      title: 7th TESOL Türkiye International ELT Conference
+      meta: TED Bodrum College, Muğla · 15–16 May 2026
+      theme: Mediation in ELT for a Connected World
+      href: https://www.linkedin.com/in/tesol-turkiye/
+      sessions:
+        - title: "Mediating AI Use in ELT: From Policy to Classroom Practice in a Turkish University"
+          type: Interactive paper
+        - title: "Practical AI Mediation for Classroom Communication: Automating Speaking and Vocabulary Tasks with Agents and Artifacts"
+          type: Interactive paper
+        - title: Reframing AI in EAP Writing
+          type: Interactive paper
   links:
-    - { title: FSM AI Education Hub, href: "https://sites.google.com/fsm.edu.tr/ememfo/home" }
+    - { title: Prep AI Education Hub, href: "https://sites.google.com/fsm.edu.tr/ememfo/home" }
     - { title: Eaquals 2026 Berlin, href: "https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/" }
   footer: Fatih Sultan Mehmet Vakıf University · English Preparatory Programme · Istanbul, Türkiye
 
@@ -247,3 +304,62 @@ card:
   linkedinLabel: Ali Reza Shahin Kabiri
   location: Istanbul, Türkiye
   note: English Preparatory Program - AI in Education - DELTA - IELTS Teacher Trainer
+
+# About us – coordinator profile (from the CV, November 2026)
+profile:
+  name: Alireza Shahin Kabiriaslifar
+  role: EdTech & AI Coordinator · University Lecturer · IELTS Teacher Trainer
+  summary: >-
+    English-language educator with over 17 years of teaching and teacher-training experience,
+    combining a university faculty role with AI and EdTech coordination at Fatih Sultan Mehmet
+    Vakıf University. Cambridge DELTA (Modules 1 and 3) and CELTA qualified, IELTS-certified
+    trainer with IDP Education, and Speexx coach. His focus is the ethical, effective integration of
+    generative AI into language education: classroom practice, assessment and administrative automation.
+  stats:
+    - { value: "17+", label: years in ELT & teacher training }
+    - { value: "DELTA", label: "Modules 1 & 3 · CELTA" }
+    - { value: "11", label: IELTS centre cities trained (IDP) }
+    - { value: "2025–26", label: consecutive Eaquals presenter }
+  expertise:
+    - { title: AI in Education, text: "Generative AI for assessment, lesson design and admin automation" }
+    - { title: Teacher Training, text: "DELTA and CELTA preparation, IDP IELTS trainer certification" }
+    - { title: Assessment, text: "IELTS Writing & Speaking examining, hybrid AI/human scoring" }
+    - { title: Curriculum Design, text: "Syllabus development, AI-assisted lesson planning, materials writing" }
+    - { title: Language Teaching, text: "EAP, IELTS, TOEFL, PTE, Business English, General English" }
+    - { title: EdTech Tools, text: "Firebase, Claude Code, SaaS; founder of the LinguaLab platform" }
+  experience:
+    - role: EdTech & AI Coordinator
+      org: Fatih Sultan Mehmet Vakıf University
+      when: 2025 – present
+      points:
+        - Leads the integration of generative AI into English teaching, assessment and administration.
+        - Designs AI-assisted lesson plans, materials and assessment workflows used by teaching staff.
+        - Co-organised the June 2025 Eaquals-funded event "Standardizing AI in Higher Education" with MEF and Özyeğin universities.
+    - role: Faculty Lecturer
+      org: Fatih Sultan Mehmet Vakıf University
+      when: 2022 – present
+      points:
+        - Teaches EAP and exam preparation (IELTS, TOEFL, PTE).
+        - Guest lecturer for COIL (SUNY Collaborative Online International Learning), 2024.
+    - role: Business English Coach
+      org: Speexx (remote)
+      when: 2025 – present
+      points:
+        - One-to-one business-English coaching for international professionals.
+    - role: IELTS Teacher Trainer & Academic Administrator
+      org: IDP Education
+      when: 2017 – present
+      points:
+        - Trains IELTS and PTE teachers across eleven test-centre cities and Doha, Qatar.
+        - Designs training materials and CPD for examiners and preparation teachers; 5-year collaboration honour (2021).
+  credentials:
+    - Cambridge DELTA Module 3 · 2026
+    - Cambridge DELTA Module 1 · 2025
+    - IELTS Train the Trainer · IDP · 2019
+    - Cambridge CELTA (Pass B) · 2018
+    - Cambridge TKT Module 3 · 2008
+    - MA & BA, English Literature · Islamic Azad University
+  research:
+    - title: The Role of AI in IELTS Writing Task 2 Assessment
+      meta: Eaquals International Conference 2025 · hybrid AI/human evaluation model
+  languages: English (IELTS 8) · Persian (native) · Turkish (working) · French (A2)

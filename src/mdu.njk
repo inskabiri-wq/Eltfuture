@@ -1,0 +1,82 @@
+---
+layout: layouts/base.njk
+permalink: mdu.html
+title: MDU
+bodyClass: dark-top
+scripts: [mdu]
+---
+{% from "partials/icons.njk" import icon %}
+{%- set m = mdu -%}
+{%- set counts = [] -%}
+{%- for c in m.categories %}{% set _n = counts.push(c.items.length) %}{% endfor -%}
+{%- set total = counts | sum -%}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("toolbox") }}</div>
+    <p class="eyebrow">Resources</p>
+    <h1>{{ m.title }}</h1>
+    <p class="lead">{{ m.intro }}</p>
+    <div class="tags" style="margin-top:24px">
+      <span class="tag tag-ink">{{ total }} platforms</span>
+      <span class="tag tag-ink">{{ m.categories.length }} categories</span>
+    </div>
+  </div>
+</section>
+
+<div class="mdu" data-mdu>
+  <div class="mdu-bar">
+    <div class="wrap mdu-bar-row">
+      <nav class="mdu-nav" aria-label="Toolkit categories">
+        <a class="mdu-chip" href="#mdu-top" data-mdu-nav="all" aria-current="true">All <span class="mdu-count" data-mdu-count="all">{{ total }}</span></a>
+        {%- for c in m.categories %}
+        <a class="mdu-chip" href="#{{ c.id }}" data-mdu-nav="{{ c.id }}">{{ c.title }} <span class="mdu-count" data-mdu-count="{{ c.id }}">{{ c.items.length }}</span></a>
+        {%- endfor %}
+      </nav>
+      <div class="filter-input mdu-search">
+        {{ icon("search", "ico ico-sm") }}
+        <label class="sr-only" for="mdu-q">Filter platforms</label>
+        <input id="mdu-q" type="search" placeholder="Filter platforms…" autocomplete="off" data-mdu-q aria-describedby="mdu-status">
+      </div>
+    </div>
+  </div>
+
+  <section class="section-tight" id="mdu-top" aria-label="Platforms">
+    <div class="wrap">
+      <p class="mdu-status" id="mdu-status" role="status" aria-live="polite" data-mdu-status>Showing all {{ total }} platforms</p>
+      {%- for c in m.categories %}
+      <section class="mdu-section" id="{{ c.id }}" aria-labelledby="{{ c.id }}-h" data-mdu-section="{{ c.id }}">
+        <header class="mdu-section-head">
+          <span class="card-ico">{{ icon(c.icon) }}</span>
+          <div>
+            <h2 id="{{ c.id }}-h">{{ c.title }} <span class="mdu-count">{{ c.items.length }}</span></h2>
+            {%- if c.summary %}<p>{{ c.summary }}</p>{% endif %}
+          </div>
+        </header>
+        <ul class="mdu-grid" role="list">
+          {%- for it in c.items %}
+          {%- set words = it.name.split(" ") -%}
+          <li data-mdu-item data-search="{{ it.name }} {{ it.description }} {{ (it.tags or []) | join(' ') }} {{ it.url | host }} {{ c.title }}">
+            <a class="mdu-card" href="{{ it.url }}" target="_blank" rel="noopener">
+              <span class="mdu-mono" aria-hidden="true">{{ words[0][0] }}{% if words[1] %}{{ words[1][0] }}{% endif %}</span>
+              <span class="mdu-body">
+                <h3>{{ it.name }}<span class="sr-only"> (opens in a new tab)</span></h3>
+                <p>{{ it.description }}</p>
+                <span class="mdu-meta">
+                  <span class="mdu-host">{{ it.url | host }}</span>
+                  {%- for t in it.tags or [] %}<span class="tag">{{ t }}</span>{% endfor %}
+                </span>
+              </span>
+              <span class="mdu-go" aria-hidden="true">{{ icon("external", "ico ico-sm") }}</span>
+            </a>
+          </li>
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endfor %}
+      <div class="empty" data-mdu-empty hidden>
+        <p class="mb-0">No platforms match “<span data-mdu-term></span>”.</p>
+        <button class="btn btn-sm btn-outline" type="button" data-mdu-clear>Clear filter</button>
+      </div>
+    </div>
+  </section>
+</div>

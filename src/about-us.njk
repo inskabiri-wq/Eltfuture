@@ -8,7 +8,7 @@ bodyClass: dark-top
   <div class="wrap">
     <div class="page-hero-icon">{{ icon("users") }}</div>
     <p class="eyebrow">About us</p>
-    <h1>FSM V.U. Artificial Intelligence Unit</h1>
+    <h1>Prep AI</h1>
     <p class="lead">{{ site.tagline }}</p>
     <div class="btn-row">
       <a class="btn btn-cyan btn-lg" href="{{ site.contact.staffPage }}" target="_blank" rel="noopener">Get In Touch {{ icon("arrow", "ico ico-sm") }}</a>
@@ -25,6 +25,57 @@ bodyClass: dark-top
         <h2 class="h-section">Learning, teaching and following the latest in AI</h2>
       </div>
       <p class="lead mb-0">{{ text.about }}</p>
+    </div>
+  </div>
+</section>
+
+{%- set pr = text.profile %}
+<section class="section section-ink profile" aria-labelledby="profile-title">
+  <div class="wrap">
+    <div class="profile-top">
+      <img class="profile-photo" src="assets/img/ali-reza-kabiri-320.webp" alt="{{ pr.name }}" width="160" height="160" loading="lazy">
+      <div>
+        <p class="eyebrow">Unit coordinator</p>
+        <h2 id="profile-title" class="display-2">{{ pr.name }}</h2>
+        <p class="profile-role">{{ pr.role }}</p>
+      </div>
+    </div>
+    <p class="profile-summary">{{ pr.summary }}</p>
+    <dl class="profile-stats">
+      {%- for s in pr.stats %}<div><dt>{{ s.value }}</dt><dd>{{ s.label }}</dd></div>{% endfor %}
+    </dl>
+
+    <div class="profile-grid">
+      <div>
+        <h3 class="profile-h">Experience</h3>
+        <ol class="timeline">
+          {%- for x in pr.experience %}
+          <li>
+            <span class="tl-when">{{ x.when }}</span>
+            <h4>{{ x.role }}</h4>
+            <p class="tl-org">{{ x.org }}</p>
+            <ul>{% for pt in x.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+          </li>
+          {%- endfor %}
+        </ol>
+      </div>
+      <div>
+        <h3 class="profile-h">Expertise</h3>
+        <ul class="expertise">
+          {%- for e in pr.expertise %}<li><b>{{ e.title }}</b><span>{{ e.text }}</span></li>{% endfor %}
+        </ul>
+        <h3 class="profile-h">Qualifications</h3>
+        <ul class="creds">{% for c in pr.credentials %}<li>{{ c }}</li>{% endfor %}</ul>
+        <h3 class="profile-h">Research</h3>
+        {%- for r in pr.research %}<p class="research"><b>{{ r.title }}</b><br><span>{{ r.meta }}</span></p>{% endfor %}
+        <h3 class="profile-h">Languages</h3>
+        <p class="research">{{ pr.languages }}</p>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:36px">
+      <a class="btn btn-cyan" href="keep-in-touch.html">{{ icon("card", "ico ico-sm") }} Business card</a>
+      <a class="btn btn-ghost" href="{{ site.social[2].href }}" target="_blank" rel="noopener">LinkedIn {{ icon("external", "ico ico-sm") }}</a>
+      <a class="btn btn-ghost" href="events.html">Conference talks</a>
     </div>
   </div>
 </section>

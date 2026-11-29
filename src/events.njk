@@ -38,11 +38,39 @@ bodyClass: dark-top
   </div>
 </section>
 
+<section class="section section-white">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Conference talks · 2026</p>
+      <h2 class="h-section">TESOL Türkiye &amp; INGED</h2>
+      <p class="lead">{{ e.talksIntro }}</p>
+    </div>
+    <div class="talks">
+      {%- for t in e.talks %}
+      <article class="talk">
+        <header class="talk-head">
+          <span class="talk-place">{{ t.place }}</span>
+          <h3>{{ t.title }}</h3>
+          <p class="talk-meta">{{ t.meta }}</p>
+          <p class="talk-theme">Theme: <em>{{ t.theme }}</em></p>
+        </header>
+        <ol class="talk-sessions">
+          {%- for s in t.sessions %}
+          <li><span class="talk-type">{{ s.type }}</span><span class="talk-title">{{ s.title }}</span></li>
+          {%- endfor %}
+        </ol>
+        <a class="arrow-link" href="{{ t.href }}" target="_blank" rel="noopener">About the organiser {{ icon("arrow") }}</a>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
 <section class="section-tight">
   <div class="wrap">
     <div class="inline-links">
       {%- for l in e.links %}<a href="{{ l.href }}" target="_blank" rel="noopener">{{ l.title }} ↗</a>{% endfor %}
-      <a href="./">FSMVÜ AI Resources</a>
+      <a href="./">Prep AI Resources</a>
     </div>
     <p class="muted" style="margin-top:12px;font-size:.88rem">{{ e.footer }}</p>
   </div>

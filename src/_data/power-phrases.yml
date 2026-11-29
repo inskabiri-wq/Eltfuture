@@ -1,0 +1,145 @@
+# Claude Power Vocabulary – short phrases that change how Claude behaves.
+# goals: filter chips + groups. phrases: one card each.
+#   goal    – key from goals
+#   phrase  – what the teacher copies
+#   does    – one plain line
+#   example – optional teacher-relevant prompt
+#   add     – optional sentence for the Prompt builder (shown as a tick box; {level} is filled in)
+
+goals:
+  - key: better
+    title: Get better answers
+    icon: target
+  - key: format
+    title: Control the length & format
+    icon: doc
+  - key: class
+    title: Make it fit my class
+    icon: users
+  - key: check
+    title: Check & improve
+    icon: shield
+  - key: steps
+    title: Work step by step
+    icon: route
+
+tasks:
+  - label: Reading text
+    prompt: "Write a {level} reading text (about 250 words) on [topic], followed by 5 comprehension questions."
+  - label: Vocabulary quiz
+    prompt: "Create a 10-question multiple-choice vocabulary quiz for {level} students on [topic]."
+  - label: Speaking activity
+    prompt: "Design a 15-minute pair speaking activity for {level} students on [topic]."
+  - label: Feedback on writing
+    prompt: "Give feedback on this paragraph by a {level} student: [paste the text]."
+  - label: Lesson plan
+    prompt: "Plan a 50-minute {level} lesson on [topic]."
+
+levels: [A1, A2, B1, B2, C1]
+
+phrases:
+  # ---------- Get better answers ----------
+  - goal: better
+    phrase: "Ask me up to 3 questions before you start."
+    does: Claude checks what you need first instead of guessing and getting it wrong.
+    example: "I need a feedback form for my B1 writing class. Ask me up to 3 questions before you start."
+    add: "Ask me up to 3 questions before you start."
+  - goal: better
+    phrase: "Flag your assumptions."
+    does: Claude lists what it guessed (level, timing, class size) so you can correct it.
+    example: "Make a 40-minute grammar worksheet on the present perfect. Flag your assumptions at the top."
+    add: "Flag your assumptions at the top."
+  - goal: better
+    phrase: "If you don't know, say so."
+    does: Gives Claude permission to admit it doesn't know, so it invents less.
+    example: "Which Cambridge exams use this task type? If you don't know, say so – don't guess."
+    add: "If you don't know something, say so – don't guess."
+
+  # ---------- Control the length & format ----------
+  - goal: format
+    phrase: "Hard limit: [200] words. A ceiling, not a target."
+    does: Stops the output from creeping past the length you asked for.
+    example: "Write a B1 reading text about city life. Hard limit: 200 words. A ceiling, not a target."
+    add: "Hard limit: [200] words. A ceiling, not a target."
+  - goal: format
+    phrase: "No intro, no closing comments – just the material."
+    does: Removes the "Great question!" opener and "Let me know if…" ending.
+    example: "Write the email to parents about the exam date. No intro, no closing comments – just the email."
+    add: "No intro, no closing comments – just the material."
+  - goal: format
+    phrase: "Do not [X]. Instead, [Y]."
+    does: A "don't" works much better when you also say what to do instead.
+    example: "Do not rewrite the rubric descriptors. Instead, quote them exactly and add your comment below each one."
+  - goal: format
+    phrase: "Use my exact wording."
+    does: Keeps your text word for word – no silent paraphrasing.
+    example: "Put my rubric into a table. Use my exact wording and punctuation."
+  - goal: format
+    phrase: "Complete and ready to use – no placeholders."
+    does: No "[add more here]" gaps; you get the full thing.
+    example: "Give me all 20 sentences for the gap-fill, complete and ready to use – no placeholders."
+    add: "Make it complete and ready to use – no placeholders."
+
+  # ---------- Make it fit my class ----------
+  - goal: class
+    phrase: "Pitched at [B1] prep students: short sentences, no idioms."
+    does: Sets the language, difficulty and tone for your learners.
+    example: "Explain the passive voice, pitched at B1 prep students: sentences under 15 words, no idioms."
+    add: "Pitch it at {level} prep-school students: short sentences, no idioms."
+  - goal: class
+    phrase: "CEFR-locked: [B1] means [B1]."
+    does: Stops vocabulary drifting above your target level.
+    example: "Write a story about a lost phone. CEFR-locked: A2 means A2. Do a final check and replace any word above A2."
+    add: "CEFR-locked: {level} means {level}. Replace any word above {level}."
+  - goal: class
+    phrase: "Student copy – no answer key."
+    does: Gives you a clean handout written to students, with no answers showing.
+    example: "Make a worksheet for a TED talk on stress. Student copy – no answer key, written to the student."
+    add: "Student copy – no answer key, written to the student."
+  - goal: class
+    phrase: "Teacher pack."
+    does: "The opposite: answer key, timings, steps and likely problems."
+    example: "Now give me the teacher pack for the same worksheet: answer key, timings and likely problems."
+    add: "Add a teacher pack: answer key, timings and likely problems."
+  - goal: class
+    phrase: "Wrong options: same word type, believable but clearly wrong."
+    does: Makes multiple-choice distractors that actually test students.
+    example: "Write 10 vocabulary questions on jobs. Wrong options: same word type, believable but clearly wrong."
+
+  # ---------- Check & improve ----------
+  - goal: check
+    phrase: "Sanity check the numbers."
+    does: Claude checks that totals, counts and percentages add up.
+    example: "Make the class results table. Sanity check the numbers: pass + fail must equal the class total."
+  - goal: check
+    phrase: "What am I missing?"
+    does: Claude looks for gaps in your idea instead of just agreeing.
+    example: "Here is my plan for a peer-feedback lesson. What am I missing? What would a student find confusing?"
+    add: "When you finish, tell me what I might be missing."
+  - goal: check
+    phrase: "Be honest – no praise, just the problems."
+    does: Skips the "This is a great start!" and goes straight to what needs fixing.
+    example: "Review my exam reading task. Be honest – no praise, just the problems, most serious first."
+  - goal: check
+    phrase: "Show your work."
+    does: Claude explains how it got the answer, so you can see where it went wrong.
+    example: "The band scores look wrong. Show your work for student 14: each score you used and how you combined them."
+
+  # ---------- Work step by step ----------
+  - goal: steps
+    phrase: "Plan first. Wait for my OK."
+    does: You approve the outline before Claude writes the whole thing.
+    example: "Plan first: outline the 5 stages of a B2 listening lesson. Wait for my OK before writing the materials."
+    add: "Show me a short plan first and wait for my OK."
+  - goal: steps
+    phrase: "Rough draft only – we'll polish later."
+    does: A quick first version so you can check the direction early.
+    example: "Rough draft only: headings and one line each for the end-of-term report. We'll polish later."
+  - goal: steps
+    phrase: "Change only [X]. Keep everything else."
+    does: Claude edits just the part you name and leaves the rest alone.
+    example: "Change only question 4 – it's too easy. Keep everything else exactly the same."
+  - goal: steps
+    phrase: "Build on this – don't start again."
+    does: Keeps the parts you liked when you ask for a small change.
+    example: "Build on this worksheet – don't start again. Just make exercise 2 a bit harder."

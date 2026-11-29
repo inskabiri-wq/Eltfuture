@@ -18,8 +18,8 @@ scripts: [news]
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-content">
-      <p class="eyebrow rise">English Preparatory Program · FSMVÜ</p>
-      <h1 id="hero-title" class="rise rise-2">FSM V.U. Artificial Intelligence Unit</h1>
+      <p class="eyebrow rise">Artificial Intelligence Unit · English Preparatory Program</p>
+      <h1 id="hero-title" class="rise rise-2">Prep AI</h1>
       <p class="lead rise rise-3">{{ site.tagline }}</p>
       <div class="btn-row rise rise-4">
         <a class="btn btn-cyan btn-lg" href="{{ site.contact.prep }}" target="_blank" rel="noopener">Learn More {{ icon("arrow", "ico ico-sm") }}</a>
@@ -48,13 +48,20 @@ scripts: [news]
   </div>
 </section>
 
-<section class="section section-ink-2" id="about">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">About Us</p>
-      <h2 class="h-section" style="color:#fff">Preparing teachers as future technology leaders.</h2>
+<section class="manifesto" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="mf-rail" aria-hidden="true"><span>01</span><i></i><span>About</span></div>
+    <div class="mf-body">
+      <p class="eyebrow">About Prep AI</p>
+      <h2 id="about-title" class="mf-statement">{{ text.aboutHome.statement | safe }}</h2>
+      <p class="mf-lead">{{ text.aboutHome.lead }}</p>
+      <ol class="mf-pillars">
+        {%- for pl in text.aboutHome.pillars %}
+        <li><span class="mf-num">{{ "0" ~ loop.index }}</span><h3>{{ pl.title }}</h3><p>{{ pl.text }}</p></li>
+        {%- endfor %}
+      </ol>
+      <a class="arrow-link mf-link" href="about-us.html">Meet the team {{ icon("arrow") }}</a>
     </div>
-    <p class="big-quote">{{ text.about }}</p>
   </div>
 </section>
 

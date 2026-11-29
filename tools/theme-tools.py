@@ -35,23 +35,6 @@ THEMES = {
 }
 [style*="Fraunces"], .serif, [class*="title"], [class*="brand"] { font-family: 'Inter', system-ui, sans-serif !important; }
 """,
-    "claude-power-vocabulary.html": """
-:root {
-  --bg:#0D1B2A; --bg2:#111F30; --side:#08121D; --panel:#1B263B; --panel-2:#243450;
-  --border:#2E4060; --border-soft:#243450;
-  --orange:#00B4D8; --orange-soft:#5EC5E5; --coral:#5EC5E5; --amber:#F2B552; --amber-soft:#F7D08E;
-  --cream:#F0F4F8; --muted:#8D9DB4; --dim:#56677F;
-}
-.logo { color:#5EC5E5 !important; font-family:'Inter', system-ui, sans-serif !important; letter-spacing:-.01em; }
-""",
-    "mdu.html": """
-:root {
-  --bg-main:#0D1B2A; --bg-card:#1B263B; --text-primary:#F0F4F8; --text-secondary:#8D9DB4;
-  --accent-primary:#00B4D8; --accent-secondary:#5EC5E5; --border-color:#2E4060;
-  --button-bg:#00B4D8; --button-text:#0D1B2A;
-}
-h1 { background-image: linear-gradient(90deg, #F0F4F8, #5EC5E5) !important; }
-""",
     "online-report-calculator.html": """
 :root {
   --bg:#F5F7FA; --surface:#FFFFFF; --sunken:#EBEFF4; --line:#DCE3EC; --line-strong:#C3CFDD;
@@ -65,30 +48,14 @@ h1 { background-image: linear-gradient(90deg, #F0F4F8, #5EC5E5) !important; }
 }
 .toggle input:checked + .track { background: var(--accent) !important; }
 """,
-    "vocabulary-bank.html": """
-body, .background { background-color:#0D1B2A !important; color:#C3CEDC !important; }
-.background span { display:none !important; }
-.background { background-image: linear-gradient(rgba(119,141,169,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(119,141,169,.07) 1px, transparent 1px) !important; background-size: 48px 48px !important; }
-""",
 }
 
-# MDU title gradient → site cyan
-MDU_COLOURS = {"#a5c3f7": "#F0F4F8", "#c6a7ff": "#5EC5E5"}
-
-# Tailwind palette of the Vocabulary Bank → site palette
-VOCAB_COLOURS = {"#0a192f": "#0D1B2A", "#112240": "#1B263B", "#a8b2d1": "#C3CEDC", "#8892b0": "#8D9DB4", "#ff7a18": "#00B4D8", "#64ffda": "#5EC5E5"}
 
 MARK = re.compile(r"\n?<!--fsm-theme-->.*?<!--/fsm-theme-->\n?", re.S)
 
 for name, css in THEMES.items():
     path = EMBED / name
     html = MARK.sub("", path.read_text(encoding="utf-8"))
-    if name == "mdu.html":
-        for old, new in MDU_COLOURS.items():
-            html = re.sub(re.escape(old), new, html, flags=re.I)
-    if name == "vocabulary-bank.html":
-        for old, new in VOCAB_COLOURS.items():
-            html = re.sub(re.escape(old), new, html, flags=re.I)
     block = f"\n<!--fsm-theme-->\n{FONTS}\n<style id=\"fsm-theme\">{BASE}{css}</style>\n<!--/fsm-theme-->\n"
     i = html.lower().rfind("</head>")
     if i < 0:
