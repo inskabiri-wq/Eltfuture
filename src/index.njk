@@ -11,9 +11,11 @@ scripts: [news]
   <div class="hero-bg" aria-hidden="true">
     <div class="hero-grid"></div>
   </div>
-  <div class="hero-robot" data-robot>
-    <span class="robot-loader" aria-hidden="true"></span>
-    <spline-viewer url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" loading-anim-type="none" aria-label="Interactive 3D robot"></spline-viewer>
+  <div class="hero-robot" data-robot data-scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode">
+    <picture>
+      <source media="(max-width: 999px)" srcset="assets/img/robot-m.webp" width="860" height="1582">
+      <img class="robot-poster" src="assets/img/robot-d.webp" alt="" width="1400" height="1150" fetchpriority="high" decoding="async">
+    </picture>
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">

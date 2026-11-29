@@ -68,8 +68,5 @@
   {%- for s in scripts or [] %}
   <script src="assets/js/{{ s }}.js?v={{ buildId }}" defer></script>
   {%- endfor %}
-  {%- if selfFile == "index.html" %}
-  <script type="module" src="https://unpkg.com/@splinetool/viewer@2.0.225/build/spline-viewer.js"></script>
-  {%- endif %}
 </body>
 </html>
