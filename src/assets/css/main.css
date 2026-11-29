@@ -796,7 +796,7 @@ a.pcard:hover .pcard-visual .ico { transform: scale(1.1) rotate(-4deg); }
   .tab:active { background: rgba(255, 255, 255, .06); }
   body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   body.is-frame { padding-bottom: 0; }
-  .frame-wrap iframe { min-height: 0; height: calc(100vh - var(--header-h) - 61px - 76px); height: calc(100dvh - var(--header-h) - 61px - 76px - env(safe-area-inset-bottom)); }
+  .frame-wrap iframe { min-height: 0; height: calc(100vh - var(--header-h) - 60px - var(--tabh, 76px)); height: calc(100dvh - var(--header-h) - 60px - var(--tabh, 76px)); }
   .toast { bottom: calc(80px + env(safe-area-inset-bottom)) !important; }
 }
 
@@ -839,3 +839,13 @@ a.pcard:hover .pcard-visual .ico { transform: scale(1.1) rotate(-4deg); }
 .hero-robot.is-live .robot-poster { opacity: 0; }
 .robot-loader { display: none !important; }
 @media (max-width: 999px) { .robot-poster { object-fit: contain; object-position: 50% 0%; } }
+
+/* ===== Phones: tool & app pages use the full screen (bottom tab bar handles navigation) ===== */
+@media (max-width: 760px) {
+  body.is-frame .site-header { display: none; }
+  body.is-frame .frame-bar { top: 0; }
+  body.is-frame .frame-wrap iframe { height: calc(100vh - 60px - var(--tabh, 76px)); height: calc(100dvh - 60px - var(--tabh, 76px)); }
+  .frame-title .crumbs-mini { display: none; }
+  .frame-actions .btn span { display: none; }
+  .frame-actions .btn { padding-inline: 12px; }
+}

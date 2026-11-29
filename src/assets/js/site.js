@@ -34,6 +34,11 @@
   document.addEventListener("click", (e) => { if (!e.target.closest(".nav-item")) closeDropdowns(); });
   $$(".nav-item").forEach((li) => li.addEventListener("focusout", (e) => { if (!li.contains(e.relatedTarget)) closeDropdowns(); }));
 
+  /* ---------- Measure the mobile tab bar so full-height apps fit exactly above it ---------- */
+  const tabbar = $(".tabbar");
+  const setTabH = () => document.documentElement.style.setProperty("--tabh", (tabbar && tabbar.offsetHeight ? tabbar.offsetHeight : 0) + "px");
+  setTabH(); addEventListener("resize", setTabH);
+
   /* ---------- Mobile menu ---------- */
   const menu = $("#mobile-menu");
   const menuBtns = $$("[data-menu-open]");
