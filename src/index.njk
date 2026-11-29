@@ -117,34 +117,37 @@ scripts: [news]
       </div>
       <a class="arrow-link" href="resources.html">All resources {{ icon("arrow") }}</a>
     </div>
-    <div class="dir">
-      {%- for k in site.pages | where("kind", "tool") %}
+    {%- set toolbox = ["ai-language-hub.html", "claude-power-vocabulary.html", "ai-lesson-plans.html", "classroom-companion-chatbot.html", "mdu.html", "online-report-calculator.html"] %}
+    <div class="dir dir-3">
+      {%- for f in toolbox %}{% set k = site.pages | findBy("file", f) %}
       <a class="dir-item" href="{{ k.file }}">
         <span class="card-ico">{{ icon(k.icon) }}</span>
-        <span><h3>{{ k.title }}</h3><p>{{ k.description }}</p></span>
+        <span><h3>{{ k.title }}{% if k.members %} <span class="lock">{{ icon("lock") }} Prep AI only</span>{% endif %}</h3><p>{{ k.description }}</p></span>
       </a>
       {%- endfor %}
     </div>
   </div>
 </section>
 
-<section class="section section-white" id="articles">
+<section class="section editorial" id="articles" aria-labelledby="reading-title">
   <div class="wrap">
-    <div class="section-head center">
-      <p class="eyebrow">Articles</p>
-      <h2 class="h-section">Reading &amp; news</h2>
-    </div>
-    <div class="grid grid-2">
-      {%- for b in text.blogPosts %}
-      <a class="card" href="{{ b.href }}">
-        <div class="lcard-visual {{ 'v-cyan' if loop.index == 1 else 'v-ink' }}">{{ icon("doc" if loop.index == 1 else "news") }}</div>
-        <h3>{{ b.title }}</h3>
-        <p>{{ b.excerpt }}</p>
-        <span class="arrow-link">Read More {{ icon("arrow") }}</span>
+    <header class="ed-head">
+      <p class="eyebrow">Reading list</p>
+      <h2 id="reading-title" class="ed-title">Worth <em>reading</em></h2>
+      <p class="ed-intro">Conference highlights, research and guides we keep coming back to.</p>
+    </header>
+    <div class="ed-grid">
+      {%- for a in text.articles %}
+      <a class="ed-item{% if loop.first %} ed-lead{% endif %}" href="{{ a.href }}" target="_blank" rel="noopener">
+        <span class="ed-num">{{ "0" ~ loop.index }}</span>
+        <span class="ed-kicker">{{ a.badge }}</span>
+        <h3>{{ a.title }}</h3>
+        <span class="ed-meta">{{ a.meta }}</span>
+        <span class="ed-go" aria-hidden="true">{{ icon("arrow") }}</span>
       </a>
       {%- endfor %}
     </div>
-    <div class="center mt-l"><a class="btn btn-outline" href="updates.html">Read All Posts</a></div>
+    <p class="ed-more"><a class="arrow-link" href="articles.html">All articles, videos and resources {{ icon("arrow") }}</a></p>
   </div>
 </section>
 

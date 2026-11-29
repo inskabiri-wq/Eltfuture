@@ -2,10 +2,9 @@
 # Everything below comes from the original Google Site unless marked "# new".
 
 about: >-
-  As the the university Artificial Intelligence Unit, we are enthusiastic
-  about learning, teaching, and following the latest developments in AI. Our goal is to prepare
-  our teachers as future technology leaders by providing them with practical experience alongside
-  theoretical knowledge.
+  Prep AI is the Artificial Intelligence Unit of the English Preparatory Program at the university Vakıf University. We follow the latest developments in AI, test what works in our own
+  classrooms, and give teachers practical experience alongside the theory, so they can lead the
+  change rather than react to it.
 
 # Home page "About" statement (new)
 aboutHome:
@@ -65,7 +64,7 @@ blogPosts:
 contactText: Feel free to reach out with your questions, suggestions, or collaboration requests.
 
 team:
-  - name: Alireza Kabiri
+  - name: Alireza Shahin Kabiriaslifar
     role: EdTech & AI Coordinator
     initials: AK
     bio: DELTA and CELTA qualified teacher trainer with 17+ years in ELT. Leads AI integration in teaching, assessment and administration, and trains IELTS teachers for IDP Education.
@@ -110,8 +109,8 @@ handbooks:
 
 lessonPlans:
   intro: >-
-    Unlock your potential with our cutting-edge AI classes — tailored lesson plans, real-world
-    practice, and instant feedback across seven core skills.
+    Ready-made, AI-built lesson plans for seven core skills, curated by Prep AI and kept in shared
+    Google Drive folders.
   note: Each category opens a curated Google Drive folder with AI-built lesson plans. The folders open for Prep AI members signed in with an fsm.edu.tr Google account.
   categories:
     - title: Reading
@@ -178,23 +177,23 @@ companion:
     lesson plans, activities, assessments, and differentiated materials with a simple conversation.
   demo:
     - from: bot
-      text: Hi there! 👋 I'm your Classroom Companion. Tell me your subject, grade level, and topic — I'll create an engaging lesson plan for you!
+      text: Hi! I'm your Classroom Companion. Tell me the level, the coursebook unit and the lesson aim, and I'll build the lesson plan with you.
     - from: user
-      text: I need a 50-minute lesson on photosynthesis for 7th grade science.
+      text: I need a 50-minute B1 speaking lesson on giving opinions about city life.
     - from: bot
-      text: Great choice! Here's a plan with a hands-on lab, guided notes, and a formative exit ticket aligned to NGSS standards. Want differentiation for ELLs too? 🌱
+      text: Here's a plan with a lead-in, functional language for opinions, a controlled practice, a pair debate and an exit task. Shall I add support for weaker students?
   steps:
     - title: Open the Chatbot
       text: Click the launch button to open Classroom Companion in ChatGPT — no installation needed.
     - title: Describe Your Needs
-      text: Tell it your grade level, subject, topic, time frame, and any specific requirements.
+      text: Tell it the level, unit, lesson aim, timing and anything your class needs.
     - title: Get Your Plan
       text: Receive a fully structured lesson plan with objectives, activities, timing, and assessments.
     - title: Refine & Customize
       text: Ask follow-ups to tweak activities, add differentiation, or adjust for your classroom.
 
 needsAnalysis:
-  title: Need Analysis 25-26 For Teachers
+  title: Needs Analysis 2025–26 for Teachers
   href: [link removed]
 
 announcements:
@@ -202,7 +201,7 @@ announcements:
   text: No announcements at this time. Check back soon for updates on upcoming events and important notices.
 
 eaqualsBadge:
-  label: Accredited · Berlin 2026
+  label: "Eaquals accredited · next: Seville, March 2027"
   title: Eaquals
   text: Excellence in Language Education
   href: https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/
@@ -329,7 +328,7 @@ event:
   footer: the university · English Preparatory Programme · Istanbul, Türkiye
 
 card:
-  name: Ali Reza Kabiri
+  name: Alireza Shahin Kabiriaslifar
   title: EdTech & AI Coordinator
   org: the university
   unit: English Preparatory Program
