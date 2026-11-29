@@ -831,3 +831,11 @@ a.pcard:hover .pcard-visual .ico { transform: scale(1.1) rotate(-4deg); }
 .mm-all { justify-content: space-between; min-height: 44px; font-size: .85rem; font-weight: 600; color: var(--sky); }
 .mm-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .mm-actions .btn { flex: 1 1 160px; justify-content: center; }
+
+/* ===== Hero robot: instant still image, live 3D fades in on capable desktops ===== */
+.robot-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; transition: opacity .6s ease; }
+.hero-robot spline-viewer { opacity: 0; transition: opacity .6s ease; }
+.hero-robot.is-live spline-viewer { opacity: 1; }
+.hero-robot.is-live .robot-poster { opacity: 0; }
+.robot-loader { display: none !important; }
+@media (max-width: 999px) { .robot-poster { object-fit: contain; object-position: 50% 0%; } }

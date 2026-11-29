@@ -193,12 +193,39 @@
     else wrap.classList.toggle("is-max");
   }));
 
-  /* ---------- Home: 3D robot ---------- */
+  /* ---------- Home: 3D robot ----------
+     A still image shows at once. The interactive Spline scene (~6 MB) loads only on
+     large screens with enough memory, after the page has finished loading, and it is
+     paused whenever the hero is scrolled out of view. */
   const robot = $("[data-robot]");
   if (robot) {
-    const ready = () => robot.classList.add("is-ready");
-    $("spline-viewer", robot)?.addEventListener("load-complete", ready);
-    setTimeout(ready, 15000);
+    const conn = navigator.connection || {};
+    const capable = matchMedia("(min-width: 1000px) and (hover: hover)").matches
+      && !matchMedia("(prefers-reduced-motion: reduce)").matches
+      && !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType || "")
+      && (navigator.deviceMemory || 8) >= 4 && (navigator.hardwareConcurrency || 8) >= 4;
+    const start = () => {
+      const s = document.createElement("script");
+      s.type = "module";
+      s.src = "https://unpkg.com/@splinetool/viewer@2.0.225/build/spline-viewer.js";
+      document.head.appendChild(s);
+      const v = document.createElement("spline-viewer");
+      v.setAttribute("url", robot.dataset.scene);
+      v.setAttribute("loading-anim-type", "none");
+      v.setAttribute("aria-hidden", "true");
+      v.addEventListener("load-complete", () => robot.classList.add("is-live"));
+      robot.appendChild(v);
+      new IntersectionObserver(([e]) => {
+        v.style.visibility = e.isIntersecting ? "" : "hidden";
+        const app = v._spline || v.spline;
+        try { e.isIntersecting ? app?.play?.() : app?.stop?.(); } catch {}
+      }).observe(robot);
+    };
+    if (capable) {
+      const idle = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 4000 }) : setTimeout(start, 1500));
+      if (document.readyState === "complete") setTimeout(idle, 800);
+      else addEventListener("load", () => setTimeout(idle, 800), { once: true });
+    }
   }
 
   /* ---------- PWA: install button + service worker ---------- */
