@@ -42,23 +42,14 @@ eleventyComputed:
   {%- endif %}
   {%- if fp.kind == "app" %}
   <div class="gate denied" data-denied hidden>
-    <div class="gate-card gate-wide" role="alert" aria-labelledby="denied-title">
+    <div class="gate-card" role="alert" aria-labelledby="denied-title">
       <div class="gate-ico">{{ icon("lock") }}</div>
-      <h2 id="denied-title">Open it with your FSM account</h2>
-      <p>{{ fp.appTitle or fp.title }} is only for <b>@fsm.edu.tr</b> accounts. Google always opens these apps with the <b>first</b> Google account in your browser. If that is a personal Gmail, Google shows an error, even when your FSM account is signed in too.</p>
-      <ol class="fix-steps">
-        <li>
-          <b>Switch to your FSM account</b>
-          <span>Signs this browser out of Google, asks for your @fsm.edu.tr account first, then opens the app. You can add your other accounts back afterwards; FSM stays first.</span>
-          <a class="btn btn-cyan" href="https://accounts.google.com/Logout?continue={{ src | urlencode }}" target="_blank" rel="noopener">{{ icon("lock", "ico ico-sm") }} Switch to my FSM account</a>
-        </li>
-        <li>
-          <b>Or use a private window</b>
-          <span>Copy the link, open a private / incognito window, paste it and sign in with your @fsm.edu.tr account.</span>
-          <button class="btn btn-outline" type="button" data-copy="{{ src }}">{{ icon("copy", "ico ico-sm") }} Copy app link</button>
-        </li>
-      </ol>
-      <p class="fine">Tip for every day: keep a separate Chrome profile for your FSM account. <button class="linkish" type="button" data-denied-retry>Try again</button> · <a href="./">Back to home</a></p>
+      <h2 id="denied-title">Sign in with your FSM account</h2>
+      <p>{{ fp.appTitle or fp.title }} is only for <b>@fsm.edu.tr</b> accounts.</p>
+      <div class="btn-row">
+        <a class="btn btn-cyan" href="https://accounts.google.com/Logout?continue={{ src | urlencode }}" target="_blank" rel="noopener">{{ icon("lock", "ico ico-sm") }} Sign in with your FSM account</a>
+      </div>
+      <p class="fine">Other Google accounts in this browser are signed out first. <a href="./">Back to home</a></p>
     </div>
   </div>
   {%- endif %}
