@@ -65,7 +65,7 @@ The calculator is a plain web page on the website, so the "members only" screen 
    - **Execute as: Me**
    - **Who has access: Anyone within Fatih Sultan Mehmet Vakıf Üniversitesi**
    - **Deploy**, then **Authorize access** if Google asks (choose your FSM account → Advanced → Go to project → Allow).
-6. Copy the **Web app URL** (it ends in `/exec`) and send it to me. I'll put it on the site and remove the public copy.
+6. Copy the **Web app URL** (it ends in `/exec`) and put it in `src/_data/site.json` as the calculator's `"app"`. **Done (December 2026):** the calculator now runs only from Apps Script, FSM-only; the public copy was removed from the website.
 
 If you open the URL and see "Calculator file not found", the HTML file is missing or empty: repeat step 3.
 

@@ -38,19 +38,6 @@ THEMES = {
 .ov-head h2, .ct-hdr h2 { font-size: clamp(2rem, 1.5rem + 2vw, 2.8rem) !important; color: #fff; }
 .stat-num, .hero-title { font-family: 'Instrument Serif', Georgia, serif !important; font-weight: 400 !important; }
 """,
-    "online-report-calculator.html": """
-:root {
-  --bg:#F5F7FA; --surface:#FFFFFF; --sunken:#EBEFF4; --line:#DCE3EC; --line-strong:#C3CFDD;
-  --ink:#13202F; --ink-2:#36475C; --ink-3:#536378; --accent:#0B5A80; --accent-soft:#E3F7FB;
-  --font-display:'Inter', system-ui, sans-serif; --font-body:'Inter', system-ui, sans-serif; --font-mono:'JetBrains Mono', ui-monospace, monospace;
-  --shadow:0 1px 2px rgba(13,27,42,.06), 0 10px 30px -12px rgba(13,27,42,.25);
-}
-[data-theme="dark"] {
-  --bg:#0D1B2A; --surface:#1B263B; --sunken:#111F30; --line:#2E4060; --line-strong:#415A77;
-  --ink:#F0F4F8; --ink-2:#C3CEDC; --ink-3:#8D9DB4; --accent:#00B4D8; --accent-soft:#0B3A52;
-}
-.toggle input:checked + .track { background: var(--accent) !important; }
-""",
 }
 
 
