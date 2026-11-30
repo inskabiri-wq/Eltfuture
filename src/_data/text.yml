@@ -152,7 +152,7 @@ planner:
   kicker: New · Claude skill
   lead: >-
     Our own AI lesson planner, built as a Claude skill. Tell it the unit, level and lesson aims, and it
-    writes a full CELTA/DELTA-standard lesson plan in the Prep format, ready for observation or inspection.
+    writes a full CELTA/DELTA-standard lesson plan in the Prep format.
   href: ""
   # Opened in Claude when "href" is empty: works for any teacher with a Claude account.
   prompt: >-
@@ -160,15 +160,15 @@ planner:
     preparatory programme. Before writing anything, ask me these intake questions one short list at a
     time: coursebook unit and page, CEFR level, lesson type and main aim (and subsidiary aims), lesson
     length, class profile (size, strengths, problems), and anything I want included. Then write a
-    complete CELTA/DELTA-standard lesson plan that would pass an Eaquals inspection: aims, assumptions,
+    complete CELTA/DELTA-standard lesson plan: aims, assumptions,
     anticipated problems with solutions, materials, and a stage-by-stage procedure table (stage, aim,
     timing, interaction pattern, teacher and student activity). After the plan, offer the optional extras:
-    a graded teacher script, an assessment rubric, a materials pack and a review stage. When I confirm,
+    a graded teacher script and a review stage. When I confirm,
     produce the final plan as a Word document (.docx) I can download.
   steps:
     - { title: Answer a few questions, text: "Level, unit, lesson type, timing, class profile and aims." }
     - { title: Get the full plan, text: "Stages, timings, interaction patterns, anticipated problems and solutions." }
-    - { title: Add the extras, text: "Optional graded teacher script, rubric and materials pack." }
+    - { title: Add the extras, text: "Optional graded teacher script and review stage." }
     - { title: Download and teach, text: "A Word document in the Prep lesson-plan format, ready to print or share." }
   features: [CELTA/DELTA standard, Prep format (.docx), Teacher script]
 
