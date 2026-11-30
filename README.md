@@ -18,7 +18,7 @@ Open the file on GitHub, click the pencil icon, edit, and **Commit changes**. No
 | --- | --- |
 | Menu, page titles, page descriptions, project list, Apps Script links, roadmaps, contact e-mail, social links | `src/_data/site.json` |
 | Home page texts (`aboutHome`), What We Do, featured projects, team, Need to Know, handbooks, lesson-plan folders, the Prep Lesson Planner (`planner`; paste its Claude link into `href`), coordinator profile (`profile`), conference talks (`event.talks`), Classroom Companion, articles, videos, essential resources, events, business card | `src/_data/text.yml` |
-| Interactive tools (AI Language Hub, Online Report Calculator) | `src/embed/*.html` – the original embed code plus a site-theme block added by `tools/theme-tools.py` |
+| Interactive tool (AI Language Hub) | `src/embed/*.html` – the original embed code plus a site-theme block added by `tools/theme-tools.py` |
 | MDU platforms | `src/_data/mdu.yml` |
 | Claude Power Vocabulary phrases | `src/_data/power-phrases.yml` |
 | AI Daily News (home page section and News page) | Live from the AI Daily News Apps Script API (`newsApi` in `site.json`); articles are managed in that app's Sheet |
@@ -41,8 +41,8 @@ Open the file on GitHub, click the pencil icon, edit, and **Commit changes**. No
 | Type | Pages | How it works |
 | --- | --- | --- |
 | Page | Home (with the 3D robot and AI Daily News), About us, Keep in Touch, AI Lesson Plans, Classroom Companion, Needs Analysis, Handbook, Events, Articles, MDU, Claude Power Vocabulary, the 3 hubs | Rebuilt in the new design from the original text and links |
-| Interactive tool | AI Language Hub, Online Report Calculator (🔒) | The original embed code, shown full-height under the site header |
-| Live app (🔒 Prep AI only) | Result Analysis, Feedback Dashboard, Lab Appointment System, EAP Dashboard, AI / MDU / CPD / SaSu / Testing Roadmaps | The Google Apps Script web app, embedded behind an "FSM members only" screen; it still runs on Google. Restrict real access in Apps Script, see `apps-script/README.md` |
+| Interactive tool | AI Language Hub | The original embed code, shown full-height under the site header |
+| Live app (🔒 Prep AI only) | Online Report Calculator, Result Analysis, Feedback Dashboard, Lab Appointment System, EAP Dashboard, AI / MDU / CPD / SaSu / Testing Roadmaps | The Google Apps Script web app, embedded behind an "FSM members only" screen; it still runs on Google. Restrict real access in Apps Script, see `apps-script/README.md` |
 | News | News page and the home page | Built in the site design from the public AI Daily News API |
 
 Old Google Sites addresses such as `/projects/ai-language-hub` are redirected to the new pages by `404.html`.
