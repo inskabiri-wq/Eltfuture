@@ -1016,3 +1016,24 @@ main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !impor
 .share-menu { position: fixed; z-index: 96; display: grid; min-width: 180px; padding: 6px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg); animation: pop .15s var(--ease); }
 .share-menu a, .share-menu button { display: block; text-align: left; padding: 10px 12px; border-radius: 10px; border: 0; background: none; font: inherit; font-size: .92rem; font-weight: 600; color: var(--ink); text-decoration: none; cursor: pointer; }
 .share-menu a:hover, .share-menu button:hover, .share-menu a:focus-visible, .share-menu button:focus-visible { background: var(--cyan-50); color: var(--brand); outline: none; }
+
+/* ===== Computer: app pages keep the full site header (all menus listed) + app name + Share.
+         Phones/tablets: the dark app bar + bottom tab bar, unchanged. ===== */
+.hdr-app-only { display: none; }
+@media (min-width: 1021px) {
+  body.is-frame .site-header { display: block; background: var(--ink); }
+  body.is-frame .app-bar { display: none; }
+  body.is-frame .hdr-app-only { display: inline-flex; }
+  body.is-frame .hdr-hide-on-app { display: none !important; }
+  .hdr-app-title { align-items: center; gap: 8px; min-width: 0; margin: 0; font-family: var(--serif) !important; font-weight: 400 !important; font-size: 1.4rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
+  .hdr-app-title .lock { background: rgba(0, 180, 216, .12); color: var(--sky); border: 1px solid rgba(94, 197, 229, .35); flex: none; }
+  body.is-frame .header-row { gap: 14px; }
+  body.is-frame .nav { margin-left: auto; }
+  body.is-frame .header-actions .btn-ghost { border-color: var(--line-dark); color: var(--light); }
+  body.is-frame .frame-wrap iframe { min-height: 420px; height: calc(100vh - var(--fbh, 69px)); height: calc(100dvh - var(--fbh, 69px)); }
+}
+@media (min-width: 1021px) and (max-width: 1240px) {
+  body.is-frame .hdr-app-title .lock { font-size: 0; padding: 3px 5px; gap: 0; }
+  body.is-frame .hdr-app-title { max-width: 230px; }
+}
+@media (min-width: 1021px) { body.is-frame .frame-wrap iframe { height: calc(100dvh - var(--fbh, 69px) - 1px); } }

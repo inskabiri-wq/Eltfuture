@@ -16,9 +16,7 @@
     "unitPage": "https://prep.fsm.edu.tr/Ingilizce-Hazirlik-Programi-Birimler--Edtech-and-AI-Departments"
   },
   "social": [
-    { "name": "LinkedIn", "href": "https://www.linkedin.com/in/fsmprep/", "icon": "linkedin" },
-    { "name": "Instagram", "href": "https://www.instagram.com/fsmprep/", "icon": "instagram" },
-    { "name": "The Author", "href": "https://www.linkedin.com/in/ali-reza-shahin-kabiri-1327b1127/", "icon": "user" }
+    { "name": "LinkedIn – Alireza Shahin Kabiriaslifar", "href": "https://www.linkedin.com/in/ali-reza-shahin-kabiri-1327b1127/", "icon": "linkedin" }
   ],
   "groups": [
     { "key": "home", "title": "Home", "file": "index.html" },

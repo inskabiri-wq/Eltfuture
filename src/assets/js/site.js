@@ -39,7 +39,9 @@
   const appBar = $(".app-bar");
   const setTabH = () => {
     document.documentElement.style.setProperty("--tabh", (tabbar && tabbar.offsetHeight ? tabbar.offsetHeight : 0) + "px");
-    if (appBar) document.documentElement.style.setProperty("--fbh", appBar.offsetHeight + "px");
+    const hdr = $(".site-header");
+    const bar = appBar && appBar.offsetHeight ? appBar : hdr;
+    if (appBar && bar) document.documentElement.style.setProperty("--fbh", bar.offsetHeight + "px");
   };
   setTabH(); addEventListener("resize", setTabH);
 
