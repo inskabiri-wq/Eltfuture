@@ -1,11 +1,11 @@
-/* Prep AI service worker – build mx3mnuwj */
-const VERSION = "mx3mnuwj";
+/* Prep AI service worker – build mx3mqc6t */
+const VERSION = "mx3mqc6t";
 const CORE = `core-${VERSION}`;
 const RUNTIME = "runtime-v1";
 const FONTS = "fonts-v1";
 const PRECACHE = [
   "./", "offline.html", "manifest.webmanifest", "search-index.json",
-  "assets/css/main.css?v=mx3mnuwj", "assets/js/site.js?v=mx3mnuwj",
+  "assets/css/main.css?v=mx3mqc6t", "assets/js/site.js?v=mx3mqc6t",
   "assets/img/logo.webp", "assets/icons/icon-192.png?v=2", "favicon.ico?v=2",
   "projects.html",
   "ai-language-hub.html",
