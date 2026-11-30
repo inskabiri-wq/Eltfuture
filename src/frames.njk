@@ -13,11 +13,9 @@ eleventyComputed:
     <a class="brand app-brand" href="./" aria-label="{{ site.name }} – home"><img src="assets/img/logo.webp" alt="" width="34" height="34"><span class="brand-word">Prep<b>AI</b></span></a>
     <span class="app-sep" aria-hidden="true"></span>
     <div class="frame-title">
-      <nav class="crumbs-mini" aria-label="Breadcrumb"><a href="{{ g.file }}">{{ g.title }}</a></nav>
       <h1>{{ fp.title }}{% if fp.members %} <span class="lock">{{ icon("lock") }} Prep AI only</span>{% endif %}</h1>
     </div>
     <div class="frame-actions">
-      <button class="btn-icon app-search" data-search-open aria-label="Search the site">{{ icon("search") }}</button>
       <button class="btn btn-sm btn-ghost" data-share="" data-share-title="{{ fp.title }} · {{ site.name }}" aria-label="Share">{{ icon("share", "ico ico-sm") }}<span>Share</span></button>
       <button class="btn btn-sm btn-cyan" data-fullscreen aria-label="Show {{ fp.title }} full screen">{{ icon("expand", "ico ico-sm") }}<span>Full screen</span></button>
       <button class="btn btn-sm btn-ghost app-menu" data-menu-open aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">{{ icon("menu", "ico ico-sm") }}<span>Menu</span></button>
