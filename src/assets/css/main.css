@@ -956,3 +956,63 @@ main p, main li, .lead, .big-quote, .mf-lead, .profile-summary, .ed-intro, .tl-m
 .acct-help .ico { color: var(--cyan); flex: none; }
 .frame-wrap:not(.is-loaded) .acct-help, .gate:not([hidden]) ~ .acct-help { display: none; }
 @media (max-width: 600px) { .acct-help { font-size: .74rem; right: 10px; bottom: 10px; } }
+
+/* ===== App and tool pages: one combined dark bar instead of two headers ===== */
+body.is-frame .site-header { display: none; }
+.app-bar { top: 0; background: var(--ink); color: var(--light); border-bottom: 1px solid var(--line-dark); }
+.app-bar .frame-bar-row { min-height: 60px; padding: 8px 0; gap: 14px; }
+.app-brand { flex: none; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+.app-brand img { width: 34px; height: 34px; border-radius: 50%; }
+.app-sep { flex: none; width: 1px; height: 30px; background: var(--line-dark); }
+.app-bar .frame-title .crumbs-mini a { color: var(--mist); }
+.app-bar .frame-title .crumbs-mini a:hover { color: var(--sky); }
+.app-bar .frame-title h1 { color: #fff; }
+.app-bar .lock { background: rgba(0, 180, 216, .12); color: var(--sky); border: 1px solid rgba(94, 197, 229, .35); }
+.app-bar .frame-actions { align-items: center; }
+.app-bar .frame-actions .btn-ghost { border-color: var(--line-dark); color: var(--light); }
+.app-bar .frame-actions .btn-ghost:hover { border-color: var(--sky); color: #fff; }
+.app-bar .app-search { color: rgba(224, 225, 221, .86); border-color: var(--line-dark); }
+body.is-frame .frame-wrap iframe { min-height: 420px; height: calc(100vh - var(--fbh, 61px)); height: calc(100dvh - var(--fbh, 61px)); }
+@media (max-width: 1020px) {
+  .app-menu { display: none; }          /* the bottom tab bar has Menu */
+  body.is-frame .frame-wrap iframe { min-height: 0; height: calc(100vh - var(--fbh, 61px) - var(--tabh, 76px)); height: calc(100dvh - var(--fbh, 61px) - var(--tabh, 76px)); }
+}
+@media (max-width: 760px) {
+  .app-brand .brand-word, .app-sep, .app-search { display: none; }
+  .app-bar .frame-actions .btn span { display: none; }
+  .app-bar .frame-actions .btn { padding: 0; width: 40px; height: 40px; justify-content: center; }
+}
+body.is-frame .frame-wrap iframe { height: calc(100dvh - var(--fbh, 61px) - 1px); }
+@media (max-width: 1020px) { body.is-frame .frame-wrap iframe { height: calc(100dvh - var(--fbh, 61px) - var(--tabh, 76px)); } }
+@media (max-width: 760px) {
+  .app-bar .lock { padding: 3px 5px; font-size: 0; gap: 0; }
+  .app-bar .lock .ico { width: 13px; height: 13px; }
+}
+/* hyphenation only where text is justified */
+.center p, .card-center p, .section-head.center p, .gate-card p, .notice p, footer p { hyphens: manual; -webkit-hyphens: manual; }
+
+/* "Open it with your FSM account" help screen */
+.gate-wide { width: min(620px, 100%); text-align: left; }
+.gate-wide .gate-ico, .gate-wide h2 { margin-inline: auto; text-align: center; }
+.gate-wide > p { text-align: left; }
+.fix-steps { list-style: none; counter-reset: fx; margin: 18px 0 8px; padding: 0; display: grid; gap: 12px; }
+.fix-steps li { counter-increment: fx; display: grid; gap: 6px; padding: 16px 16px 16px 52px; position: relative; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); }
+.fix-steps li::before { content: counter(fx); position: absolute; left: 16px; top: 16px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--cyan); font-family: var(--mono); font-size: .78rem; }
+.fix-steps b { color: var(--ink); }
+.fix-steps span { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.fix-steps .btn { justify-self: start; margin-top: 6px; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--brand); text-decoration: underline; cursor: pointer; }
+button.acct-help { font: inherit; font-size: .8rem; cursor: pointer; }
+
+/* ===== One rule for titles everywhere: serif. Running text: Inter. Small labels: mono ===== */
+main h1, main h2, main h3, main h4, .app-bar h1, .gate-card h2, .avatar { font-family: var(--serif) !important; font-weight: 400 !important; letter-spacing: -.003em; }
+main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !important; letter-spacing: .16em; }
+.dir-item h3, .file-row h3, .notice h3, .mdu-body h3, .app-bar .frame-title h1, .tl-main h3 { font-size: 1.28rem; line-height: 1.15; }
+.timeline h4 { font-size: 1.4rem; line-height: 1.15; }
+.avatar { font-size: 2.2rem; }
+.app-bar .frame-title h1 { font-size: 1.45rem; }
+
+/* Share menu */
+.share-menu { position: fixed; z-index: 96; display: grid; min-width: 180px; padding: 6px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg); animation: pop .15s var(--ease); }
+.share-menu a, .share-menu button { display: block; text-align: left; padding: 10px 12px; border-radius: 10px; border: 0; background: none; font: inherit; font-size: .92rem; font-weight: 600; color: var(--ink); text-decoration: none; cursor: pointer; }
+.share-menu a:hover, .share-menu button:hover, .share-menu a:focus-visible, .share-menu button:focus-visible { background: var(--cyan-50); color: var(--brand); outline: none; }
