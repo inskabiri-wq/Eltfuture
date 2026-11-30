@@ -186,7 +186,6 @@ body{
   #mob-hdr{height:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:8px 0 0;gap:8px}
   #ov-pane{padding-top:112px}
   #ct-pane{padding:112px 1rem 1.5rem}
-  body.mh-searching #ov-pane, body.mh-searching #ct-pane{padding-top:160px}
 }
 .mh-row{display:flex;align-items:center;gap:8px;padding:0 12px}
 .mh-tabs{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--border)}
@@ -203,6 +202,53 @@ body{
 .mh-chip b{font-weight:600;font-size:.7rem;color:var(--text-4)}
 .mh-chip.on{background:rgba(0,180,216,.16);border-color:var(--orange);color:#fff}
 .mh-chip.on b{color:var(--orange-2)}
+/* ═══ ONE NAVIGATION FOR PHONE AND COMPUTER: top bar + category chips + category cards ═══ */
+#sb{display:none !important}
+#mob-ov{display:none !important}
+#mob-hdr{display:grid !important;position:fixed;top:0;left:0;right:0;height:auto;z-index:40;grid-template-columns:1fr auto;grid-template-areas:"tabs btn" "search search" "chips chips";gap:8px;padding:10px 0 0;align-items:center;justify-content:stretch}
+#mob-hdr .mh-row{display:contents}
+#mob-hdr .mh-tabs{grid-area:tabs;margin-left:12px}
+#mob-hdr .mh-search-btn{grid-area:btn;margin-right:12px}
+#mob-hdr .mh-search{grid-area:search}
+#mob-hdr .mh-chips{grid-area:chips}
+#ov-pane,#ct-pane{padding-top:calc(var(--hh,112px) + 24px) !important}
+#ov-pane{display:block;padding-left:max(1rem,calc((100% - 1100px)/2));padding-right:max(1rem,calc((100% - 1100px)/2));padding-bottom:3rem}
+#ct-pane{padding-left:max(1rem,calc((100% - 1100px)/2)) !important;padding-right:max(1rem,calc((100% - 1100px)/2)) !important;padding-bottom:3rem !important}
+@media(min-width:900px){
+  #mob-hdr{grid-template-columns:auto 1fr;grid-template-areas:"tabs search" "chips chips";padding:12px 0 0}
+  #mob-hdr .mh-tabs{min-width:430px}
+  #mob-hdr .mh-search-btn{display:none}
+  #mob-hdr .mh-search{display:block !important;padding:0 16px 0 0}
+  #mob-hdr .mh-chips{flex-wrap:wrap;overflow:visible;padding:0 16px 12px}
+  #mob-hdr .mh-tabs{margin-left:16px}
+  #mob-hdr .mh-chips{padding-left:16px}
+}
+@media(min-width:900px){
+  #mob-hdr{padding-left:max(16px,calc((100% - 1100px)/2));padding-right:max(16px,calc((100% - 1100px)/2))}
+  #mob-hdr .mh-tabs{margin-left:0}
+  #mob-hdr .mh-search{padding:0}
+  #mob-hdr .mh-chips{padding-left:0;padding-right:0}
+}
+@media(max-width:899px){.ov-card{padding:14px 16px}.ov-card span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+.mh-tab{transition:background-color .2s,color .2s}
+.mh-chip{transition:background-color .2s,border-color .2s,color .2s}
+.mh-chip:hover{border-color:var(--orange-2);color:#fff}
+/* Start page: category cards */
+.ov-head{margin:0 0 1.4rem}
+.ov-head h2{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.3rem);font-weight:800;letter-spacing:-.02em;color:#fff;margin:0 0 .4rem}
+.ov-head p{color:var(--text-3);margin:0;max-width:62ch;line-height:1.6}
+.ov-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.ov-card{display:flex;flex-direction:column;gap:6px;text-align:left;padding:18px;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;cursor:pointer;transition:border-color .2s,transform .2s,background-color .2s}
+.ov-card:hover{border-color:var(--orange);transform:translateY(-2px);background:var(--surface-2)}
+.ov-card b{font-size:1.02rem;color:#fff}
+.ov-card span{font-size:.86rem;color:var(--text-3);line-height:1.5}
+.ov-card em{font-style:normal;margin-top:auto;padding-top:8px;font-size:.78rem;font-weight:700;color:var(--orange-2)}
+.ov-ricce{margin-top:2rem;max-width:640px}
+.crumbs .crumb-back{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.crumbs .crumb-back:hover{color:var(--orange-2)}
+@keyframes paneIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pane-in{animation:paneIn .28s ease both}
+@media (prefers-reduced-motion: reduce){.pane-in{animation:none}}
 #mob-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:45;backdrop-filter:blur(3px)}
 
 /* ═══ CARDS ═══ */
@@ -1153,11 +1199,15 @@ function renderMobileNav(cm){
   const chips=document.getElementById('mh-chips'); if(!chips) return;
   if(fav){chips.innerHTML='';return;}
   chips.innerHTML=NAV[SEC].map(x=>`<button class="mh-chip ${CAT===x.k?'on':''}" onclick="setCategory('${x.k}')">${x.k==='overview'?'All':x.l}${cm&&cm[x.k]?` <b>${cm[x.k]}</b>`:''}</button>`).join('');
-  const on=chips.querySelector('.on'); if(on) on.scrollIntoView({block:'nearest',inline:'center'});
+  const on=chips.querySelector('.on'); if(on && chips.scrollWidth>chips.clientWidth) chips.scrollTo({left:on.offsetLeft-chips.clientWidth/2+on.offsetWidth/2,behavior:'smooth'});
+  measureHdr();
 }
+function measureHdr(){const h=document.getElementById('mob-hdr');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');}
+addEventListener('resize',measureHdr);
 function toggleMSearch(){
   const box=document.getElementById('mh-search'); box.hidden=!box.hidden;
   document.body.classList.toggle('mh-searching',!box.hidden);
+  measureHdr();
   if(!box.hidden) document.getElementById('msrch').focus();
   else { document.getElementById('msrch').value=''; document.getElementById('srch').value=''; onSearch(''); }
 }
@@ -1171,8 +1221,10 @@ function showOverview(){
 }
 function showContent(){
   document.getElementById('ov-pane').classList.add('hide');
-  document.getElementById('ct-pane').classList.add('show');
-  document.getElementById('ct-pane').scrollTop=0;
+  const ct=document.getElementById('ct-pane');
+  ct.classList.add('show');
+  ct.scrollTop=0;
+  ct.classList.remove('pane-in'); void ct.offsetWidth; ct.classList.add('pane-in');
 }
 
 /* ═══════════════════════════════════════════
@@ -1196,57 +1248,36 @@ function render(){
 
 function hdr(secLabel,t,d){
   return `<div class="ct-hdr">
-    <div class="crumbs"><span>${secLabel}</span><span class="sep">/</span><span class="cur">${t}</span></div>
+    <div class="crumbs"><button class="crumb-back" onclick="setCategory('overview')">${secLabel}</button><span class="sep">/</span><span class="cur">${t}</span></div>
     <h2>${t}</h2>
     <p>${d}</p>
   </div>`;
 }
 
 function renderOverview(){
-  const map={
-    toolkits:{icon:'T',t:'Toolkits for Language Mastery',d:'Hand-picked AI and digital tools — from pronunciation coaches to lesson generators. Every category contains 10+ vetted resources for every part of the teaching cycle.'},
-    prompts:{icon:'P',t:'Prompt Bank for AI Teaching',d:'Production-quality prompts built on the RICCE framework. Plug in your level, topic and aim — get classroom-ready outputs from any AI assistant.'},
-    artifacts:{icon:'A',t:'Artifacts You Can Ship',d:'Generate lesson plans, worksheets, rubrics and activities instantly. Each artifact gives you a complete, customisable AI prompt designed for print-ready output.'}
-  };
-  const o=map[SEC];
+  const intro={
+    toolkits:['Toolkits','Hand-picked AI and digital tools for every part of language teaching. Pick a category to see them.'],
+    prompts:['Prompt Bank','Ready-to-use prompts. Pick a category, copy a prompt, fill in the [BRACKETS] and paste it into any AI assistant.'],
+    artifacts:['Artifacts','Prompts that produce finished classroom materials: lesson plans, worksheets, rubrics, games and more.']
+  }[SEC];
   const src=SEC==='toolkits'?TOOLS:SEC==='prompts'?PROMPTS:ARTIFACTS;
-  const totalItems=Object.values(src).reduce((s,v)=>s+v.items.length,0);
-  const totalCats=Object.keys(src).length;
-
+  const cards=NAV[SEC].filter(x=>x.k!=='overview'&&src[x.k]).map(x=>`
+    <button class="ov-card" onclick="setCategory('${x.k}')">
+      <b>${esc(x.l)}</b><span>${esc(src[x.k].d||'')}</span><em>${src[x.k].items.length} ${SEC==='toolkits'?'tools':SEC==='prompts'?'prompts':'artifacts'} →</em>
+    </button>`).join('');
   const ricce=SEC==='prompts'?`
-    <div class="ricce-card">
-      <h3 class="gt" style="font-family:'Fraunces',serif;font-size:1.05rem;font-weight:900;margin-bottom:.45rem;text-align:center">RICCE Prompting Framework</h3>
-      <p style="color:var(--text-3);font-size:.82rem;margin-bottom:1rem;text-align:center">A structured approach for sharp, useful AI outputs.</p>
-      <div style="display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.1rem">
-        ${[['R','Role','Define who the AI should act as'],['I','Input','Specify the material to work on'],['C','Context','Background, purpose, audience, level'],['C','Constraints','Word count, style, format limits'],['E','Examples','Show the shape of the output you want']].map(([l,n,d])=>`
-          <div class="ricce-row">
-            <span class="ricce-letter">${l}</span>
-            <div style="font-size:.82rem"><b style="color:var(--text)">${n}:</b> <span style="color:var(--text-3)">${d}</span></div>
-          </div>`).join('')}
+    <div class="ricce-card ov-ricce">
+      <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:.45rem;color:#fff">How a good prompt is built (RICCE)</h3>
+      <div style="display:flex;flex-direction:column;gap:.4rem">
+        ${[['R','Role','Who the AI should act as'],['I','Input','The material to work on'],['C','Context','Purpose, audience, level'],['C','Constraints','Length, style, format'],['E','Examples','Show what good looks like']].map(([l,n,d])=>`
+          <div class="ricce-row"><span class="ricce-letter">${l}</span><div style="font-size:.86rem"><b style="color:var(--text)">${n}:</b> <span style="color:var(--text-3)">${d}</span></div></div>`).join('')}
       </div>
-      <div class="code"><span class="key">Role:</span> You are an IELTS Writing examiner.
-<span class="key">Input:</span> Student Task 2 essay (paste below).
-<span class="key">Context:</span> Assess per band descriptors; Coherence &amp; Cohesion focus.
-<span class="key">Constraints:</span> ≤ 150 words; bullets + band estimate.
-<span class="key">Examples:</span> Show one improved paragraph rewritten at band 7.</div>
     </div>`:'';
-
-  document.getElementById('ov-pane').innerHTML=`
-    <div class="fu" style="display:flex;flex-direction:column;align-items:center;width:100%;max-width:600px;padding-bottom:2rem">
-      <div class="hero-icon"><span>${o.icon}</span></div>
-      <h2 class="hero-title gt-warm">${o.t}</h2>
-      <p class="hero-desc">${o.d}</p>
-      <div class="stats-strip">
-        <div class="stat-cell"><div class="stat-num">${totalItems}</div><div class="stat-lbl">Resources</div></div>
-        <div class="stat-cell"><div class="stat-num">${totalCats}</div><div class="stat-lbl">Categories</div></div>
-        <div class="stat-cell"><div class="stat-num">${FAVS.size}</div><div class="stat-lbl">Favorites</div></div>
-      </div>
-      <div class="hint">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        Pick a category from the sidebar, or press <kbd>/</kbd> to search
-      </div>
-      ${ricce}
-    </div>`;
+  const pane=document.getElementById('ov-pane');
+  pane.innerHTML=`<div class="pane-in">
+    <div class="ov-head"><h2>${intro[0]}</h2><p>${intro[1]}</p></div>
+    <div class="ov-grid">${cards}</div>${ricce}</div>`;
+  pane.scrollTop=0;
 }
 
 function renderTools(){
@@ -1449,9 +1480,9 @@ function onSearch(v){
    KEYBOARD
    ═══════════════════════════════════════════ */
 document.addEventListener('keydown',e=>{
-  const inSrch=document.activeElement===document.getElementById('srch');
-  if(e.key==='/'&&!inSrch){e.preventDefault();document.getElementById('srch').focus();return;}
-  if(e.key==='Escape'){document.getElementById('srch').blur();closeMobile();closeKbd();return;}
+  const inSrch=document.activeElement===document.getElementById('srch')||document.activeElement===document.getElementById('msrch');
+  if(e.key==='/'&&!inSrch&&document.activeElement!==document.getElementById('msrch')){e.preventDefault();const bx=document.getElementById('mh-search');if(bx.hidden&&innerWidth<900){bx.hidden=false;document.body.classList.add('mh-searching');measureHdr();}document.getElementById('msrch').focus();return;}
+  if(e.key==='Escape'){document.getElementById('srch').blur();document.getElementById('msrch').blur();closeMobile();closeKbd();return;}
   if(inSrch)return;
   if(e.key==='1'){setSection('toolkits');}
   else if(e.key==='2'){setSection('prompts');}
