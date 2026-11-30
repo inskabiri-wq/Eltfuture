@@ -170,7 +170,7 @@ planner:
     - { title: Get the full plan, text: "Stages, timings, interaction patterns, anticipated problems and solutions." }
     - { title: Add the extras, text: "Optional graded teacher script, rubric and materials pack." }
     - { title: Download and teach, text: "A Word document in the Prep lesson-plan format, ready to print or share." }
-  features: [CELTA/DELTA standard, Eaquals inspection-ready, Prep format (.docx), Teacher script, Rubric & materials]
+  features: [CELTA/DELTA standard, Prep format (.docx), Teacher script]
 
 companion:
   chatbot: https://chatgpt.com/g/g-698c2fb98c988191a9786ab25ba9af06-classroom-companion-lesson-planner
