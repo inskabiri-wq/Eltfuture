@@ -8,6 +8,20 @@ eleventyComputed:
 {% from "partials/icons.njk" import icon %}
 {%- set g = site.groups | findBy("key", fp.group) -%}
 {%- set src = fp.embed if fp.kind == "tool" else fp.app -%}
+{%- if fp.hero %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon(fp.icon) }}</div>
+    <p class="eyebrow">{{ g.title }} · {{ fp.tag }}</p>
+    <h1>{{ fp.title }}</h1>
+    <p class="lead">{{ fp.description }}</p>
+    <div class="btn-row">
+      <a class="btn btn-cyan btn-lg" href="#hub">{{ icon("arrow", "ico ico-sm") }} Open the hub</a>
+      <button class="btn btn-ghost btn-lg" data-share="" data-share-title="{{ fp.title }} · {{ site.name }}">{{ icon("share", "ico ico-sm") }} Share</button>
+    </div>
+  </div>
+</section>
+{%- else %}
 <div class="frame-bar app-bar">
   <div class="wrap frame-bar-row">
     <a class="brand app-brand" href="./" aria-label="{{ site.name }} – home"><img src="assets/img/logo.webp" alt="" width="34" height="34"><span class="brand-word">Prep<b>AI</b></span></a>
@@ -20,7 +34,8 @@ eleventyComputed:
     </div>
   </div>
 </div>
-<div class="frame-wrap" data-online="{{ 'required' if fp.kind == 'app' else 'optional' }}">
+{%- endif %}
+<div class="frame-wrap{% if fp.hero %} frame-after-hero{% endif %}" id="{{ 'hub' if fp.hero else 'app' }}" data-online="{{ 'required' if fp.kind == 'app' else 'optional' }}">
   <div class="frame-loading" aria-hidden="true"><div>Loading {{ fp.appTitle or fp.title }}…</div></div>
   <iframe {% if fp.members %}data-src{% else %}src{% endif %}="{{ src }}" title="{{ fp.appTitle or fp.title }}"{% if fp.kind == "app" %} allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"{% else %} allow="clipboard-read; clipboard-write; fullscreen; web-share"{% endif %}></iframe>
   {%- if fp.members %}
