@@ -38,13 +38,7 @@
     </nav>
 
     <div class="header-actions">
-      {%- if isApp %}
-      <button class="btn btn-sm btn-ghost hdr-app-only" data-share="" data-share-title="{{ current.title }} · {{ site.name }}" aria-label="Share">{{ icon("share", "ico ico-sm") }}<span>Share</span></button>
-      {%- endif %}
-      <button class="btn-icon search-open{% if isApp %} hdr-hide-on-app{% endif %}" data-search-open aria-label="Search the site (press /)">
-        {{ icon("search") }}<kbd class="kbd">/</kbd>
-      </button>
-      <button class="btn btn-sm btn-cyan install-btn{% if isApp %} hdr-hide-on-app{% endif %}" data-install hidden>{{ icon("install", "ico ico-sm") }}<span>Install app</span></button>
+      <button class="btn btn-sm btn-cyan install-btn" data-install hidden>{{ icon("install", "ico ico-sm") }}<span>Install app</span></button>
       <button class="btn-icon menu-open" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">{{ icon("menu") }}</button>
     </div>
   </div>
