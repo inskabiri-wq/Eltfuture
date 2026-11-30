@@ -39,7 +39,7 @@ eleventyComputed:
   </div>
   {%- endif %}
   {%- if fp.kind == "app" %}
-  <a class="acct-help" href="{{ src }}" target="_blank" rel="noopener">{{ icon("lock", "ico ico-sm") }}<span>Google error or wrong account? <b>Sign in with FSM Google</b></span></a>
+  <a class="acct-help" href="{{ src }}" target="_blank" rel="noopener">{{ icon("lock", "ico ico-sm") }}<span>Google error or wrong account? <b>Sign in with your FSM account</b></span></a>
   {%- endif %}
   {%- if fp.kind == "app" %}
   <div class="gate denied" data-denied hidden>
@@ -48,10 +48,10 @@ eleventyComputed:
       <h2 id="denied-title">You don’t have access</h2>
       <p>{{ fp.appTitle or fp.title }} is only for Prep AI members. Sign in with your <b>@fsm.edu.tr</b> Google account to open it.</p>
       <div class="btn-row">
-        <a class="btn btn-cyan" href="{{ src }}" target="_blank" rel="noopener" data-denied-signin>{{ icon("lock", "ico ico-sm") }} Sign in with FSM Google</a>
+        <a class="btn btn-cyan" href="{{ src }}" target="_blank" rel="noopener" data-denied-signin>{{ icon("lock", "ico ico-sm") }} Sign in with your FSM account</a>
         <button class="btn btn-outline" type="button" data-denied-retry>Try again</button>
       </div>
-      <p class="fine">Already signed in? Your browser may block Google sign-in inside other websites. Use <b>Sign in with FSM Google</b>: the app opens in a new tab, then come back and press <b>Try again</b>. <a href="./">Back to home</a></p>
+      <p class="fine">Already signed in? Your browser may block Google sign-in inside other websites. Use <b>Sign in with your FSM account</b>: Google asks for your @fsm.edu.tr account in a new tab and opens the app there. <a href="./">Back to home</a></p>
     </div>
   </div>
   {%- endif %}

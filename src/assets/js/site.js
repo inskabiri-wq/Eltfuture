@@ -195,11 +195,15 @@
     const inner = () => { try { return frame.contentWindow ? frame.contentWindow.length : 0; } catch { return 1; } };
     const watch = () => {
       clearInterval(timer);
-      if (!frame.getAttribute("src")) return;
-      const t0 = Date.now();
+      const src = frame.getAttribute("src");
+      if (!src || src === "about:blank") return;
+      // A working Apps Script page already holds its app frame when it finishes loading;
+      // Google's sign-in / "unable to open the file" pages never do.
+      let n = 0;
       timer = setInterval(() => {
+        n++;
         if (inner() > 0) { clearInterval(timer); denied.hidden = true; return; }
-        if (Date.now() - t0 > 4000) { clearInterval(timer); if (navigator.onLine) { denied.hidden = false; wrap.classList.add("is-loaded"); } }
+        if (n >= 4) { clearInterval(timer); if (navigator.onLine) { denied.hidden = false; wrap.classList.add("is-loaded"); } }
       }, 250);
     };
     frame.addEventListener("load", watch);
