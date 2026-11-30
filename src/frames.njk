@@ -29,9 +29,6 @@ eleventyComputed:
     <div class="frame-title">
       <h1>{{ fp.title }}{% if fp.members %} <span class="lock">{{ icon("lock") }} Prep AI only</span>{% endif %}</h1>
     </div>
-    <div class="frame-actions">
-      <button class="btn btn-sm btn-ghost" data-share="" data-share-title="{{ fp.title }} · {{ site.name }}" aria-label="Share">{{ icon("share", "ico ico-sm") }}<span>Share</span></button>
-    </div>
   </div>
 </div>
 {%- endif %}
