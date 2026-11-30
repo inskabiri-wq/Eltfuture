@@ -11,8 +11,9 @@ bodyClass: dark-top
     <h1>Prep AI</h1>
     <p class="lead">{{ site.tagline }}</p>
     <div class="btn-row">
-      <a class="btn btn-cyan btn-lg" href="{{ site.contact.staffPage }}" target="_blank" rel="noopener">Get In Touch {{ icon("arrow", "ico ico-sm") }}</a>
-      <a class="btn btn-ghost btn-lg" href="#coordinator">Coordinator profile</a>
+      <a class="btn btn-cyan btn-lg" href="keep-in-touch.html">{{ icon("card", "ico ico-sm") }} Business card</a>
+      <a class="btn btn-ghost btn-lg" href="{{ site.social[2].href }}" target="_blank" rel="noopener">LinkedIn {{ icon("external", "ico ico-sm") }}</a>
+      <a class="btn btn-ghost btn-lg" href="events.html">Conference talks</a>
     </div>
   </div>
 </section>
@@ -59,11 +60,6 @@ bodyClass: dark-top
         <h3 class="profile-h">Languages</h3>
         <p class="research">{{ pr.languages }}</p>
       </div>
-    </div>
-    <div class="btn-row" style="margin-top:36px">
-      <a class="btn btn-cyan" href="keep-in-touch.html">{{ icon("card", "ico ico-sm") }} Business card</a>
-      <a class="btn btn-ghost" href="{{ site.social[2].href }}" target="_blank" rel="noopener">LinkedIn {{ icon("external", "ico ico-sm") }}</a>
-      <a class="btn btn-ghost" href="events.html">Conference talks</a>
     </div>
   </div>
 </section>

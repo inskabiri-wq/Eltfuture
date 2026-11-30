@@ -36,7 +36,11 @@
 
   /* ---------- Measure the mobile tab bar so full-height apps fit exactly above it ---------- */
   const tabbar = $(".tabbar");
-  const setTabH = () => document.documentElement.style.setProperty("--tabh", (tabbar && tabbar.offsetHeight ? tabbar.offsetHeight : 0) + "px");
+  const appBar = $(".app-bar");
+  const setTabH = () => {
+    document.documentElement.style.setProperty("--tabh", (tabbar && tabbar.offsetHeight ? tabbar.offsetHeight : 0) + "px");
+    if (appBar) document.documentElement.style.setProperty("--fbh", appBar.offsetHeight + "px");
+  };
   setTabH(); addEventListener("resize", setTabH);
 
   /* ---------- Mobile menu ---------- */
@@ -173,10 +177,48 @@
   $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); toast("Copied to clipboard"); } catch { toast("Copy failed – select and copy manually"); }
   }));
-  $$("[data-share]").forEach((b) => b.addEventListener("click", async () => {
-    const data = { title: b.dataset.shareTitle || document.title, text: b.dataset.shareText || "", url: b.dataset.share || location.href };
-    if (navigator.share) { try { await navigator.share(data); } catch {} return; }
-    try { await navigator.clipboard.writeText(data.url); toast("Link copied to clipboard"); } catch { toast(data.url); }
+  /* ---------- Share: native share sheet on phones, our own menu everywhere else ---------- */
+  let shareMenu = null;
+  const closeShare = () => { if (shareMenu) { shareMenu.remove(); shareMenu = null; } };
+  const openShareMenu = (b, data) => {
+    closeShare();
+    const u = encodeURIComponent(data.url), t = encodeURIComponent(data.title);
+    const m = document.createElement("div");
+    m.className = "share-menu"; m.setAttribute("role", "menu");
+    m.innerHTML = `
+      <button type="button" role="menuitem" data-act="copy">Copy link</button>
+      <a role="menuitem" href="https://wa.me/?text=${encodeURIComponent(data.title + " " + data.url)}" target="_blank" rel="noopener">WhatsApp</a>
+      <a role="menuitem" href="mailto:?subject=${t}&body=${encodeURIComponent((data.text ? data.text + "\n" : "") + data.url)}">Email</a>
+      <a role="menuitem" href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" target="_blank" rel="noopener">LinkedIn</a>`;
+    document.body.appendChild(m);
+    const r = b.getBoundingClientRect();
+    const left = Math.min(Math.max(8, r.left + r.width / 2 - m.offsetWidth / 2), innerWidth - m.offsetWidth - 8);
+    const below = r.bottom + 8 + m.offsetHeight < innerHeight;
+    m.style.left = left + "px";
+    m.style.top = (below ? r.bottom + 8 : r.top - m.offsetHeight - 8) + "px";
+    m.querySelector('[data-act="copy"]').addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(data.url); toast("Link copied"); }
+      catch { const i = document.createElement("input"); i.value = data.url; document.body.appendChild(i); i.select(); try { document.execCommand("copy"); toast("Link copied"); } catch { toast(data.url); } i.remove(); }
+      closeShare();
+    });
+    m.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setTimeout(closeShare, 50)));
+    shareMenu = m; shareY = scrollY;
+    m.querySelector("button, a").focus({ preventScroll: true });
+  };
+  document.addEventListener("click", (e) => { if (shareMenu && !e.target.closest(".share-menu, [data-share]")) closeShare(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") closeShare(); });
+  let shareY = 0;
+  addEventListener("scroll", () => { if (shareMenu && Math.abs(scrollY - shareY) > 60) closeShare(); }, { passive: true });
+  $$("[data-share]").forEach((b) => b.addEventListener("click", async (e) => {
+    e.preventDefault();
+    if (shareMenu) { closeShare(); return; }
+    const data = { title: b.dataset.shareTitle || document.title, text: b.dataset.shareText || "", url: b.dataset.share || location.href.split("#")[0] };
+    const touch = matchMedia("(hover: none) and (pointer: coarse)").matches;
+    if (touch && navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+      try { await navigator.share(data); return; }
+      catch (err) { if (err && err.name === "AbortError") return; }   // cancelled by the user
+    }
+    openShareMenu(b, data);
   }));
 
   /* ---------- Embedded frames ---------- */
@@ -207,6 +249,7 @@
       }, 250);
     };
     frame.addEventListener("load", watch);
+    $("[data-denied-show]", wrap)?.addEventListener("click", () => { clearInterval(timer); denied.hidden = false; wrap.classList.add("is-loaded"); });
     $("[data-denied-retry]", denied)?.addEventListener("click", () => {
       denied.hidden = true; wrap.classList.remove("is-loaded");
       const src = frame.getAttribute("src") || frame.dataset.src; frame.setAttribute("src", "about:blank");
