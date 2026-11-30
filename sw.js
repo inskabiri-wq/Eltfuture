@@ -1,11 +1,11 @@
-/* Prep AI service worker – build mx3mqc6t */
-const VERSION = "mx3mqc6t";
+/* Prep AI service worker – build mx3mur5c */
+const VERSION = "mx3mur5c";
 const CORE = `core-${VERSION}`;
 const RUNTIME = "runtime-v1";
 const FONTS = "fonts-v1";
 const PRECACHE = [
   "./", "offline.html", "manifest.webmanifest", "search-index.json",
-  "assets/css/main.css?v=mx3mqc6t", "assets/js/site.js?v=mx3mqc6t",
+  "assets/css/main.css?v=mx3mur5c", "assets/js/site.js?v=mx3mur5c",
   "assets/img/logo.webp", "assets/icons/icon-192.png?v=2", "favicon.ico?v=2",
   "projects.html",
   "ai-language-hub.html",
@@ -16,7 +16,6 @@ const PRECACHE = [
   "needs-analysis.html",
   "result-analysis.html",
   "online-report-calculator.html",
-  "embed/online-report-calculator.html",
   "feedback-dashboard.html",
   "lab-appointment-system.html",
   "eap-dashboard.html",
