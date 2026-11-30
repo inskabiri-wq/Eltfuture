@@ -48,11 +48,11 @@
   } | json | safe }}</script>
   {%- endif %}
 </head>
-<body class="{{ bodyClass or '' }}{% if current and current.kind in ['tool','app'] %} is-frame{% endif %}">
+<body class="{{ bodyClass or '' }}{% if current and current.kind in ['tool','app'] %}{% if current.hero %} dark-top has-hero-frame{% else %} is-frame{% endif %}{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
   {% include "partials/header.njk" %}
   <main id="main" tabindex="-1">
-    {%- if current and current.file != "index.html" and current.kind not in ['tool','app'] and not hideCrumbs %}
+    {%- if current and current.file != "index.html" and (current.kind not in ['tool','app'] or current.hero) and not hideCrumbs %}
     <nav class="crumbs wrap" aria-label="Breadcrumb">
       <a href="./">Home</a>
       {%- if group and group.file != current.file %}<span aria-hidden="true">/</span><a href="{{ group.file }}">{{ group.title }}</a>{% endif %}
@@ -61,7 +61,7 @@
     {%- endif %}
     {{ content | safe }}
   </main>
-  {% if not (current and current.kind in ['tool','app']) %}{% include "partials/footer.njk" %}{% endif %}
+  {% if not (current and current.kind in ['tool','app'] and not current.hero) %}{% include "partials/footer.njk" %}{% endif %}
   {% include "partials/search.njk" %}
   <div class="toast" role="status" aria-live="polite" hidden></div>
   <script src="assets/js/site.js?v={{ buildId }}" defer></script>

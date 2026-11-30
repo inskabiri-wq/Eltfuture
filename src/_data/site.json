@@ -30,7 +30,7 @@
       "description": "Prep AI – who we are, what we do, our projects and articles." },
     { "file": "projects.html", "title": "Projects", "group": "projects", "kind": "hub", "icon": "grid",
       "description": "Every AI project of the unit: toolkits, prompt guides, lesson plans, calculators, dashboards and booking systems." },
-    { "file": "ai-language-hub.html", "title": "AI Language Hub", "group": "projects", "kind": "tool", "icon": "spark", "tag": "Toolkit",
+    { "file": "ai-language-hub.html", "hero": true, "title": "AI Language Hub", "group": "projects", "kind": "tool", "icon": "spark", "tag": "Toolkit",
       "embed": "embed/ai-language-hub.html",
       "description": "Teacher Command Center: toolkits, a prompt bank and ready-made artifacts, with search, favourites and keyboard shortcuts." },
     { "file": "claude-power-vocabulary.html", "title": "Claude Power Vocabulary", "group": "projects", "kind": "page", "icon": "terminal", "tag": "Prompting",
