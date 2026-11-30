@@ -55,15 +55,19 @@ The "FSM members only" screen on the website is a notice, not a lock: the websit
 
 ## Online Report Calculator: making it truly FSM-only
 
-The calculator is a plain web page on the website, so the "members only" screen in front of it is only a notice: anyone who knows the address can still open it. To lock it with Google sign-in, run it as an Apps Script web app instead. The folder `online-report-calculator/` has everything:
+The calculator is a plain web page on the website, so the "members only" screen in front of it is only a notice. To lock it with Google sign-in, run it as an Apps Script web app. The folder `online-report-calculator/` has both files.
 
-1. At [script.google.com](https://script.google.com) click **New project** and name it "Prep Score Calculator".
-2. Replace the contents of `Code.gs` with `online-report-calculator/Code.gs` from this folder.
-3. Click **+ → HTML**, name the file `Index`, and paste in `online-report-calculator/Index.html`.
-4. Click **Deploy → New deployment → Web app**. Set **Execute as: User accessing the web app** and **Who has access: Anyone within Fatih Sultan Mehmet Vakıf Üniversitesi**, then click **Deploy**.
-5. Copy the web-app URL and send it to me, or paste it into `src/_data/site.json` on the calculator entry: change `"kind": "tool"` to `"kind": "app"` and replace the `"embed"` line with `"app": "<the URL>"`. Then delete `src/embed/online-report-calculator.html`.
+1. Go to [script.google.com](https://script.google.com) → **New project**. Name it "Prep Score Calculator".
+2. **Code.gs:** delete everything in it, then paste the whole of `online-report-calculator/Code.gs` (on GitHub: open the file → **Raw** → select all → copy).
+3. **Index:** click **+** next to *Files* → **HTML** → type **`Index`** (just *Index*, without ".html") → Enter. Delete what's in it and paste the whole of `online-report-calculator/Index.html` (it's long: use **Raw** → select all → copy).
+4. Press **Ctrl+S** to save.
+5. **Deploy → New deployment** → click the gear ⚙ → **Web app**:
+   - **Execute as: Me**
+   - **Who has access: Anyone within Fatih Sultan Mehmet Vakıf Üniversitesi**
+   - **Deploy**, then **Authorize access** if Google asks (choose your FSM account → Advanced → Go to project → Allow).
+6. Copy the **Web app URL** (it ends in `/exec`) and send it to me. I'll put it on the site and remove the public copy.
 
-The calculator reads files in the browser only, so nothing is stored in Google.
+If you open the URL and see "Calculator file not found", the HTML file is missing or empty: repeat step 3.
 
 ## Regenerating the blocks
 
