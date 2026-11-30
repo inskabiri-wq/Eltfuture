@@ -19,7 +19,7 @@ The exact web-app links are in `src/_data/site.json` (the `"app"` field of each 
 
 **Not in this list:**
 - **AI Daily News:** the site now shows it natively and reads its public news API. Leave that app's access as **Anyone**, or the news on the home page stops working.
-- **EAP Dashboard:** left as it is for now.
+- **EAP Dashboard:** shown inside the website like the other apps. It has no theme block yet; you can still make it FSM-only with step 2 below.
 
 ---
 

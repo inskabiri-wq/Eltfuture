@@ -42,9 +42,8 @@ Open the file on GitHub, click the pencil icon, edit, and **Commit changes**. No
 | --- | --- | --- |
 | Page | Home (with the 3D robot and AI Daily News), About us, Keep in Touch, AI Lesson Plans, Classroom Companion, Needs Analysis, Handbook, Events, Articles, MDU, Claude Power Vocabulary, the 3 hubs | Rebuilt in the new design from the original text and links |
 | Interactive tool | AI Language Hub, Online Report Calculator (🔒) | The original embed code, shown full-height under the site header |
-| Live app (🔒 Prep AI only) | Result Analysis, Feedback Dashboard, Lab Appointment System, AI / MDU / CPD / SaSu / Testing Roadmaps | The Google Apps Script web app, embedded behind an "FSM members only" screen; it still runs on Google. Restrict real access in Apps Script, see `apps-script/README.md` |
+| Live app (🔒 Prep AI only) | Result Analysis, Feedback Dashboard, Lab Appointment System, EAP Dashboard, AI / MDU / CPD / SaSu / Testing Roadmaps | The Google Apps Script web app, embedded behind an "FSM members only" screen; it still runs on Google. Restrict real access in Apps Script, see `apps-script/README.md` |
 | News | News page and the home page | Built in the site design from the public AI Daily News API |
-| External link | EAP Dashboard | Opens the Apps Script dashboard in a new tab, as on the Google Site |
 
 Old Google Sites addresses such as `/projects/ai-language-hub` are redirected to the new pages by `404.html`.
 
