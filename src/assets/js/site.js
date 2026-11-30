@@ -199,8 +199,8 @@
       const t0 = Date.now();
       timer = setInterval(() => {
         if (inner() > 0) { clearInterval(timer); denied.hidden = true; return; }
-        if (Date.now() - t0 > 6000) { clearInterval(timer); if (navigator.onLine) { denied.hidden = false; wrap.classList.add("is-loaded"); } }
-      }, 400);
+        if (Date.now() - t0 > 4000) { clearInterval(timer); if (navigator.onLine) { denied.hidden = false; wrap.classList.add("is-loaded"); } }
+      }, 250);
     };
     frame.addEventListener("load", watch);
     $("[data-denied-retry]", denied)?.addEventListener("click", () => {

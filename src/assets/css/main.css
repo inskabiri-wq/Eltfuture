@@ -948,3 +948,11 @@ main p, main li, .lead, .big-quote, .mf-lead, .profile-summary, .ed-intro, .tl-m
 /* ===== Our own "no access" screen for Google apps ===== */
 .gate.denied { z-index: 6; }
 .gate.denied .gate-ico { background: var(--ink); color: var(--sky); }
+
+/* Always-visible way out when Google shows an error inside an app frame */
+.acct-help { position: absolute; right: 16px; bottom: 16px; z-index: 4; display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 32px); padding: 9px 14px; border-radius: var(--pill); background: var(--ink); color: #E0E1DD; font-size: .8rem; text-decoration: none; box-shadow: var(--shadow); border: 1px solid rgba(0, 180, 216, .35); }
+.acct-help b { color: var(--cyan); font-weight: 600; }
+.acct-help:hover { border-color: var(--cyan); }
+.acct-help .ico { color: var(--cyan); flex: none; }
+.frame-wrap:not(.is-loaded) .acct-help, .gate:not([hidden]) ~ .acct-help { display: none; }
+@media (max-width: 600px) { .acct-help { font-size: .74rem; right: 10px; bottom: 10px; } }
