@@ -38,6 +38,20 @@ eleventyComputed:
     </div>
   </div>
   {%- endif %}
+  {%- if fp.kind == "app" %}
+  <div class="gate denied" data-denied hidden>
+    <div class="gate-card" role="alert" aria-labelledby="denied-title">
+      <div class="gate-ico">{{ icon("lock") }}</div>
+      <h2 id="denied-title">You don’t have access</h2>
+      <p>{{ fp.appTitle or fp.title }} is only for Prep AI members. Sign in with your <b>@fsm.edu.tr</b> Google account to open it.</p>
+      <div class="btn-row">
+        <a class="btn btn-cyan" href="{{ src }}" target="_blank" rel="noopener" data-denied-signin>{{ icon("lock", "ico ico-sm") }} Sign in with FSM Google</a>
+        <button class="btn btn-outline" type="button" data-denied-retry>Try again</button>
+      </div>
+      <p class="fine">Already signed in? Your browser may block Google sign-in inside other websites. Use <b>Sign in with FSM Google</b>: the app opens in a new tab, then come back and press <b>Try again</b>. <a href="./">Back to home</a></p>
+    </div>
+  </div>
+  {%- endif %}
   <div class="frame-offline" hidden>
     {{ icon("wifi-off") }}
     <h2>You’re offline</h2>
