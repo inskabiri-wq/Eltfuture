@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="assets/css/main.css?v=mx3mqc6t">
+  <link rel="stylesheet" href="assets/css/main.css?v=mx3mur5c">
 </head>
 <body class=" is-frame">
   <a class="skip" href="#main">Skip to content</a>
@@ -331,25 +331,37 @@
     </div>
   </div>
 </div>
-<div class="frame-wrap" id="app" data-online="optional">
-  <div class="frame-loading" aria-hidden="true"><div>Loading Online Report Calculator…</div></div>
-  <iframe data-src="embed/online-report-calculator.html" title="Online Report Calculator" allow="clipboard-read; clipboard-write; fullscreen; web-share"></iframe>
+<div class="frame-wrap" id="app" data-online="required">
+  <div class="frame-loading" aria-hidden="true"><div>Loading Prep Score Calculator…</div></div>
+  <iframe data-src="https://script.google.com/a/macros/fsm.edu.tr/s/AKfycbzLtxTwhq5GH_Ma87QIJnuwrU37wUfM8nHfCYw7Do0AXpbtTOAsyooEx6keDklqmXZJUw/exec" title="Prep Score Calculator" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
   <div class="gate" data-gate>
     <div class="gate-card" role="dialog" aria-modal="false" aria-labelledby="gate-title">
       <div class="gate-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2"/></svg></div>
       <h2 id="gate-title">Prep AI members only</h2>
-      <p>Online Report Calculator contains internal data of Fatih Sultan Mehmet Vakıf University. You need permission to open it: sign in with your <b>@fsm.edu.tr</b> Google account.</p>
+      <p>Prep Score Calculator contains internal data of Fatih Sultan Mehmet Vakıf University. You need permission to open it: sign in with your <b>@fsm.edu.tr</b> Google account.</p>
       <div class="btn-row">
         <button class="btn btn-cyan" data-gate-open><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2"/></svg> I’m a Prep AI member – open</button>
         <a class="btn btn-outline" href="./">Back to home</a>
       </div>
-      <p class="fine">Not a Prep AI member? You don’t have permission to view this page. If the app doesn’t load after signing in, <a href="embed/online-report-calculator.html" target="_blank" rel="noopener">open it in a new tab</a>.</p>
+      <p class="fine">Not a Prep AI member? You don’t have permission to view this page. If the app doesn’t load after signing in, <a href="https://script.google.com/a/macros/fsm.edu.tr/s/AKfycbzLtxTwhq5GH_Ma87QIJnuwrU37wUfM8nHfCYw7Do0AXpbtTOAsyooEx6keDklqmXZJUw/exec" target="_blank" rel="noopener">open it in a new tab</a>.</p>
+    </div>
+  </div>
+  <button class="acct-help" type="button" data-denied-show><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2"/></svg><span>Google error or wrong account? <b>Fix it</b></span></button>
+  <div class="gate denied" data-denied hidden>
+    <div class="gate-card" role="alert" aria-labelledby="denied-title">
+      <div class="gate-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2"/></svg></div>
+      <h2 id="denied-title">Sign in with your FSM account</h2>
+      <p>Prep Score Calculator is only for <b>@fsm.edu.tr</b> accounts.</p>
+      <div class="btn-row">
+        <a class="btn btn-cyan" href="https://accounts.google.com/Logout?continue=https%3A%2F%2Fscript.google.com%2Fa%2Fmacros%2Ffsm.edu.tr%2Fs%2FAKfycbzLtxTwhq5GH_Ma87QIJnuwrU37wUfM8nHfCYw7Do0AXpbtTOAsyooEx6keDklqmXZJUw%2Fexec" target="_blank" rel="noopener"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2"/></svg> Sign in with your FSM account</a>
+      </div>
+      <p class="fine">Other Google accounts in this browser are signed out first. <a href="./">Back to home</a></p>
     </div>
   </div>
   <div class="frame-offline" hidden>
     <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M19 13a10 10 0 0 0-2.4-1.8M2 9.5a15 15 0 0 1 4.3-2.6M22 9.5A15 15 0 0 0 11 5.1"/><circle cx="12" cy="20" r=".8"/></svg>
     <h2>You’re offline</h2>
-    <p class="muted">Online Report Calculator runs on Google Apps Script and needs an internet connection.</p>
+    <p class="muted">Prep Score Calculator runs on Google Apps Script and needs an internet connection.</p>
   </div>
 </div>
 <p class="sr-only">Prep Score Calculator for online assignment grading (Empower, Unlock, WEXT, New Gateway). Files are read in your browser and never uploaded.</p>
@@ -372,6 +384,6 @@
 </div>
 
   <div class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="assets/js/site.js?v=mx3mqc6t" defer></script>
+  <script src="assets/js/site.js?v=mx3mur5c" defer></script>
 </body>
 </html>
