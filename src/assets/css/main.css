@@ -68,7 +68,7 @@ main:focus { outline: none; }
 .btn-sm { padding: .55em 1.05em; font-size: .82rem; }
 .btn-lg { padding: 1em 1.8em; font-size: var(--fs-md); }
 .btn-cyan { background: var(--cyan); color: var(--ink); box-shadow: 0 8px 24px -10px rgba(0, 180, 216, .8); }
-.btn-cyan:hover { background: var(--light); }
+.btn-cyan:hover { background: var(--sky); }
 .btn-ink { background: var(--ink); color: var(--white); }
 .btn-ink:hover { background: var(--brand); }
 .btn-outline { border-color: currentColor; background: transparent; }
@@ -944,3 +944,7 @@ main p, main li, .lead, .big-quote, .mf-lead, .profile-summary, .ed-intro, .tl-m
 .center p, .card-center p, .center .lead, .section-head.center p, .gate-card p, .vcard p, .tags, .btn, .pp-preview,
 .mm-txt, .news-meta, .source, .dd-desc, .crumbs, .tl-type, .talk-type, .kbd, footer p, .notice p { text-align: inherit; }
 .center, .card-center, .section-head.center, .gate-card { text-align: center; }
+
+/* ===== Our own "no access" screen for Google apps ===== */
+.gate.denied { z-index: 6; }
+.gate.denied .gate-ico { background: var(--ink); color: var(--sky); }

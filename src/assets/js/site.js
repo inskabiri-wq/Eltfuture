@@ -187,6 +187,29 @@
     if (!navigator.onLine && wrap.dataset.online === "required") $(".frame-offline", wrap)?.removeAttribute("hidden");
   });
 
+  /* ---------- Google apps: our own "no access" screen instead of Google's page ---------- */
+  $$("[data-denied]").forEach((denied) => {
+    const wrap = denied.closest(".frame-wrap");
+    const frame = $("iframe", wrap);
+    let timer;
+    const inner = () => { try { return frame.contentWindow ? frame.contentWindow.length : 0; } catch { return 1; } };
+    const watch = () => {
+      clearInterval(timer);
+      if (!frame.getAttribute("src")) return;
+      const t0 = Date.now();
+      timer = setInterval(() => {
+        if (inner() > 0) { clearInterval(timer); denied.hidden = true; return; }
+        if (Date.now() - t0 > 6000) { clearInterval(timer); if (navigator.onLine) { denied.hidden = false; wrap.classList.add("is-loaded"); } }
+      }, 400);
+    };
+    frame.addEventListener("load", watch);
+    $("[data-denied-retry]", denied)?.addEventListener("click", () => {
+      denied.hidden = true; wrap.classList.remove("is-loaded");
+      const src = frame.getAttribute("src") || frame.dataset.src; frame.setAttribute("src", "about:blank");
+      setTimeout(() => frame.setAttribute("src", src), 50);
+    });
+  });
+
   /* ---------- FSM members-only gate + in-page full screen ---------- */
   $$("[data-gate]").forEach((gate) => {
     const wrap = gate.closest(".frame-wrap");
