@@ -9,13 +9,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EMBED = ROOT / "src" / "embed"
-FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">'
+FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">'
 
 # Shared: fonts, scrollbars, selection, focus – same as the main site
 BASE = """
 html, body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important; -webkit-font-smoothing: antialiased; }
 code, pre, kbd, .mono, [class*="mono"] { font-family: 'JetBrains Mono', ui-monospace, monospace !important; }
-h1, h2, h3, h4 { font-family: 'Inter', system-ui, sans-serif !important; letter-spacing: -.02em; }
+h1, h2, h3, h4 { font-family: 'Instrument Serif', Georgia, serif !important; font-weight: 400 !important; letter-spacing: -.003em !important; }
 ::selection { background: #00B4D8; color: #0D1B2A; }
 :focus-visible { outline: 3px solid #00B4D8 !important; outline-offset: 2px; }
 * { scrollbar-color: #415A77 transparent; }
@@ -33,7 +33,10 @@ THEMES = {
   --glow-orange:0 0 0 1px rgba(0,180,216,.4),0 8px 28px rgba(0,180,216,.18);
   --glow-red:0 0 0 1px rgba(11,90,128,.4),0 8px 28px rgba(11,90,128,.2);
 }
-[style*="Fraunces"], .serif, [class*="title"], [class*="brand"] { font-family: 'Inter', system-ui, sans-serif !important; }
+[style*="Fraunces"], .serif, [class*="title"], [class*="brand"], .ov-card b { font-family: 'Instrument Serif', Georgia, serif !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+[style*="Fraunces"], .tool-title, .ov-card b { font-size: 1.22rem !important; line-height: 1.2; }
+.ov-head h2, .ct-hdr h2 { font-size: clamp(2rem, 1.5rem + 2vw, 2.8rem) !important; color: #fff; }
+.stat-num, .hero-title { font-family: 'Instrument Serif', Georgia, serif !important; font-weight: 400 !important; }
 """,
     "online-report-calculator.html": """
 :root {
