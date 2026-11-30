@@ -39,6 +39,9 @@ eleventyComputed:
   </div>
   {%- endif %}
   {%- if fp.kind == "app" %}
+  <a class="acct-help" href="{{ src }}" target="_blank" rel="noopener">{{ icon("lock", "ico ico-sm") }}<span>Google error or wrong account? <b>Sign in with FSM Google</b></span></a>
+  {%- endif %}
+  {%- if fp.kind == "app" %}
   <div class="gate denied" data-denied hidden>
     <div class="gate-card" role="alert" aria-labelledby="denied-title">
       <div class="gate-ico">{{ icon("lock") }}</div>
