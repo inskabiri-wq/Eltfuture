@@ -1,0 +1,16 @@
+<!-- ===== Phone layout · START (phones only, 640px and narrower; delete to undo) ===== -->
+<style id="fsm-phone">
+  @media (max-width: 640px) {
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+    /* Body text at least 14px (the small labels under the category icons keep their size) */
+    .feedback-section .subtitle, .star-rating-label, .rating-text, .anonymous-notice, .notice-box, .footer { font-size: 14px; }
+    /* Text boxes at 16px so iPhone does not zoom in while typing */
+    textarea { font-size: 16px; }
+
+    /* Buttons and stars easy to tap: at least 44px */
+    .lang-btn { min-height: 44px; }
+    .star-rating label { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  }
+</style>
+<!-- ===== Phone layout · END ===== -->

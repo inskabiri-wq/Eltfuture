@@ -1,0 +1,18 @@
+<!-- ===== Phone layout · START (phones only, 640px and narrower; delete to undo) ===== -->
+<style id="fsm-phone">
+  @media (max-width: 640px) {
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+    /* Body text at least 14px (small uppercase labels, badges, rating pills and table column headers keep their size).
+       !important is needed where the app sets the size inline on the element. */
+    .login-card p, .login-error, .ll-btn, .hero-sub, .lang-btn, .logout-btn, .filter-label, .filter-btn, .refresh-btn,
+    .stat-sub, .chart-card-sub, .table-head span, tbody td, .comment-meta span[style], .comment-text, .comment-empty,
+    .empty-state p, .loader-txt, .footer { font-size: 14px !important; }
+    /* Password box at 16px so iPhone does not zoom in while typing */
+    .login-input { font-size: 16px; }
+
+    /* Buttons easy to tap: at least 44px */
+    .ll-btn, .lang-btn, .logout-btn, .filter-btn, .refresh-btn, .login-btn { min-height: 44px; }
+  }
+</style>
+<!-- ===== Phone layout · END ===== -->
