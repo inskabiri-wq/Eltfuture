@@ -33,7 +33,7 @@
     { "file": "lingualab.html", "title": "LinguaLab", "group": "projects", "kind": "page", "icon": "flask", "tag": "Student app",
       "description": "LinguaLab: our English practice app for prep students, with vocabulary, grammar, the four skills, classroom games and assignments." },
     { "file": "fsmept-exam-tool.html", "members": true, "title": "FSMEPT Exam Assignment Tool", "group": "projects", "kind": "page", "icon": "clipboard", "tag": "Exam duties",
-      "description": "Assigns teachers to invigilation, marking and speaking-exam duties for FSMEPT exams, from an Excel file to a finished Excel list. For FSM staff only." },
+      "description": "Assigns teachers to invigilation, marking and speaking-exam duties for FSMEPT exams, from an Excel file to a finished Excel list. FSM only." },
     { "file": "ai-language-hub.html", "hero": true, "title": "AI Language Hub", "group": "projects", "kind": "tool", "icon": "spark", "tag": "Toolkit",
       "embed": "embed/ai-language-hub.html",
       "description": "Teacher Command Center: toolkits, a prompt bank and ready-made artifacts, with search, favourites and keyboard shortcuts." },

@@ -459,14 +459,11 @@ lingualab:
     through usage data, because a tool teachers like is not the same as a tool that works.
 
 fsmept:
-  # FSM-only link to the app: the /exec URL of the "FSMEPT Exam Tool link" Apps Script web app
-  # (see apps-script/README.md). Leave empty until it is deployed. Never put the app's own address here:
-  # this file is public.
-  link: "https://script.google.com/macros/s/AKfycbxeJLrJOmUo0TFasQ0Ck0YHj8V2sqk2X0FFuUfbCT42CM-UHsV-TXE76Pmo-sg8ejaU/exec"
+  # A presentation of the app only: the page has no link to it. "Open the app" shows a "no permission" pop-up.
   lead: >-
     Plans who does what on FSMEPT exam days. It assigns teachers to invigilation, marking and speaking exams
     from an Excel file, following the assignment rules, and gives back a finished Excel list.
-  facts: [FSM staff only, Excel in and out, English and Turkish]
+  facts: [FSM only, Excel in and out, English and Turkish]
   duties:
     - icon: users
       title: Invigilation
@@ -493,6 +490,4 @@ fsmept:
     - icon: globe
       title: English and Turkish
       text: Switch the whole tool between English and Turkish.
-  access: >-
-    The link opens only after you sign in with your @fsm.edu.tr Google account. Any other account gets
-    Google's "You need permission" page.
+  access: This page presents the app. The app itself is private and can’t be opened from this website.

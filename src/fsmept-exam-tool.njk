@@ -6,11 +6,7 @@ bodyClass: dark-top
 {% from "partials/icons.njk" import icon %}
 {%- set fx = text.fsmept -%}
 {%- macro openButton(cls) -%}
-  {%- if fx.link -%}
-  <a class="btn {{ cls }} btn-lg" href="{{ fx.link }}" target="_blank" rel="noopener">{{ icon("lock", "ico ico-sm") }} Open the tool – FSM staff {{ icon("external", "ico ico-sm") }}</a>
-  {%- else -%}
-  <span class="btn btn-ghost btn-lg" aria-disabled="true">{{ icon("lock", "ico ico-sm") }} FSM staff link coming soon</span>
-  {%- endif -%}
+  <button class="btn {{ cls }} btn-lg" type="button" data-dialog="no-access">{{ icon("lock", "ico ico-sm") }} Open the app</button>
 {%- endmacro %}
 <section class="page-hero has-crumbs">
   <div class="wrap">
@@ -72,10 +68,19 @@ bodyClass: dark-top
     </div>
     <div class="notice mt-l">
       {{ icon("lock") }}
-      <div><h3>For FSM staff only</h3><p>{{ fx.access }}</p></div>
+      <div><h3>FSM only</h3><p>{{ fx.access }}</p></div>
     </div>
     <div class="btn-row" style="margin-top:28px">
       {{ openButton("btn-ink") }}
     </div>
   </div>
 </section>
+
+<dialog class="popup" id="no-access" aria-labelledby="no-access-title">
+  <div class="gate-card">
+    <div class="gate-ico">{{ icon("lock") }}</div>
+    <h2 id="no-access-title">FSM only</h2>
+    <p>You don’t have permission to open this app.</p>
+    <div class="btn-row"><button class="btn btn-cyan" type="button" data-dialog-close>Close</button></div>
+  </div>
+</dialog>
