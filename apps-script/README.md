@@ -69,23 +69,6 @@ The calculator is a plain web page on the website, so the "members only" screen 
 
 If you open the URL and see "Calculator file not found", the HTML file is missing or empty: repeat step 3.
 
-## EPT Exam Assignment Tool: the university-only link
-
-The exam tool runs on Firebase, not on this website. Its page (`ept-exam-tool.html`) only describes it. The **Open the tool** button goes to a small Apps Script web app that Google opens only for @university.edu accounts. Only that web app knows the tool's address, so the address never appears on the public website.
-
-1. Go to [script.google.com](https://script.google.com) → **New project**. Name it "EPT Exam Tool link".
-2. **Code.gs:** delete everything in it and paste the whole of `ept-exam-tool-link/Code.gs`.
-3. In the line `var APP_URL = 'PASTE_THE_EXAM_TOOL_ADDRESS_HERE';`, replace the text between the quotes with the exam tool's address (for example `https://your-project.web.app`). Press **Ctrl+S**.
-4. **Deploy → New deployment** → gear ⚙ → **Web app**:
-   - **Execute as: Me**
-   - **Who has access: Anyone within your university**
-   - **Deploy**, and **Authorize access** if Google asks.
-5. Copy the **Web app URL** (it ends in `/exec`) and put it in `src/_data/text.yml` under `ept:` → `link:`. Until then the page shows "university staff link coming soon".
-
-Opening the `/exec` URL with a non-university account shows Google's "You need permission" page. With an university account it shows **Open the tool** and usually goes straight on.
-
-**Limit:** this hides the address but doesn't lock the tool. Anyone who already has the `web.app` address, or guesses it from the project name, can still open it. Only Google sign-in inside the exam tool, together with Firestore rules that allow only verified @university.edu accounts, locks the tool itself.
-
 ## Regenerating the blocks
 
 The blocks come from `tools/make-apps-script-themes.py`. Change colours there and run:
