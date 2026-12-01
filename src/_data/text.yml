@@ -401,8 +401,9 @@ profile:
 lingualab:
   url: https://empower-vocabulary-practice.web.app
   lead: >-
-    Our own English practice app for prep students. Built by our teaching staff with the help of AI, it covers
-    vocabulary, grammar and all four skills, with live classroom games and assignments, on any phone or computer.
+    Our own English practice app for prep students. Built by Alireza Shahin Kabiriaslifar, our EdTech & AI
+    Coordinator, with the help of AI, it covers vocabulary, grammar and all four skills, with live classroom games
+    and assignments, on any phone or computer.
   facts: [Used by about 400 students, Installs like an app, Built in-house]
   skills:
     - icon: book
@@ -451,7 +452,8 @@ lingualab:
   privacy: Each student sees only their own work. Teacher accounts are for FSM staff only.
   story: >-
     LinguaLab began as a gap we needed to close: the programme needed language-practice software and had no
-    developer to build it. It started as a vocabulary tool and grew into a full platform, built and improved
-    entirely by teaching staff using AI. We are evaluating it with a pre/post survey grounded in
+    developer to build it. So our EdTech & AI Coordinator, Alireza Shahin Kabiriaslifar, built it, using AI to
+    bridge the distance between knowing what good language-learning software should do and being able to code it.
+    It started as a vocabulary tool and grew into a full platform. We are evaluating it with a pre/post survey grounded in
     Self-Determination Theory and the Technology Acceptance Model, and by tracking motivation over time
     through usage data, because a tool teachers like is not the same as a tool that works.
