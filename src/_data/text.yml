@@ -457,37 +457,3 @@ lingualab:
     It started as a vocabulary tool and grew into a full platform. We are evaluating it with a pre/post survey grounded in
     Self-Determination Theory and the Technology Acceptance Model, and by tracking motivation over time
     through usage data, because a tool teachers like is not the same as a tool that works.
-
-fsmept:
-  # A presentation of the app only: the page has no link to it. "Open the app" shows a "no permission" pop-up.
-  lead: >-
-    Plans who does what on FSMEPT exam days. It assigns teachers to invigilation, marking and speaking exams
-    from an Excel file, following the assignment rules, and gives back a finished Excel list.
-  facts: [FSM only, Excel in and out, English and Turkish]
-  duties:
-    - icon: users
-      title: Invigilation
-      text: Teachers assigned to invigilate the exam sessions.
-    - icon: pen
-      title: Marking
-      text: Teachers assigned to mark the exam papers.
-    - icon: mic
-      title: Speaking exams
-      text: Teachers assigned to the speaking-exam sessions.
-  steps:
-    - title: Upload the Excel file
-      text: Start from the Excel file with the information for the exam.
-    - title: Let the rules assign
-      text: The tool makes the assignments, following the assignment rules.
-    - title: Check and edit
-      text: Review the result and change any assignment by hand.
-    - title: Export to Excel
-      text: Download the final assignments as an Excel file to share.
-  extras:
-    - icon: loop
-      title: History
-      text: Earlier assignments are kept, so you can look back at past exams.
-    - icon: globe
-      title: English and Turkish
-      text: Switch the whole tool between English and Turkish.
-  access: This page presents the app. The app itself is private and can’t be opened from this website.
