@@ -462,7 +462,7 @@ fsmept:
   # FSM-only link to the app: the /exec URL of the "FSMEPT Exam Tool link" Apps Script web app
   # (see apps-script/README.md). Leave empty until it is deployed. Never put the app's own address here:
   # this file is public.
-  link: ""
+  link: "https://script.google.com/macros/s/AKfycbxeJLrJOmUo0TFasQ0Ck0YHj8V2sqk2X0FFuUfbCT42CM-UHsV-TXE76Pmo-sg8ejaU/exec"
   lead: >-
     Plans who does what on FSMEPT exam days. It assigns teachers to invigilation, marking and speaking exams
     from an Excel file, following the assignment rules, and gives back a finished Excel list.
