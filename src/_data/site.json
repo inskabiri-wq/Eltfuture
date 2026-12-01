@@ -63,8 +63,6 @@
       "app": "https://script.google.com/a/macros/fsm.edu.tr/s/AKfycbxuCvawTdpoL85rOswWuv8eXM1QieVwJZON9E0u93SOAjDZensm-dXEAhH0eANq2azP/exec?page=dashboard",
       "appTitle": "Teacher Dashboard – Modern Languages Faculty",
       "description": "Teacher Dashboard for the Modern Languages Faculty: EAP and ESP classes, results and reports." },
-    { "file": "fsmept-exam-tool.html", "members": true, "title": "FSMEPT Exam Assignment Tool", "group": "projects", "kind": "page", "icon": "clipboard", "tag": "Exam duties",
-      "description": "Assigns teachers to invigilation, marking and speaking-exam duties for FSMEPT exams, from an Excel file to a finished Excel list. FSM only." },
     { "file": "resources.html", "title": "Resources", "group": "resources", "kind": "hub", "icon": "folder",
       "description": "Need to know: our mission and approach, the MDU toolkits, the unit roadmaps and the AI handbooks." },
     { "file": "mdu.html", "title": "MDU", "group": "resources", "kind": "page", "icon": "toolbox", "tag": "Toolkits",
