@@ -1,0 +1,22 @@
+<!-- ===== Phone layout · START (phones only, 640px and narrower; delete to undo) ===== -->
+<style id="fsm-phone">
+  @media (max-width: 640px) {
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+    /* Body text at least 14px (the small uppercase badge and section letters keep their size).
+       !important is needed where the app sets the size inline on the element. */
+    .lang-btn, .tab-lbl-sub, .section-hint, .field-group label, .rating-label, .rating-scale-label, .textarea-label,
+    .submit-wrap p, .footer { font-size: 14px !important; }
+    /* Text boxes at 16px so iPhone does not zoom in while typing */
+    .field-group select, .field-group input[type="text"], .feedback-card textarea { font-size: 16px; }
+
+    /* Buttons, boxes and rating choices easy to tap: at least 44px */
+    .lang-btn, .field-group select, .field-group input[type="text"] { min-height: 44px; }
+    .rating-btn { width: 44px; height: 44px; font-size: 14px; }
+    /* The five 44px choices fill the row, so "Poor" and "Excellent" go underneath, at each end */
+    .rating-scale { display: grid; grid-template-columns: auto auto; justify-content: start; row-gap: 4px; column-gap: 0; }
+    .rating-scale > .rating-options { grid-column: 1 / -1; order: -1; }
+    .rating-scale > .rating-scale-label:last-child { justify-self: end; }
+  }
+</style>
+<!-- ===== Phone layout · END ===== -->
