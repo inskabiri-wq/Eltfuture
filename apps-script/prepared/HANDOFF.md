@@ -1,4 +1,25 @@
-# Apps Script update: prepared and tested, not yet applied
+# Apps Script update: applied and deployed (1 Dec 2026)
+
+## Status: done
+
+Applied in the Claude desktop app's built-in browser on 1 Dec 2026. Every deploy used Manage deployments → Edit → New version, so all website URLs are unchanged.
+
+| App | Website deployment | Version | What changed |
+| --- | --- | --- | --- |
+| Feedback Dashboard | AKfycbwPJlkhj7… | 21 | Theme + phone blocks, 9 security edits, `checkPassword` (1.5 s delay) guarding `getDashboardData`/`exportToExcel`, helpers renamed with `_` (incl. `getSpreadsheetUrl_`, `migrateSpreadsheet_`, `testSetup_`), access → Anyone within FSM |
+| EAP Dashboard | AKfycbxuCvaw… | 10 | Phone blocks, remaining escapes, `checkPassword` typeof + delay, guard on `getDashboardData`, `ratingLabel_`/`extractRating_`/`test*_` private, viewport tag, access → FSM |
+| Online Report Calculator | AKfycbzLtxTw… | 2 | Prepared Index (Inter Tight + phone block) |
+| Result Analysis | AKfycbz2JV_e… | 12 | Theme + Tailwind phone block + viewport tag |
+| AI Roadmap | AKfycbz_aTfg… | 26 | Theme + phone block + viewport tag |
+| MDU Roadmap | AKfycbyTHfpc… | 7 | Theme + phone block + viewport tag, debug banner hidden |
+| CPD Roadmap | AKfycby9nlVI… | 9 | Theme + phone block + viewport tag, debug banner hidden, `getData2026` now reads "2026 M1"/"2026 M2" tabs (module from tab name) |
+| Testing Roadmap | AKfycbyWVEfs… | 4 | Theme + phone block + viewport tag, debug banner hidden |
+| SaSu Roadmap | AKfycbxNeBQ2… | 6 | Theme + phone block (table scrolls in its box) + viewport tag, `getRoadmapData2026` now reads "2026 Module N" tabs |
+| Lab Booking | AKfycbyFNaf-… | 5 | Theme + phone block |
+
+Old extra deployments: all 15 other Feedback deployments and the 5 open EAP ones were also moved to a new version and FSM-only access (EAP's "Only myself" one was left as is). Still to check by a person: log in to both dashboards (data loads, Export works) and submit one EAP form.
+
+---
 
 Prepared on 1 Dec 2026 in a cloud session that could not reach the Claude desktop app's built-in browser, so **nothing has been changed or deployed in any app yet.** Everything below was built from:
 - the theme files in `apps-script/` at commit 48aa87a;
