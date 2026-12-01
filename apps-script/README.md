@@ -69,23 +69,6 @@ The calculator is a plain web page on the website, so the "members only" screen 
 
 If you open the URL and see "Calculator file not found", the HTML file is missing or empty: repeat step 3.
 
-## FSMEPT Exam Assignment Tool: the FSM-only link
-
-The exam tool runs on Firebase, not on this website. Its page (`fsmept-exam-tool.html`) only describes it. The **Open the tool** button goes to a small Apps Script web app that Google opens only for @fsm.edu.tr accounts. Only that web app knows the tool's address, so the address never appears on the public website.
-
-1. Go to [script.google.com](https://script.google.com) → **New project**. Name it "FSMEPT Exam Tool link".
-2. **Code.gs:** delete everything in it and paste the whole of `fsmept-exam-tool-link/Code.gs`.
-3. In the line `var APP_URL = 'PASTE_THE_EXAM_TOOL_ADDRESS_HERE';`, replace the text between the quotes with the exam tool's address (for example `https://your-project.web.app`). Press **Ctrl+S**.
-4. **Deploy → New deployment** → gear ⚙ → **Web app**:
-   - **Execute as: Me**
-   - **Who has access: Anyone within Fatih Sultan Mehmet Vakıf Üniversitesi**
-   - **Deploy**, and **Authorize access** if Google asks.
-5. Copy the **Web app URL** (it ends in `/exec`) and put it in `src/_data/text.yml` under `fsmept:` → `link:`. Until then the page shows "FSM staff link coming soon".
-
-Opening the `/exec` URL with a non-FSM account shows Google's "You need permission" page. With an FSM account it shows **Open the tool** and usually goes straight on.
-
-**Limit:** this hides the address but doesn't lock the tool. Anyone who already has the `web.app` address, or guesses it from the project name, can still open it. Only Google sign-in inside the exam tool, together with Firestore rules that allow only verified @fsm.edu.tr accounts, locks the tool itself.
-
 ## Regenerating the blocks
 
 The blocks come from `tools/make-apps-script-themes.py`. Change colours there and run:
