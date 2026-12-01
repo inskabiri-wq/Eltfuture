@@ -515,6 +515,10 @@ a.pcard:hover .pcard-visual .ico { transform: scale(1.1) rotate(-4deg); }
 .gate-card .btn-row { justify-content: center; margin-top: 20px; }
 .gate-card .fine { font-size: .78rem; color: var(--muted); margin: 18px 0 0; }
 .gate-card .fine a { color: var(--brand); }
+/* Simple pop-up (native <dialog>): <button data-dialog="id"> opens <dialog class="popup" id="id"> */
+dialog.popup { border: 0; padding: 0; background: none; width: min(520px, calc(100% - 32px)); max-width: none; overflow: visible; }
+dialog.popup::backdrop { background: rgba(5, 11, 19, .6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+dialog.popup .gate-card { width: 100%; }
 .frame-wrap:fullscreen iframe, .frame-wrap.is-max iframe { height: 100vh; height: 100dvh; }
 .frame-wrap.is-max { position: fixed; inset: 0; z-index: 85; }
 
