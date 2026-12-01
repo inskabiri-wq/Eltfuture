@@ -272,14 +272,6 @@
     let ok = false; try { ok = sessionStorage.getItem("fsm-member") === "1"; } catch {}
     if (ok) open(); else wrap.classList.add("is-loaded");
   });
-  /* ---------- Simple pop-ups: <button data-dialog="id"> opens <dialog class="popup" id="id"> ---------- */
-  $$("[data-dialog]").forEach((b) => b.addEventListener("click", () => {
-    const d = document.getElementById(b.dataset.dialog);
-    if (d && d.showModal) d.showModal();
-  }));
-  $$("dialog.popup").forEach((d) => d.addEventListener("click", (e) => {
-    if (e.target === d || e.target.closest("[data-dialog-close]")) d.close();
-  }));
   $$("[data-fullscreen]").forEach((b) => b.addEventListener("click", () => {
     const wrap = $(".frame-wrap");
     if (!wrap) return;
