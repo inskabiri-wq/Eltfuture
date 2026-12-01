@@ -12,12 +12,12 @@ OUT = ROOT / "apps-script"
 OUT.mkdir(exist_ok=True)
 
 HEAD = """<!-- ===== FSM AI site theme · START (paste just before </head>; delete to undo) ===== -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
 """
 TAIL = "<!-- ===== FSM AI site theme · END ===== -->\n"
 
 BASE = """
-  html, body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important; -webkit-font-smoothing: antialiased; }
+  html, body { font-family: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important; -webkit-font-smoothing: antialiased; }
   h1, h2, h3, h4 { font-family: 'Instrument Serif', Georgia, serif !important; font-weight: 400 !important; letter-spacing: -.003em; }
   code, pre, kbd { font-family: 'JetBrains Mono', ui-monospace, monospace !important; }
   ::selection { background: #00B4D8; color: #0D1B2A; }
@@ -39,7 +39,7 @@ TAILWIND_SCRIPT = """<script>
     var c = window.tailwind.config = window.tailwind.config || {};
     c.theme = c.theme || {}; c.theme.extend = c.theme.extend || {};
     c.theme.extend.colors = Object.assign({}, c.theme.extend.colors || {}, %s);
-    c.theme.extend.fontFamily = Object.assign({}, c.theme.extend.fontFamily || {}, { sans: ['Inter','system-ui','sans-serif'], mono: ['JetBrains Mono','ui-monospace','monospace'] });
+    c.theme.extend.fontFamily = Object.assign({}, c.theme.extend.fontFamily || {}, { sans: ['Inter Tight','system-ui','sans-serif'], mono: ['JetBrains Mono','ui-monospace','monospace'] });
   })();
 </script>
 """ % TW_SCALES
