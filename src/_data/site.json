@@ -39,6 +39,8 @@
       "description": "AI Open Classes: curated AI-built lesson plans across seven core skills, each in a Google Drive folder." },
     { "file": "classroom-companion-chatbot.html", "title": "Classroom Companion Chatbot", "group": "projects", "kind": "page", "icon": "chat", "tag": "Chatbot",
       "description": "Classroom Companion: an AI lesson planner that builds lesson plans, activities and assessments through a conversation." },
+    { "file": "lingualab.html", "title": "LinguaLab", "group": "projects", "kind": "page", "icon": "flask", "tag": "Student app",
+      "description": "LinguaLab: our English practice app for prep students, with vocabulary, grammar, the four skills, classroom games and assignments." },
     { "file": "needs-analysis.html", "title": "Needs Analysis", "group": "projects", "kind": "page", "icon": "clipboard", "tag": "Survey",
       "description": "Needs Analysis 2025–26: a short survey of teachers' AI needs." },
     { "file": "result-analysis.html", "members": true, "title": "Result Analysis", "group": "projects", "kind": "app", "icon": "chart", "tag": "Analytics",
