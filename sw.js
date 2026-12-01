@@ -1,19 +1,19 @@
-/* Prep AI service worker – build mx4r0of7 */
-const VERSION = "mx4r0of7";
+/* Prep AI service worker – build mx4r3ce6 */
+const VERSION = "mx4r3ce6";
 const CORE = `core-${VERSION}`;
 const RUNTIME = "runtime-v1";
 const FONTS = "fonts-v1";
 const PRECACHE = [
   "./", "offline.html", "manifest.webmanifest", "search-index.json",
-  "assets/css/main.css?v=mx4r0of7", "assets/js/site.js?v=mx4r0of7",
+  "assets/css/main.css?v=mx4r3ce6", "assets/js/site.js?v=mx4r3ce6",
   "assets/img/logo.webp", "assets/icons/icon-192.png?v=2", "favicon.ico?v=2",
   "projects.html",
+  "lingualab.html",
   "ai-language-hub.html",
   "embed/ai-language-hub.html",
   "claude-power-vocabulary.html",
   "ai-lesson-plans.html",
   "classroom-companion-chatbot.html",
-  "lingualab.html",
   "needs-analysis.html",
   "result-analysis.html",
   "online-report-calculator.html",
