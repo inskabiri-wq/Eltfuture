@@ -1,0 +1,92 @@
+---
+layout: layouts/base.njk
+permalink: lingualab.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+{%- set ll = text.lingualab -%}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("flask") }}</div>
+    <p class="eyebrow">Projects · Student app</p>
+    <h1>LinguaLab</h1>
+    <p class="lead">{{ ll.lead }}</p>
+    <div class="btn-row">
+      <a class="btn btn-cyan btn-lg" href="{{ ll.url }}" target="_blank" rel="noopener">Open LinguaLab {{ icon("external", "ico ico-sm") }}</a>
+      <a class="btn btn-ghost btn-lg" href="#inside">What's inside</a>
+    </div>
+    <div class="tags" style="margin-top:24px">{% for f in ll.facts %}<span class="tag tag-ink">{{ f }}</span>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section-tight" id="inside">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">For students</p>
+      <h2 class="h-section">Practice for every skill</h2>
+    </div>
+    <div class="grid grid-4">
+      {%- for k in ll.skills %}
+      <div class="card skill">
+        <div class="card-ico">{{ icon(k.icon) }}</div>
+        <h3>{{ k.title }}</h3>
+        <p>{{ k.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-ink planner" aria-labelledby="ll-games">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">In the classroom</p>
+      <h2 id="ll-games" class="mf-statement" style="color:#fff">Live games on the board</h2>
+      <p class="lead">The teacher hosts a game on the projector and students join from their phones. Classroom Mode turns practice into a whole-class event.</p>
+    </div>
+    <ol class="planner-steps">
+      {%- for gm in ll.games %}
+      <li><span class="mf-num">{{ "0" ~ loop.index }}</span><div><h3>{{ gm.title }}</h3><p>{{ gm.text }}</p></div></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">For teachers</p>
+      <h2 class="h-section">Set, follow and give feedback</h2>
+    </div>
+    <div class="grid grid-3">
+      {%- for k in ll.teachers %}
+      <div class="card skill">
+        <div class="card-ico">{{ icon(k.icon) }}</div>
+        <h3>{{ k.title }}</h3>
+        <p>{{ k.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="notice mt-l">
+      {{ icon("lock") }}
+      <div><h3>Private by design</h3><p>{{ ll.privacy }}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="wrap">
+    <div class="split">
+      <div class="section-head mb-0">
+        <p class="eyebrow">How it was built</p>
+        <h2 class="h-section">Built by teachers, with AI</h2>
+      </div>
+      <div>
+        <p class="lead mb-0">{{ ll.story }}</p>
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn btn-ink btn-lg" href="{{ ll.url }}" target="_blank" rel="noopener">Open LinguaLab {{ icon("external", "ico ico-sm") }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

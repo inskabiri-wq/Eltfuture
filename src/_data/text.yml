@@ -397,3 +397,61 @@ profile:
     - title: The Role of AI in IELTS Writing Task 2 Assessment
       meta: Eaquals International Conference 2025 · hybrid AI/human evaluation model
   languages: English (IELTS 8) · Persian (native) · Turkish (working) · French (A2)
+
+lingualab:
+  url: https://empower-vocabulary-practice.web.app
+  lead: >-
+    Our own English practice app for prep students. Built by our teaching staff with the help of AI, it covers
+    vocabulary, grammar and all four skills, with live classroom games and assignments, on any phone or computer.
+  facts: [Used by about 400 students, Installs like an app, Built in-house]
+  skills:
+    - icon: book
+      title: Vocabulary
+      text: Matching, listening, spelling, pronunciation and word-order exercises for every unit.
+    - icon: puzzle
+      title: Grammar
+      text: Grammar practice for each level and unit of the course.
+    - icon: doc
+      title: Reading
+      text: Reading exams for each level, with questions on every passage.
+    - icon: headphones
+      title: Listening
+      text: Listening exams with a transcript that highlights line by line as the audio plays.
+    - icon: pen
+      title: Writing
+      text: AI-assisted feedback, plus teacher marking with comments right on the student's text.
+    - icon: mic
+      title: Speaking
+      text: Pronunciation practice that listens to the student, using speech recognition.
+    - icon: target
+      title: Placement & self-study
+      text: A placement test and self-study courses, so every student starts at the right level.
+    - icon: user
+      title: Self-evaluation
+      text: Short self-evaluations that help students reflect on their own progress.
+  games:
+    - title: Vocab Race
+      text: A fast vocabulary race for the whole class.
+    - title: The Heist
+      text: Right answers crack the vault and win coins for the team.
+    - title: Trust No One
+      text: A space mystery with crew meetings, played in English.
+    - title: Reading & Listening Exams
+      text: The teacher shows the text or plays the audio, students answer on their phones, then the teacher reveals the answers.
+  teachers:
+    - icon: clipboard
+      title: Assignments
+      text: Set work in any skill for a class, a level, a module or one student, with a deadline.
+    - icon: chart
+      title: Progress & reports
+      text: See who needs attention, compare classes and weeks, and download a PDF report.
+    - icon: pen
+      title: Writing feedback
+      text: Mark essays with comments on the text itself and a ready-made comment bank.
+  privacy: Each student sees only their own work. Teacher accounts are for FSM staff only.
+  story: >-
+    LinguaLab began as a gap we needed to close: the programme needed language-practice software and had no
+    developer to build it. It started as a vocabulary tool and grew into a full platform, built and improved
+    entirely by teaching staff using AI. We are evaluating it with a pre/post survey grounded in
+    Self-Determination Theory and the Technology Acceptance Model, and by tracking motivation over time
+    through usage data, because a tool teachers like is not the same as a tool that works.
