@@ -1049,3 +1049,10 @@ main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !impor
 @media (max-width: 1020px) {
   .frame-after-hero iframe { height: calc(100vh - var(--header-h) - var(--tabh, 76px)); height: calc(100dvh - var(--header-h) - var(--tabh, 76px)); }
 }
+
+/* ===== Embed mode (?embed=1): the page is shown inside the Prep FSMAI Google Site, which has its own menu ===== */
+.is-embed { --header-h: 0px; --tabh: 0px; scroll-padding-top: 16px; }
+.is-embed .site-header, .is-embed .site-footer, .is-embed .tabbar, .is-embed .mobile-menu,
+.is-embed .crumbs, .is-embed .skip, .is-embed .app-bar, .is-embed .install-btn { display: none !important; }
+.is-embed body { padding-bottom: 0 !important; }
+.is-embed .page-hero { padding-top: clamp(40px, 6vw, 72px); }

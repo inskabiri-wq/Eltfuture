@@ -223,6 +223,15 @@
     openShareMenu(b, data);
   }));
 
+  /* ---------- Embed mode (inside the Google Site): every link opens in a new tab ---------- */
+  if (document.documentElement.classList.contains("is-embed")) {
+    $$("a[href]").forEach((a) => {
+      const h = a.getAttribute("href");
+      if (h.startsWith("#") || h.startsWith("mailto:") || h.startsWith("tel:")) return;
+      a.target = "_blank"; a.rel = "noopener";
+    });
+  }
+
   /* ---------- Embedded frames ---------- */
   $$(".frame-wrap iframe").forEach((f) => {
     const wrap = f.closest(".frame-wrap");
