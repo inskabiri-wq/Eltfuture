@@ -193,8 +193,23 @@ companion:
       text: Ask follow-ups to tweak activities, add differentiation, or adjust for your classroom.
 
 needsAnalysis:
+  # A presentation only: the page has no link to the results. "Open the results" shows a "no permission" pop-up.
   title: Needs Analysis 2025–26 for Teachers
-  href: [link removed]
+  lead: >-
+    A survey of our teachers' AI skills and needs. The results show where the team is today and where
+    training and support will help most.
+  facts: [FSM only, Teachers, 2025–26]
+  parts:
+    - icon: clipboard
+      title: The survey
+      text: Teachers answered questions on a set of educator AI skills.
+    - icon: chart
+      title: The results
+      text: Key trends and patterns across the team, skill by skill.
+    - icon: target
+      title: Next steps
+      text: The areas to improve, to guide training and support.
+  access: This page presents the needs analysis. The results are private and can’t be opened from this website.
 
 announcements:
   title: No Announcements
