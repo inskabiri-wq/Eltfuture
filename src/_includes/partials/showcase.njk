@@ -1,0 +1,82 @@
+{#- A project shown as a presentation only: no link to the app. "Open the app" shows a "no permission" pop-up.
+    Set `sc` (the page's text block) and `scIcon` before including. Same layout as exam-assignment-tool.njk. -#}
+{% from "partials/icons.njk" import icon %}
+{%- macro openButton(cls) -%}
+  <button class="btn {{ cls }} btn-lg" type="button" data-dialog="no-access">{{ icon("lock", "ico ico-sm") }} Open the app</button>
+{%- endmacro %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon(scIcon) }}</div>
+    <p class="eyebrow">{{ sc.eyebrow }}</p>
+    <h1>{{ sc.title }}</h1>
+    <p class="lead">{{ sc.lead }}</p>
+    <div class="btn-row">
+      {{ openButton("btn-cyan") }}
+      <a class="btn btn-ghost btn-lg" href="#how">How it works</a>
+    </div>
+    <div class="tags" style="margin-top:24px">{% for f in sc.facts %}<span class="tag tag-ink">{{ f }}</span>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{{ sc.cardsKicker }}</p>
+      <h2 class="h-section">{{ sc.cardsTitle }}</h2>
+    </div>
+    <div class="grid grid-{{ 4 if sc.cards.length == 4 else 3 }}">
+      {%- for k in sc.cards %}
+      <div class="card skill">
+        <div class="card-ico">{{ icon(k.icon) }}</div>
+        <h3>{{ k.title }}</h3>
+        <p>{{ k.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-ink planner" id="how" aria-labelledby="sc-how">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">How it works</p>
+      <h2 id="sc-how" class="mf-statement" style="color:#fff">{{ sc.howTitle }}</h2>
+      <p class="lead">{{ sc.howLead }}</p>
+    </div>
+    <ol class="planner-steps">
+      {%- for s in sc.steps %}
+      <li><span class="mf-num">{{ "0" ~ loop.index }}</span><div><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid grid-2">
+      {%- for k in sc.extras %}
+      <div class="card skill">
+        <div class="card-ico">{{ icon(k.icon) }}</div>
+        <h3>{{ k.title }}</h3>
+        <p>{{ k.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="notice mt-l">
+      {{ icon("lock") }}
+      <div><h3>FSM only</h3><p>{{ sc.access }}</p></div>
+    </div>
+    <div class="btn-row" style="margin-top:28px">
+      {{ openButton("btn-ink") }}
+    </div>
+  </div>
+</section>
+
+<dialog class="popup" id="no-access" aria-labelledby="no-access-title">
+  <div class="gate-card">
+    <div class="gate-ico">{{ icon("lock") }}</div>
+    <h2 id="no-access-title">FSM only</h2>
+    <p>You don’t have permission to open this app.</p>
+    <div class="btn-row"><button class="btn btn-cyan" type="button" data-dialog-close>Close</button></div>
+  </div>
+</dialog>

@@ -506,3 +506,86 @@ examtool:
       title: English and Turkish
       text: Switch the whole tool between English and Turkish.
   access: This page presents the app. The app itself is private and can’t be opened from this website.
+
+feedbackShowcase:
+  # A presentation only: the page has no link to the app. "Open the app" shows a "no permission" pop-up.
+  eyebrow: Projects · Student feedback
+  title: Feedback Dashboard
+  lead: >-
+    Collects feedback from our prep students and turns it into a live dashboard for the programme: how
+    satisfied students are, what they appreciate and what they would improve.
+  facts: [FSM only, Password-protected, Live from Google Sheets]
+  cardsKicker: What it shows
+  cardsTitle: Student feedback at a glance
+  cards:
+    - icon: gauge
+      title: Satisfaction
+      text: Total responses and a satisfaction score, with the rating distribution and a weekly rating trend.
+    - icon: chat
+      title: Feedback types
+      text: Appreciation, improvements and recommendations, grouped by type and category.
+    - icon: chart
+      title: Timeline & languages
+      text: A 30-day response timeline and the languages students wrote in.
+  howTitle: From a student's answer to the dashboard
+  howLead: Students answer, the sheet collects, the dashboard updates.
+  steps:
+    - title: Students give feedback
+      text: Students fill in a short feedback form.
+    - title: Saved to a sheet
+      text: Every response goes into the programme's Google Sheet.
+    - title: The dashboard updates
+      text: The charts and the latest comments update from the sheet.
+    - title: Staff review
+      text: Authorised staff open the password-protected dashboard to review and act.
+  extras:
+    - icon: doc
+      title: Recent feedback
+      text: The latest comments, each with its type and category.
+    - icon: lock
+      title: Password-protected
+      text: Only staff with the dashboard password can see the results.
+  access: This page presents the dashboard. The dashboard itself is private and can’t be opened from this website.
+
+eapShowcase:
+  # A presentation only: the page has no link to the app. "Open the app" shows a "no permission" pop-up.
+  eyebrow: Projects · Course feedback
+  title: EAP Dashboard
+  lead: >-
+    Student feedback on the English courses of the Modern Languages Faculty, for EAP and ESP, with a teacher
+    dashboard that turns every response into averages, charts and comments.
+  facts: [FSM only, EAP and ESP, English and Turkish]
+  cardsKicker: What students rate
+  cardsTitle: Four areas, rated from 1 to 5
+  cards:
+    - icon: book
+      title: Materials
+      text: Course books, booklets, materials and online platforms.
+    - icon: users
+      title: Teaching
+      text: Teaching techniques, methods and the learning process.
+    - icon: clipboard
+      title: Exams
+      text: Exams, projects and evaluation criteria.
+    - icon: chat
+      title: Other comments
+      text: Any other observations, ideas or suggestions.
+  howTitle: From the form to the teacher dashboard
+  howLead: Anonymous answers from students, clear results for teachers.
+  steps:
+    - title: Choose EAP or ESP
+      text: Students pick their programme, then enter their department, course and instructor.
+    - title: Rate and comment
+      text: Each area gets a rating from 1 to 5 and an optional comment. Responses are anonymous.
+    - title: Saved to a sheet
+      text: Every response goes into the faculty's Google Sheet.
+    - title: Teacher dashboard
+      text: Totals and averages per area, EAP vs ESP, by department and by instructor, with the open-ended comments.
+  extras:
+    - icon: grid
+      title: Filters
+      text: View all responses, EAP only or ESP only.
+    - icon: globe
+      title: English and Turkish
+      text: The form and the dashboard both switch between English and Turkish.
+  access: This page presents the dashboard. The dashboard itself is private and can’t be opened from this website.
