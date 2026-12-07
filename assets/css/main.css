@@ -1045,3 +1045,6 @@ main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !impor
 @media (max-width: 1020px) {
   .frame-after-hero iframe { height: calc(100vh - var(--header-h) - var(--tabh, 76px)); height: calc(100dvh - var(--header-h) - var(--tabh, 76px)); }
 }
+
+/* ===== Locked pages (no app behind them): same height as an app frame ===== */
+.frame-ph { height: calc(100vh - var(--fbh, 69px) - var(--tabh, 0px)); height: calc(100dvh - var(--fbh, 69px) - var(--tabh, 0px)); min-height: 520px; }

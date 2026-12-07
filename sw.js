@@ -1,11 +1,11 @@
-/* Prep AI service worker – build mx4snr56 */
-const VERSION = "mx4snr56";
+/* Prep AI service worker – build mxd8nf36 */
+const VERSION = "mxd8nf36";
 const CORE = `core-${VERSION}`;
 const RUNTIME = "runtime-v1";
 const FONTS = "fonts-v1";
 const PRECACHE = [
   "./", "offline.html", "manifest.webmanifest", "search-index.json",
-  "assets/css/main.css?v=mx4snr56", "assets/js/site.js?v=mx4snr56",
+  "assets/css/main.css?v=mxd8nf36", "assets/js/site.js?v=mxd8nf36",
   "assets/img/logo.webp", "assets/icons/icon-192.png?v=2", "favicon.ico?v=2",
   "projects.html",
   "lingualab.html",
@@ -20,6 +20,7 @@ const PRECACHE = [
   "feedback-dashboard.html",
   "lab-appointment-system.html",
   "eap-dashboard.html",
+  "exam-assignment-tool.html",
   "resources.html",
   "mdu.html",
   "handbook.html",

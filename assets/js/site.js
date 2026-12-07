@@ -235,6 +235,7 @@
   $$("[data-denied]").forEach((denied) => {
     const wrap = denied.closest(".frame-wrap");
     const frame = $("iframe", wrap);
+    if (!frame) return;
     let timer;
     const inner = () => { try { return frame.contentWindow ? frame.contentWindow.length : 0; } catch { return 1; } };
     const watch = () => {
@@ -264,6 +265,9 @@
     const wrap = gate.closest(".frame-wrap");
     const frame = $("iframe", wrap);
     const open = () => {
+      if (!frame) {   // locked page: nothing behind it, so members get the FSM sign-in screen
+        gate.hidden = true; const d = $("[data-denied]", wrap); if (d) d.hidden = false; wrap.classList.add("is-loaded"); return;
+      }
       if (!frame.src) frame.src = frame.dataset.src;
       gate.hidden = true;
       try { sessionStorage.setItem("fsm-member", "1"); } catch {}
