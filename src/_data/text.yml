@@ -272,8 +272,45 @@ event:
   kicker: EAQUALS Funded Event · June 2025
   title: Standardizing AI in Higher Education
   subtitle: Towards Ethical, Effective and Consistent Implementation — presented by Prep AI
-  site: https://sites.google.com/fsm.edu.tr/ememfo/home
-  siteLabel: Explore The Full Event Website
+  siteLabel: About the event
+  # The event's own content (from its website), shown on this page instead of linking to it
+  when: June 26–27, 2025 · Istanbul
+  intro: >-
+    The rapid impact of artificial intelligence on education has created an urgent need for standardized
+    policies, ethical guidelines and consistent implementation across Turkish universities. Many
+    institutions have begun adopting AI, but there is still a significant gap in comprehensive approaches
+    to its educational and administrative uses. This two-day event, funded by the Eaquals Member Event
+    Fund, brought experts, educators and administrators together to close that gap.
+  partners: Co-organised with MEF University and Özyeğin University, with the support of Eaquals and Macmillan Education.
+  objectives:
+    - title: Promote dialogue on AI standardization
+      points:
+        - Bring together experts, educators and administrators to discuss best practice
+        - Explore existing AI use in teaching, student support and administration
+        - Identify the areas that need systematic guidelines and regulation
+    - title: Address pedagogical and ethical challenges
+      points:
+        - Examine the critical issues around AI use in education
+        - Develop a roadmap for responsible AI implementation and use
+        - Ensure AI technologies are accessible and transparent
+  tracks:
+    - Ethical AI use
+    - Tools for AI-driven student engagement
+    - Professional development for AI adoption
+    - Data privacy and security
+    - AI and management in higher education
+    - Curriculum and assessment
+  plenaries:
+    - { name: Caroline Fell Kurban, title: The Essence of Technology Is By No Means Anything Technological }
+    - { name: Koray Tunç, title: Institutionalizing AI }
+    - { name: Dr Hakan Tarhan, title: From Partners to Participants }
+  reportsIntro: Five committees met during the event and wrote the booklet “Roadmap to AI Integration in Higher Education”.
+  reports:
+    - Academic integrity
+    - Student AI use in and beyond the class
+    - Teacher support and training, AI literacy
+    - AI's role in admin tasks and data protection
+    - AI in curriculum design and material development
   conferencesIntro: Proud to have presented at two consecutive EAQUALS Annual International Conferences.
   conferences:
     - flag: 🇲🇹
@@ -340,7 +377,6 @@ event:
         - title: The Role of AI in IELTS Writing Task 2 Assessment
           type: Presentation · hybrid AI/human evaluation model
   links:
-    - { title: Prep AI Education Hub, href: "https://sites.google.com/fsm.edu.tr/ememfo/home" }
     - { title: Eaquals 2026 Berlin, href: "https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/" }
   footer: English Preparatory Programme · Istanbul, Türkiye
 

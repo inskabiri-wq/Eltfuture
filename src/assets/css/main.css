@@ -1056,3 +1056,17 @@ main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !impor
 .is-embed .crumbs, .is-embed .skip, .is-embed .app-bar, .is-embed .install-btn { display: none !important; }
 .is-embed body { padding-bottom: 0 !important; }
 .is-embed .page-hero { padding-top: clamp(40px, 6vw, 72px); }
+
+/* ===== Events: the June 2025 event, shown on the page ===== */
+.ev-banner { margin: 0 0 40px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #0b141c; }
+.ev-banner img { display: block; width: 100%; height: auto; }
+.ev-list { margin: 12px 0 0; padding-left: 1.2em; color: var(--muted); }
+.ev-list li { margin: 6px 0; }
+.ev-plenary { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: start; margin-top: 56px; }
+.ev-plenary figure { margin: 0; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.ev-plenary img { display: block; width: 100%; height: auto; }
+.ev-speakers { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 12px; }
+.ev-speakers li { display: grid; gap: 2px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.ev-speakers b { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; color: var(--ink); }
+.ev-speakers span { color: var(--muted); font-size: .95rem; }
+@media (max-width: 860px) { .ev-plenary { grid-template-columns: 1fr; } }

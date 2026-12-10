@@ -12,7 +12,43 @@ bodyClass: dark-top
     <h1>{{ e.title }}</h1>
     <p class="lead">{{ e.subtitle }}</p>
     <div class="btn-row">
-      <a class="btn btn-cyan btn-lg" href="{{ e.site }}" target="_blank" rel="noopener">{{ e.siteLabel }} {{ icon("external", "ico ico-sm") }}</a>
+      <a class="btn btn-cyan btn-lg" href="#event">{{ e.siteLabel }} {{ icon("arrow", "ico ico-sm") }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="event" aria-labelledby="event-title">
+  <div class="wrap">
+    <figure class="ev-banner"><img src="assets/img/events/standardizing-ai-2025-banner.webp" alt="Standardizing AI in Higher Education: towards ethical, effective and consistent implementation. June 26–27, 2025." width="1200" height="318" loading="lazy"></figure>
+    <div class="section-head">
+      <p class="eyebrow">{{ e.when }}</p>
+      <h2 id="event-title" class="h-section">{{ e.title }}</h2>
+      <p class="lead">{{ e.intro }}</p>
+      <p class="muted" style="margin-top:10px">{{ e.partners }}</p>
+    </div>
+    <div class="grid grid-2">
+      {%- for o in e.objectives %}
+      <div class="card">
+        <div class="card-ico">{{ icon("target") }}</div>
+        <h3>{{ o.title }}</h3>
+        <ul class="ev-list">{% for pt in o.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="section-head" style="margin-top:56px">
+      <p class="eyebrow">Proposal tracks</p>
+      <h3 class="h-section">Six themes</h3>
+    </div>
+    <div class="tags">{% for t in e.tracks %}<span class="tag">{{ loop.index }} · {{ t }}</span>{% endfor %}</div>
+    <div class="ev-plenary">
+      <figure><img src="assets/img/events/standardizing-ai-2025-plenary.webp" alt="Plenary speakers: Caroline Fell Kurban, Koray Tunç and Dr Hakan Tarhan." width="1200" height="848" loading="lazy"></figure>
+      <div>
+        <p class="eyebrow">Plenary speakers</p>
+        <ul class="ev-speakers">{% for pl in e.plenaries %}<li><b>{{ pl.name }}</b><span>{{ pl.title }}</span></li>{% endfor %}</ul>
+        <p class="eyebrow" style="margin-top:28px">Committee reports</p>
+        <p>{{ e.reportsIntro }}</p>
+        <ol class="ev-list">{% for r in e.reports %}<li>{{ r }}</li>{% endfor %}</ol>
+      </div>
     </div>
   </div>
 </section>
