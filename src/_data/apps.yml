@@ -3,6 +3,9 @@
 # Add a picture of the app with `shot: assets/img/apps/<name>.webp` and `shotAlt: …`.
 
 result-analysis.html:
+  shot: assets/img/apps/result-analysis.webp
+  shotAlt: "The Prep Results Analyzer start page: upload this year’s workbook, and optionally last year’s."
+  shotNote: ""
   eyebrow: Projects · Results analysis
   title: Result Analysis
   lead: >-
@@ -111,6 +114,9 @@ lab-appointment-system.html:
       text: Your class's booking goes into the shared schedule for everyone to see.
 
 ai-roadmap.html: &roadmap
+  shot: assets/img/apps/ai-roadmap.webp
+  shotAlt: "The AI Roadmap dashboard: totals, task distribution, overall progress and weekly workload."
+  shotNote: "Team members’ names are blurred."
   eyebrow: Resources · Roadmap
   title: AI Roadmap
   lead: >-
@@ -142,6 +148,9 @@ ai-roadmap.html: &roadmap
       text: Staff and leaders follow progress in one place.
 
 mdu-roadmap.html:
+  shot: assets/img/apps/mdu-roadmap.webp
+  shotAlt: "The MDU Roadmap dashboard: totals, task distribution and overall progress."
+  shotNote: "Names are blurred."
   <<: *roadmap
   title: MDU Roadmap
   lead: >-
@@ -149,6 +158,9 @@ mdu-roadmap.html:
     with the progress of each initiative.
 
 cpd-roadmap.html:
+  shot: assets/img/apps/cpd-roadmap.webp
+  shotAlt: "The CPD Roadmap dashboard: totals, task distribution, overall progress and weekly workload."
+  shotNote: "Team members’ names are blurred."
   <<: *roadmap
   title: CPD Roadmap
   lead: >-
@@ -156,6 +168,9 @@ cpd-roadmap.html:
     progress, paused and done, with the progress of each initiative.
 
 sasu-roadmap.html:
+  shot: assets/img/apps/sasu-roadmap.webp
+  shotAlt: "The SaSu Roadmap dashboard: totals, task distribution, overall progress and filters."
+  shotNote: "Team members’ names are blurred."
   <<: *roadmap
   title: SaSu Roadmap
   lead: >-
@@ -173,6 +188,9 @@ sasu-roadmap.html:
       text: Progress bars and summary figures for the whole plan.
 
 testing-roadmap.html:
+  shot: assets/img/apps/testing-roadmap.webp
+  shotAlt: "The Testing Roadmap dashboard: totals, task distribution, overall progress and weekly workload."
+  shotNote: "Team members’ names are blurred."
   <<: *roadmap
   title: Testing Roadmap
   lead: >-
