@@ -40,7 +40,7 @@ eleventyComputed:
     <div class="gate-card" role="dialog" aria-modal="false" aria-labelledby="gate-title">
       <div class="gate-ico">{{ icon("lock") }}</div>
       <h2 id="gate-title">Prep AI members only</h2>
-      <p>{{ fp.appTitle or fp.title }} contains internal data of the university. You need permission to open it: sign in with your <b>@fsm.edu.tr</b> Google account.</p>
+      <p>{{ fp.appTitle or fp.title }} contains internal data. You need permission to open it: sign in with your university Google account.</p>
       <div class="btn-row">
         <button class="btn btn-cyan" data-gate-open>{{ icon("lock", "ico ico-sm") }} I’m a Prep AI member – open</button>
         <a class="btn btn-outline" href="./">Back to home</a>
@@ -56,10 +56,10 @@ eleventyComputed:
   <div class="gate denied" data-denied hidden>
     <div class="gate-card" role="alert" aria-labelledby="denied-title">
       <div class="gate-ico">{{ icon("lock") }}</div>
-      <h2 id="denied-title">Sign in with your FSM account</h2>
-      <p>{{ fp.appTitle or fp.title }} is only for <b>@fsm.edu.tr</b> accounts.</p>
+      <h2 id="denied-title">Sign in with your university account</h2>
+      <p>{{ fp.appTitle or fp.title }} is only for university accounts.</p>
       <div class="btn-row">
-        <a class="btn btn-cyan" href="https://accounts.google.com/Logout?continue={{ src | urlencode }}" target="_blank" rel="noopener">{{ icon("lock", "ico ico-sm") }} Sign in with your FSM account</a>
+        <a class="btn btn-cyan" href="https://accounts.google.com/Logout?continue={{ src | urlencode }}" target="_blank" rel="noopener">{{ icon("lock", "ico ico-sm") }} Sign in with your university account</a>
       </div>
       <p class="fine">Other Google accounts in this browser are signed out first. <a href="./">Back to home</a></p>
     </div>

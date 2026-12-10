@@ -1,4 +1,4 @@
-/* FSM AI Unit – design system
+/* Prep AI – design system
    Palette from the original home page + the unit logo:
    navy #0D1B2A / #1B263B, steel #415A77, mist #778DA9, light #E0E1DD, cyan #00B4D8, logo blue #0B5A80 / #5EC5E5 */
 :root {
@@ -503,7 +503,7 @@ a.pcard:hover .pcard-visual .ico { transform: scale(1.1) rotate(-4deg); }
 .btn[disabled] { opacity: .45; pointer-events: none; }
 @media (min-width: 1000px) { .hero-robot { left: 30%; } }
 
-/* ---------- FSM members-only lock ---------- */
+/* ---------- Members-only lock ---------- */
 .lock { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: .64rem; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: #FDECEC; color: #A32020; font-weight: 500; }
 .lock .ico { width: 11px; height: 11px; }
 .gate { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 24px; background: radial-gradient(60% 60% at 50% 0%, rgba(0, 180, 216, .12), transparent 70%), var(--paper); overflow-y: auto; }
@@ -995,7 +995,7 @@ body.is-frame .frame-wrap iframe { height: calc(100dvh - var(--fbh, 61px) - 1px)
 /* hyphenation only where text is justified */
 .center p, .card-center p, .section-head.center p, .gate-card p, .notice p, footer p { hyphens: manual; -webkit-hyphens: manual; }
 
-/* "Open it with your FSM account" help screen */
+/* "Open it with your university account" help screen */
 .gate-wide { width: min(620px, 100%); text-align: left; }
 .gate-wide .gate-ico, .gate-wide h2 { margin-inline: auto; text-align: center; }
 .gate-wide > p { text-align: left; }
@@ -1050,7 +1050,7 @@ main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !impor
   .frame-after-hero iframe { height: calc(100vh - var(--header-h) - var(--tabh, 76px)); height: calc(100dvh - var(--header-h) - var(--tabh, 76px)); }
 }
 
-/* ===== Embed mode (?embed=1): the page is shown inside the Prep FSMAI Google Site, which has its own menu ===== */
+/* ===== Embed mode (?embed=1): the page is shown inside our Google Site, which has its own menu ===== */
 .is-embed { --header-h: 0px; --tabh: 0px; scroll-padding-top: 16px; }
 .is-embed .site-header, .is-embed .site-footer, .is-embed .tabbar, .is-embed .mobile-menu,
 .is-embed .crumbs, .is-embed .skip, .is-embed .app-bar, .is-embed .install-btn { display: none !important; }

@@ -268,17 +268,17 @@
     });
   });
 
-  /* ---------- FSM members-only gate + in-page full screen ---------- */
+  /* ---------- Members-only gate + in-page full screen ---------- */
   $$("[data-gate]").forEach((gate) => {
     const wrap = gate.closest(".frame-wrap");
     const frame = $("iframe", wrap);
     const open = () => {
       if (!frame.src) frame.src = frame.dataset.src;
       gate.hidden = true;
-      try { sessionStorage.setItem("fsm-member", "1"); } catch {}
+      try { sessionStorage.setItem("prep-member", "1"); } catch {}
     };
     $("[data-gate-open]", gate).addEventListener("click", open);
-    let ok = false; try { ok = sessionStorage.getItem("fsm-member") === "1"; } catch {}
+    let ok = false; try { ok = sessionStorage.getItem("prep-member") === "1"; } catch {}
     if (ok) open(); else wrap.classList.add("is-loaded");
   });
   /* ---------- Simple pop-ups: <button data-dialog="id"> opens <dialog class="popup" id="id"> ---------- */

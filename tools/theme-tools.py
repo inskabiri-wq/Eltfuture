@@ -1,7 +1,7 @@
-"""Apply the FSM AI site theme to the embedded tools in src/embed/.
+"""Apply the Prep AI site theme to the embedded tools in src/embed/.
 
 Run from the repo root:  python3 tools/theme-tools.py
-Safe to run again: it replaces the previous theme block (marked <!--fsm-theme-->).
+Safe to run again: it replaces the previous theme block (marked <!--prep-theme-->).
 The untouched originals are kept in original/embeds/.
 """
 import re
@@ -41,12 +41,12 @@ THEMES = {
 }
 
 
-MARK = re.compile(r"\n?<!--fsm-theme-->.*?<!--/fsm-theme-->\n?", re.S)
+MARK = re.compile(r"\n?<!--(?:fsm|prep)-theme-->.*?<!--/(?:fsm|prep)-theme-->\n?", re.S)  # also finds blocks made before the rename
 
 for name, css in THEMES.items():
     path = EMBED / name
     html = MARK.sub("", path.read_text(encoding="utf-8"))
-    block = f"\n<!--fsm-theme-->\n{FONTS}\n<style id=\"fsm-theme\">{BASE}{css}</style>\n<!--/fsm-theme-->\n"
+    block = f"\n<!--prep-theme-->\n{FONTS}\n<style id=\"prep-theme\">{BASE}{css}</style>\n<!--/prep-theme-->\n"
     i = html.lower().rfind("</head>")
     if i < 0:
         raise SystemExit(f"no </head> in {name}")

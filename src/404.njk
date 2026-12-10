@@ -22,7 +22,7 @@ eleventyExcludeFromCollections: true
 <script>
   /* Old Google Sites paths (/projects/ai-language-hub, /home …) → the new flat pages */
   (function () {
-    var known = {{ site.pages | json | safe }}.map(function (p) { return p.file; }).filter(Boolean);
+    var known = [{% for p in site.pages %}{% if p.file %}"{{ p.file }}"{% if not loop.last %},{% endif %}{% endif %}{% endfor %}];
     var path = location.pathname.replace(/\/+$/, "");
     var last = path.split("/").pop() || "";
     var target = last === "home" ? "index.html" : last.replace(/\.html$/, "") + ".html";

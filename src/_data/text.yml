@@ -2,7 +2,8 @@
 # Everything below comes from the original Google Site unless marked "# new".
 
 about: >-
-  Prep AI is the Artificial Intelligence Unit of the English Preparatory Program at the university Vakıf University. We follow the latest developments in AI, test what works in our own
+  Prep AI is the Artificial Intelligence Unit of a university English Preparatory Program in
+  Istanbul. We follow the latest developments in AI, test what works in our own
   classrooms, and give teachers practical experience alongside the theory, so they can lead the
   change rather than react to it.
 
@@ -10,7 +11,8 @@ about: >-
 aboutHome:
   statement: We help teachers <em>lead</em> the change AI is bringing to the classroom.
   lead: >-
-    Prep AI is the Artificial Intelligence Unit of the English Preparatory Program at the university Vakıf University. We learn alongside our colleagues, test what works, and turn it into
+    Prep AI is the Artificial Intelligence Unit of a university English Preparatory Program in
+    Istanbul. We learn alongside our colleagues, test what works, and turn it into
     practical tools, training and guidelines, so every teacher can use AI with confidence, care and
     good judgement.
   pillars:
@@ -68,7 +70,7 @@ team:
     role: EdTech & AI Coordinator
     initials: AK
     bio: DELTA and CELTA qualified teacher trainer with 17+ years in ELT. Leads AI integration in teaching, assessment and administration, and trains IELTS teachers for IDP Education.
-    contact: https://prep.fsm.edu.tr/Ingilizce-Hazirlik-Programi-Akademik--Akademik-Kadro
+    contact: https://www.linkedin.com/in/ali-reza-shahin-kabiri-1327b1127/
   - name: Fatemeh Aziminia
     role: AI Trainer
     initials: FA
@@ -111,7 +113,7 @@ lessonPlans:
   intro: >-
     Ready-made, AI-built lesson plans for seven core skills, curated by Prep AI and kept in shared
     Google Drive folders.
-  note: Each category opens a curated Google Drive folder with AI-built lesson plans. The folders open for Prep AI members signed in with an fsm.edu.tr Google account.
+  note: Each category opens a curated Google Drive folder with AI-built lesson plans. The folders open for Prep AI members signed in with their university Google account.
   categories:
     - title: Reading
       icon: book
@@ -198,7 +200,7 @@ needsAnalysis:
   lead: >-
     A survey of our teachers' AI skills and needs. The results show where the team is today and where
     training and support will help most.
-  facts: [FSM only, Teachers, 2025–26]
+  facts: [Members only, Teachers, 2025–26]
   parts:
     - icon: clipboard
       title: The survey
@@ -258,7 +260,7 @@ videosMore:
 essentials:
   - title: FDY Handbook
     meta: 2025-2026 Academic Year
-    href: https://prep.fsm.edu.tr/Ingilizce-Hazirlik-Programi-Birimler--Edtech-and-AI-Departments
+    href: https://eltfuture.com/handbook.html
   - title: SL Books
     meta: Beyond the Boundaries
     href: https://slbookproject.sabanciuniv.edu/
@@ -269,7 +271,7 @@ essentials:
 event:
   kicker: EAQUALS Funded Event · June 2025
   title: Standardizing AI in Higher Education
-  subtitle: Towards Ethical, Effective and Consistent Implementation — presented by the university
+  subtitle: Towards Ethical, Effective and Consistent Implementation — presented by Prep AI
   site: https://sites.google.com/fsm.edu.tr/ememfo/home
   siteLabel: Explore The Full Event Website
   conferencesIntro: Proud to have presented at two consecutive EAQUALS Annual International Conferences.
@@ -340,13 +342,13 @@ event:
   links:
     - { title: Prep AI Education Hub, href: "https://sites.google.com/fsm.edu.tr/ememfo/home" }
     - { title: Eaquals 2026 Berlin, href: "https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/" }
-  footer: the university · English Preparatory Programme · Istanbul, Türkiye
+  footer: English Preparatory Programme · Istanbul, Türkiye
 
 card:
   name: Alireza Shahin Kabiriaslifar
   title: EdTech & AI Coordinator
-  org: the university
-  unit: English Preparatory Program
+  org: Prep AI – Artificial Intelligence Unit
+  unit: English Preparatory Program · Istanbul
   tags: [AI in Education, EdTech, DELTA, IELTS, COIL]
   email: akabiriaslifar@fsm.edu.tr
   linkedin: https://www.linkedin.com/in/ali-reza-shahin-kabiri-1327b1127/
@@ -360,8 +362,8 @@ profile:
   role: EdTech & AI Coordinator · University Lecturer · IELTS Teacher Trainer
   summary: >-
     English-language educator with over 17 years of teaching and teacher-training experience,
-    combining a university faculty role with AI and EdTech coordination at the university
-    Vakıf University. Cambridge DELTA (Modules 1 and 3) and CELTA qualified, IELTS-certified
+    combining a university faculty role with AI and EdTech coordination at a university in
+    Istanbul. Cambridge DELTA (Modules 1 and 3) and CELTA qualified, IELTS-certified
     trainer with IDP Education, and Speexx coach. His focus is the ethical, effective integration of
     generative AI into language education: classroom practice, assessment and administrative automation.
   stats:
@@ -378,14 +380,14 @@ profile:
     - { title: EdTech Tools, text: "Firebase, Claude Code, SaaS; founder of the LinguaLab platform" }
   experience:
     - role: EdTech & AI Coordinator
-      org: the university
+      org: University English Preparatory Program · Istanbul
       when: 2025 – present
       points:
         - Leads the integration of generative AI into English teaching, assessment and administration.
         - Designs AI-assisted lesson plans, materials and assessment workflows used by teaching staff.
         - Co-organised the June 2025 Eaquals-funded event "Standardizing AI in Higher Education" with MEF and Özyeğin universities.
     - role: Faculty Lecturer
-      org: the university
+      org: University in Istanbul
       when: 2022 – present
       points:
         - Teaches EAP and exam preparation (IELTS, TOEFL, PTE).
@@ -464,7 +466,7 @@ lingualab:
     - icon: pen
       title: Writing feedback
       text: Mark essays with comments on the text itself and a ready-made comment bank.
-  privacy: Each student sees only their own work. Teacher accounts are for FSM staff only.
+  privacy: Each student sees only their own work. Teacher accounts are for university staff only.
   story: >-
     LinguaLab began as a gap we needed to close: the programme needed language-practice software and had no
     developer to build it. So our EdTech & AI Coordinator, Alireza Shahin Kabiriaslifar, built it, using AI to
@@ -478,7 +480,7 @@ examtool:
   lead: >-
     Plans who does what on exam days. It assigns teachers to invigilation, marking and speaking exams
     from an Excel file, following the assignment rules, and gives back a finished Excel list.
-  facts: [FSM only, Excel in and out, English and Turkish]
+  facts: [Members only, Excel in and out, English and Turkish]
   duties:
     - icon: users
       title: Invigilation
@@ -514,7 +516,7 @@ feedbackShowcase:
   lead: >-
     Collects feedback from our prep students and turns it into a live dashboard for the programme: how
     satisfied students are, what they appreciate and what they would improve.
-  facts: [FSM only, Password-protected, Live from Google Sheets]
+  facts: [Members only, Password-protected, Live from Google Sheets]
   cardsKicker: What it shows
   cardsTitle: Student feedback at a glance
   cards:
@@ -554,7 +556,7 @@ eapShowcase:
   lead: >-
     Student feedback on the English courses of the Modern Languages Faculty, for EAP and ESP, with a teacher
     dashboard that turns every response into averages, charts and comments.
-  facts: [FSM only, EAP and ESP, English and Turkish]
+  facts: [Members only, EAP and ESP, English and Turkish]
   cardsKicker: What students rate
   cardsTitle: Four areas, rated from 1 to 5
   cards:
