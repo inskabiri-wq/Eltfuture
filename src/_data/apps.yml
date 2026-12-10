@@ -85,34 +85,36 @@ online-report-calculator.html:
       text: Works with Empower, Unlock, WEXT New and Gateway.
 
 lab-appointment-system.html:
+  shot: assets/img/apps/lab-appointment-system.webp
+  shotAlt: "The Lab Appointment Booking calendar: one week, day by day, with each time slot marked available or not available."
+  shotNote: ""
   eyebrow: Projects · Booking
   title: Lab Appointment System
   lead: >-
-    Teachers book the lab for their classes in a shared weekly calendar, so everyone can see which slots
-    are taken and which are free.
-  facts: [Private access, Weekly calendar, One shared schedule]
+    Teachers book the lab for their classes in a shared weekly calendar: every lesson slot is marked
+    available, booked or not available, and a free one is booked with a single click.
+  facts: [Private access, Weekly calendar, 45-minute lesson slots]
   cardsKicker: What it does
   cardsTitle: Booking the lab, simply
   cards:
     - icon: calendar
       title: Weekly view
-      text: Move week by week and see every booking at a glance.
+      text: One week at a time, day by day, with arrows to move between weeks and a Today button.
     - icon: clipboard
-      title: Book a slot
-      text: Choose a free time and reserve the lab for your class.
-    - icon: users
-      title: Shared with the team
-      text: Everyone works from the same up-to-date schedule.
+      title: Book in one click
+      text: Click an available (green) slot to book it for your class.
+    - icon: close
+      title: Cancel a booking
+      text: Plans changed? Cancel your booking and the slot is free again.
   howTitle: Three steps to a booking
-  howLead: Find the week, choose a time, book it.
+  howLead: Find the week, choose a slot, book it.
   steps:
     - title: Open the week
-      text: Go to the week you need.
-    - title: Choose a free time
-      text: Pick a slot that is still free.
+      text: Go to the week you need, or jump back to this week with Today.
+    - title: Choose a free slot
+      text: Green slots are available, booked and unavailable ones are marked.
     - title: Book it
-      text: Your class's booking goes into the shared schedule for everyone to see.
-
+      text: Your class's booking goes into the shared calendar for everyone to see.
 ai-roadmap.html: &roadmap
   shot: assets/img/apps/ai-roadmap.webp
   shotAlt: "The AI Roadmap dashboard: totals, task distribution, overall progress and weekly workload."
