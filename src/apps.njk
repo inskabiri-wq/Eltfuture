@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+permalink: "{{ fp.file }}"
+bodyClass: dark-top
+eleventyComputed:
+  title: "{{ fp.title }}"
+  description: "{{ fp.description }}"
+---
+{%- set sc = apps[fp.file] -%}
+{%- set scIcon = fp.icon -%}
+{%- set scAppUrl = fp.app -%}
+{% include "partials/showcase.njk" %}

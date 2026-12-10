@@ -1,8 +1,14 @@
-{#- A project shown as a presentation only: no link to the app. "Open the app" shows a "no permission" pop-up.
-    Set `sc` (the page's text block) and `scIcon` before including. Same layout as exam-assignment-tool.njk. -#}
+{#- A project page. Set `sc` (the page's text block) and `scIcon` before including; same layout as exam-assignment-tool.njk.
+    With `scAppUrl`: "Open the app" opens the real app in a new tab (the app asks for sign-in).
+    Without it: presentation only, and "Open the app" shows a "no permission" pop-up.
+    `sc.shot` / `sc.shotAlt`: optional picture of the app. -#}
 {% from "partials/icons.njk" import icon %}
 {%- macro openButton(cls) -%}
+  {%- if scAppUrl %}
+  <a class="btn {{ cls }} btn-lg" href="{{ scAppUrl }}" target="_blank" rel="noopener">{{ icon("lock", "ico ico-sm") }} Open the app {{ icon("external", "ico ico-sm") }}</a>
+  {%- else %}
   <button class="btn {{ cls }} btn-lg" type="button" data-dialog="no-access">{{ icon("lock", "ico ico-sm") }} Open the app</button>
+  {%- endif %}
 {%- endmacro %}
 <section class="page-hero has-crumbs">
   <div class="wrap">
@@ -14,9 +20,17 @@
       {{ openButton("btn-cyan") }}
       <a class="btn btn-ghost btn-lg" href="#how">How it works</a>
     </div>
+    {%- if scAppUrl %}<p class="app-note">Opens in a new tab · sign-in required</p>{% endif %}
     <div class="tags" style="margin-top:24px">{% for f in sc.facts %}<span class="tag tag-ink">{{ f }}</span>{% endfor %}</div>
   </div>
 </section>
+{%- if sc.shot %}
+<section class="section-tight app-shot-wrap">
+  <div class="wrap">
+    <figure class="app-shot"><img src="{{ sc.shot }}" alt="{{ sc.shotAlt }}" loading="lazy">{% if sc.shotNote %}<figcaption>{{ sc.shotNote }}</figcaption>{% endif %}</figure>
+  </div>
+</section>
+{%- endif %}
 
 <section class="section-tight">
   <div class="wrap">
@@ -53,6 +67,7 @@
 
 <section class="section">
   <div class="wrap">
+    {%- if sc.extras %}
     <div class="grid grid-2">
       {%- for k in sc.extras %}
       <div class="card skill">
@@ -62,7 +77,8 @@
       </div>
       {%- endfor %}
     </div>
-    <div class="notice mt-l">
+    {%- endif %}
+    <div class="notice{% if sc.extras %} mt-l{% endif %}">
       {{ icon("lock") }}
       <div><h3>Private access</h3><p>{{ sc.access }}</p></div>
     </div>
@@ -72,6 +88,7 @@
   </div>
 </section>
 
+{%- if not scAppUrl %}
 <dialog class="popup" id="no-access" aria-labelledby="no-access-title">
   <div class="gate-card">
     <div class="gate-ico">{{ icon("lock") }}</div>
@@ -80,3 +97,4 @@
     <div class="btn-row"><button class="btn btn-cyan" type="button" data-dialog-close>Close</button></div>
   </div>
 </dialog>
+{%- endif %}

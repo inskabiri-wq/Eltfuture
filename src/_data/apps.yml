@@ -1,0 +1,180 @@
+# Stand-alone pages for the member apps (built by src/apps.njk, one page per site.json entry with "standalone": true).
+# "Open the app" opens the real app in a new tab, where Google asks the visitor to sign in.
+# Add a picture of the app with `shot: assets/img/apps/<name>.webp` and `shotAlt: …`.
+
+result-analysis.html:
+  eyebrow: Projects · Results analysis
+  title: Result Analysis
+  lead: >-
+    An early-warning dashboard for the whole prep year. It brings every student's results from all four
+    modules into one place, so teachers and leaders see who is falling behind early and act on clear data.
+  facts: [Private access, About 1,700 students, Modules I–IV]
+  cardsKicker: What it answers
+  cardsTitle: Three simple questions
+  cards:
+    - icon: users
+      title: Who failed, and why?
+      text: Click a number and the students behind it appear.
+    - icon: user
+      title: One student's whole year
+      text: Click a name to see all four modules side by side.
+    - icon: target
+      title: Who needs help now?
+      text: A list, in order, of the students to speak to first, before the exam.
+  howTitle: From one workbook to clear decisions
+  howLead: All four modules in one file, one clear picture of the year.
+  steps:
+    - title: Upload the workbook
+      text: One Excel file with a sheet for each module, in the columns the team already uses.
+    - title: Stays on your computer
+      text: The file is read in your browser. Nothing is uploaded and no student data leaves the room.
+    - title: Explore
+      text: Every number can be clicked to show exactly which students are behind it.
+    - title: Act early
+      text: At-risk learners are flagged early, and leadership gets clear data for decisions.
+  extras:
+    - icon: loop
+      title: Next module, one step
+      text: Add the new sheet, upload the file, and the whole page updates.
+    - icon: shield
+      title: Nothing hidden
+      text: Disagree with a figure? Open it and check the names yourself.
+
+online-report-calculator.html:
+  shot: assets/img/apps/online-report-calculator.webp
+  shotAlt: The Online Report Calculator showing a class's results, charts and a student list.
+  shotNote: Shown with the calculator’s built-in sample of fictional students.
+  eyebrow: Projects · Grading
+  title: Online Report Calculator
+  lead: >-
+    Turns the online platforms' reports into final assignment scores for every class: upload the reports,
+    check the matches, and download the results.
+  facts: [Private access, Empower · Unlock · WEXT · Gateway, Files stay on your computer]
+  cardsKicker: What it does
+  cardsTitle: From platform reports to final scores
+  cards:
+    - icon: calc
+      title: Final scores
+      text: Calculates each student's final score, with the completion bonus and compensation points.
+    - icon: clipboard
+      title: Data checks
+      text: Flags duplicates, close name matches and missing reports, so you can match them by hand.
+    - icon: chart
+      title: Charts
+      text: The score distribution and a class-by-class comparison at a glance.
+  howTitle: Four steps, one download
+  howLead: Upload, check, review and export.
+  steps:
+    - title: Upload the reports
+      text: Add the reports exported from the online platforms.
+    - title: Check the data
+      text: Fix duplicates and confirm any student the calculator isn't sure about.
+    - title: Review the results
+      text: Search by name or student number and filter by class.
+    - title: Export
+      text: A detailed Excel file with names, anonymous PDFs, or one PDF per class in a single ZIP.
+  extras:
+    - icon: lock
+      title: Private by design
+      text: Files are read in your browser and never uploaded anywhere.
+    - icon: book
+      title: Four courses
+      text: Works with Empower, Unlock, WEXT New and Gateway.
+
+lab-appointment-system.html:
+  eyebrow: Projects · Booking
+  title: Lab Appointment System
+  lead: >-
+    Teachers book the lab for their classes in a shared weekly calendar, so everyone can see which slots
+    are taken and which are free.
+  facts: [Private access, Weekly calendar, One shared schedule]
+  cardsKicker: What it does
+  cardsTitle: Booking the lab, simply
+  cards:
+    - icon: calendar
+      title: Weekly view
+      text: Move week by week and see every booking at a glance.
+    - icon: clipboard
+      title: Book a slot
+      text: Choose a free time and reserve the lab for your class.
+    - icon: users
+      title: Shared with the team
+      text: Everyone works from the same up-to-date schedule.
+  howTitle: Three steps to a booking
+  howLead: Find the week, choose a time, book it.
+  steps:
+    - title: Open the week
+      text: Go to the week you need.
+    - title: Choose a free time
+      text: Pick a slot that is still free.
+    - title: Book it
+      text: Your class's booking goes into the shared schedule for everyone to see.
+
+ai-roadmap.html: &roadmap
+  eyebrow: Resources · Roadmap
+  title: AI Roadmap
+  lead: >-
+    The unit's AI teaching initiatives in one live view: what is planned, in progress, paused and done,
+    on a timeline, with the progress of each initiative.
+  facts: [Private access, 2025–2026, Live from a Google Sheet]
+  cardsKicker: What it shows
+  cardsTitle: Every initiative at a glance
+  cards:
+    - icon: route
+      title: Timeline
+      text: Each initiative on a timeline, from start to finish.
+    - icon: gauge
+      title: Progress
+      text: Progress statistics for the whole roadmap and for each initiative.
+    - icon: target
+      title: Status
+      text: Done, in progress or paused, each in its own colour.
+  howTitle: Plan once, everyone sees it
+  howLead: The roadmap reads its data from the unit's own sheet.
+  steps:
+    - title: The unit plans
+      text: Initiatives, owners and dates go into the roadmap sheet.
+    - title: The sheet is updated
+      text: As work moves on, the status and progress are updated in the sheet.
+    - title: The roadmap updates
+      text: The page reads the sheet, so it is always current.
+    - title: Everyone sees the same picture
+      text: Staff and leaders follow progress in one place.
+
+mdu-roadmap.html:
+  <<: *roadmap
+  title: MDU Roadmap
+  lead: >-
+    The MDU's initiatives for 2025–2026 in one live view: what is planned, in progress, paused and done,
+    with the progress of each initiative.
+
+cpd-roadmap.html:
+  <<: *roadmap
+  title: CPD Roadmap
+  lead: >-
+    The professional development (CPD) initiatives for 2025–2026 in one live view: what is planned, in
+    progress, paused and done, with the progress of each initiative.
+
+sasu-roadmap.html:
+  <<: *roadmap
+  title: SaSu Roadmap
+  lead: >-
+    The SaSu projects in one live view: a year-by-year roadmap table with filters, progress bars and
+    summary figures for the whole plan.
+  cards:
+    - icon: grid
+      title: Roadmap table
+      text: Every project in one table, year by year.
+    - icon: search
+      title: Filters
+      text: Narrow the table down to the projects you need.
+    - icon: gauge
+      title: Progress
+      text: Progress bars and summary figures for the whole plan.
+
+testing-roadmap.html:
+  <<: *roadmap
+  title: Testing Roadmap
+  lead: >-
+    The Testing Unit's initiatives for 2025–2026 in one live view: what is planned, in progress, paused and
+    done, with the progress of each initiative.
