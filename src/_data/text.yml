@@ -200,7 +200,7 @@ needsAnalysis:
   lead: >-
     A survey of our teachers' AI skills and needs. The results show where the team is today and where
     training and support will help most.
-  facts: [Members only, Teachers, 2025–26]
+  facts: [Private access, Teachers, 2025–26]
   parts:
     - icon: clipboard
       title: The survey
@@ -516,7 +516,7 @@ examtool:
   lead: >-
     Plans who does what on exam days. It assigns teachers to invigilation, marking and speaking exams
     from an Excel file, following the assignment rules, and gives back a finished Excel list.
-  facts: [Members only, Excel in and out, English and Turkish]
+  facts: [Private access, Excel in and out, English and Turkish]
   duties:
     - icon: users
       title: Invigilation
@@ -552,7 +552,7 @@ feedbackShowcase:
   lead: >-
     Collects feedback from our prep students and turns it into a live dashboard for the programme: how
     satisfied students are, what they appreciate and what they would improve.
-  facts: [Members only, Password-protected, Live from Google Sheets]
+  facts: [Private access, Password-protected, Live from Google Sheets]
   cardsKicker: What it shows
   cardsTitle: Student feedback at a glance
   cards:
@@ -592,7 +592,7 @@ eapShowcase:
   lead: >-
     Student feedback on the English courses of the Modern Languages Faculty, for EAP and ESP, with a teacher
     dashboard that turns every response into averages, charts and comments.
-  facts: [Members only, EAP and ESP, English and Turkish]
+  facts: [Private access, EAP and ESP, English and Turkish]
   cardsKicker: What students rate
   cardsTitle: Four areas, rated from 1 to 5
   cards:
