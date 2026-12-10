@@ -1,7 +1,7 @@
 {
   "name": "eltfuture",
   "private": true,
-  "description": "Prep AI Unit (Prep AI) website – Eleventy build for GitHub Pages",
+  "description": "Prep AI website – Eleventy build for GitHub Pages",
   "scripts": {
     "build": "eleventy",
     "start": "eleventy --serve"
