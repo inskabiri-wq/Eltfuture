@@ -41,7 +41,7 @@ THEMES = {
 }
 
 
-MARK = re.compile(r"\n?<!--prep-theme-->.*?<!--/prep-theme-->\n?", re.S)
+MARK = re.compile(r"\n?<!--(?:prep)-theme-->.*?<!--/(?:prep)-theme-->\n?", re.S)  # also finds blocks made before the rename
 
 for name, css in THEMES.items():
     path = EMBED / name
