@@ -268,7 +268,7 @@
     });
   });
 
-  /* ---------- university members-only gate + in-page full screen ---------- */
+  /* ---------- Members-only gate + in-page full screen ---------- */
   $$("[data-gate]").forEach((gate) => {
     const wrap = gate.closest(".frame-wrap");
     const frame = $("iframe", wrap);
