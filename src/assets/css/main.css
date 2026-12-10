@@ -1079,3 +1079,11 @@ main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !impor
 .app-shot figcaption { padding: 10px 16px; font-size: .82rem; color: var(--muted); border-top: 1px solid var(--line); }
 .ev-plenary-text { grid-template-columns: 1fr 1fr; }
 @media (max-width: 860px) { .ev-plenary-text { grid-template-columns: 1fr; } }
+
+/* ===== Privacy page ===== */
+.privacy h2 { margin: 40px 0 12px; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.privacy h2:first-child { margin-top: 0; }
+.privacy ul { padding-left: 1.2em; color: var(--muted); }
+.privacy li { margin: 8px 0; }
+.privacy a { color: var(--brand); }
+.footer-base a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

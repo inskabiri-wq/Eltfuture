@@ -1,0 +1,46 @@
+---
+layout: layouts/base.njk
+permalink: privacy.html
+title: Privacy
+description: "Privacy on the Prep AI website: no accounts, no forms, no cookies, no tracking. What is stored on your device and which outside services the pages use."
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("shield") }}</div>
+    <p class="eyebrow">Privacy</p>
+    <h1>Your privacy on this website</h1>
+    <p class="lead">This website does not collect personal data. There are no accounts, no forms, no cookies, no analytics and no tracking.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-narrow prose privacy">
+    <h2 class="h-section">What we collect</h2>
+    <p>Nothing. You can read every page without signing in or giving us any information.</p>
+
+    <h2 class="h-section">What is stored on your own device</h2>
+    <ul>
+      <li><b>Offline copy.</b> If your browser supports it, the site keeps a copy of the pages you have visited, so they open without an internet connection and the site can be installed as an app.</li>
+      <li><b>AI Language Hub favourites.</b> The prompts you mark as favourites are saved in your browser, so they are still there next time.</li>
+    </ul>
+    <p>This stays on your device. It is never sent to us and we cannot see it. You can clear it at any time in your browser's settings.</p>
+
+    <h2 class="h-section">Hosting</h2>
+    <p>The site is hosted on GitHub Pages. Like any web host, GitHub receives your IP address when your browser asks for a page and may keep technical logs for security. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</p>
+
+    <h2 class="h-section">Outside services</h2>
+    <ul>
+      <li><b>AI news</b> on the Home and News pages comes from a Google Apps Script service, so your browser contacts Google when these pages load. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</li>
+      <li><b>The 3D robot</b> on the home page loads only on large screens, from Spline (unpkg.com and spline.design). See <a href="https://spline.design/privacy" target="_blank" rel="noopener">Spline's privacy policy</a>.</li>
+      <li><b>Fonts</b> are served from this website itself, not from Google Fonts.</li>
+      <li><b>Share buttons</b> contact LinkedIn or WhatsApp only when you choose one.</li>
+      <li><b>Links to other websites</b>, such as LinkedIn, Google Drive folders, the members' apps, conference websites and LinguaLab, follow those websites' own privacy policies. The members' apps ask you to sign in with Google.</li>
+    </ul>
+
+    <h2 class="h-section">Questions</h2>
+    <p>Write to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
+    <p class="muted" style="font-size:.88rem">Last updated: December 2026.</p>
+  </div>
+</section>
