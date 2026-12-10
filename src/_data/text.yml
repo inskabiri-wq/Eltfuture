@@ -218,10 +218,10 @@ announcements:
   text: No announcements at this time. Check back soon for updates on upcoming events and important notices.
 
 eaqualsBadge:
-  label: "Eaquals accredited · next: Seville, March 2027"
-  title: Eaquals
-  text: Excellence in Language Education
-  href: https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/
+  label: "Conference presenters · next: Seville, March 2027"
+  title: Eaquals International Conference
+  text: Our talks at Eaquals in Malta 2025 and Berlin 2026, and next in Seville 2027.
+  href: events.html
 
 articles:
   - title: "EAQUALS 2024 Lisbon: Unlocking the Potential of AI in Language Education"
