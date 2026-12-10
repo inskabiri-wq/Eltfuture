@@ -2,7 +2,6 @@
 
 Run from the repo root:  python3 tools/theme-tools.py
 Safe to run again: it replaces the previous theme block (marked <!--prep-theme-->).
-The untouched originals are kept in original/embeds/.
 """
 import re
 from pathlib import Path
