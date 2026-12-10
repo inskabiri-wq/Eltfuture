@@ -40,12 +40,13 @@ bodyClass: dark-top
       <h3 class="h-section">Six themes</h3>
     </div>
     <div class="tags">{% for t in e.tracks %}<span class="tag">{{ loop.index }} · {{ t }}</span>{% endfor %}</div>
-    <div class="ev-plenary">
-      <figure><img src="assets/img/events/standardizing-ai-2025-plenary.webp" alt="Plenary speakers: Caroline Fell Kurban, Koray Tunç and Dr Hakan Tarhan." width="1200" height="848" loading="lazy"></figure>
+    <div class="ev-plenary ev-plenary-text">
       <div>
         <p class="eyebrow">Plenary speakers</p>
         <ul class="ev-speakers">{% for pl in e.plenaries %}<li><b>{{ pl.name }}</b><span>{{ pl.title }}</span></li>{% endfor %}</ul>
-        <p class="eyebrow" style="margin-top:28px">Committee reports</p>
+      </div>
+      <div>
+        <p class="eyebrow">Committee reports</p>
         <p>{{ e.reportsIntro }}</p>
         <ol class="ev-list">{% for r in e.reports %}<li>{{ r }}</li>{% endfor %}</ol>
       </div>
