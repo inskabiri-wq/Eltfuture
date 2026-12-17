@@ -1,14 +1,14 @@
-/* AI Daily News – reads the public News API of the "AI Daily News" Apps Script app
+/* AI Daily News – reads the site's own news list (news.json, newest first, updated every week)
    and renders it in the site design. Used on the home page ([data-news-feed]) and news.html ([data-news-app]). */
 (() => {
-  const API = document.querySelector("[data-news-api]")?.dataset.newsApi;
-  if (!API) return;
+  const SRC = document.querySelector("[data-news-src]")?.dataset.newsSrc;
+  if (!SRC) return;
   const CATS = {
-    all: { label: "All", icon: "🌐" },
-    "ai-tools": { label: "AI Tools", icon: "🛠️" },
-    research: { label: "Research", icon: "🔬" },
-    industry: { label: "Industry", icon: "💼" },
-    education: { label: "Education AI", icon: "🎓" },
+    all: { label: "All" },
+    "ai-tools": { label: "AI Tools" },
+    research: { label: "Research" },
+    industry: { label: "Industry" },
+    education: { label: "Education AI" },
   };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
@@ -18,30 +18,16 @@
     if (isNaN(d) || d.getFullYear() < 2000) return "";
     return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   };
-  const url = (cat) => API + (API.includes("?") ? "&" : "?") + "api=1&random=1" + (cat && cat !== "all" ? "&category=" + encodeURIComponent(cat) : "");
-  const fetchOne = async (cat) => {
-    const res = await fetch(url(cat), { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    return { item: data.item || null, total: data.total || 0 };
-  };
-  // Several distinct random items (the API returns one at a time)
-  const fetchMany = async (n, cat, exclude = []) => {
-    const seen = new Set(exclude);
-    const out = [];
-    let total = 0;
-    for (let round = 0; round < 3 && out.length < n; round++) {
-      const batch = await Promise.allSettled(Array.from({ length: n - out.length + 1 }, () => fetchOne(cat)));
-      for (const r of batch) {
-        if (r.status !== "fulfilled" || !r.value.item) continue;
-        total = r.value.total;
-        const key = r.value.item.title;
-        if (!seen.has(key) && out.length < n) { seen.add(key); out.push(r.value.item); }
-      }
-      if (total && total <= seen.size) break;
+  let ALL = null;
+  const load = async () => {
+    if (!ALL) {
+      const res = await fetch(SRC);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      ALL = await res.json();
     }
-    return { items: out, total };
+    return ALL;
   };
+  const inCat = (cat) => (ALL || []).filter((n) => cat === "all" || n.category === cat);
   const catTag = (c) => { const k = CATS[c] || CATS.all; return `<span class="tag tag-cyan">${esc(k.label)}</span>`; };
   const card = (n) => {
     const u = safeUrl(n.url), date = fmtDate(n.date_iso);
@@ -61,10 +47,11 @@
     const n = +el.dataset.newsFeed || 3;
     el.innerHTML = skeleton(n);
     try {
-      const { items, total } = await fetchMany(n, "all");
+      const all = await load();
+      const items = all.slice(0, n);
       el.innerHTML = items.length ? items.map(card).join("") : errorBox("No news right now – check back later.");
       const count = document.querySelector("[data-news-total]");
-      if (count && total) count.textContent = total;
+      if (count) count.textContent = all.length;
     } catch {
       el.innerHTML = errorBox("News could not be loaded. Open the News page to try again.");
     }
@@ -93,35 +80,43 @@
     setTimeout(() => (b.innerHTML = "Copy link"), 2000);
   }));
   const showFeatured = (n) => { featured.innerHTML = featuredHtml(n); bindCopy(featured); setPrev(); };
-  const loadRandom = async () => {
-    featured.innerHTML = `<div class="news-loading"><span class="spinner"></span> Finding something interesting…</div>`;
+  let page = 0;
+  const setCount = (list) => { if (countEl) countEl.textContent = `${list.length} article${list.length === 1 ? "" : "s"}${cat !== "all" ? " in " + CATS[cat].label : ""}`; };
+  const showLatest = async () => {
+    featured.innerHTML = `<div class="news-loading"><span class="spinner"></span> Loading the latest news…</div>`;
     try {
-      const { item, total } = await fetchOne(cat);
-      if (countEl && total) countEl.textContent = `${total} article${total === 1 ? "" : "s"}${cat !== "all" ? " in " + CATS[cat].label : ""}`;
-      if (!item) { featured.innerHTML = errorBox(cat !== "all" ? `No articles found in “${CATS[cat].label}”. Try another category!` : "No news items found. Check back later!"); return; }
-      history.push(item); showFeatured(item);
+      await load();
+      const list = inCat(cat); setCount(list);
+      if (!list.length) { featured.innerHTML = errorBox(cat !== "all" ? `No articles in “${CATS[cat].label}” yet. Try another category.` : "No news items yet. Check back soon."); grid.innerHTML = ""; return; }
+      history.length = 0; history.push(list[0]); showFeatured(list[0]);
+      page = 0; showGrid();
     } catch { featured.innerHTML = errorBox("Could not load news. Check your connection and try again."); }
   };
-  const loadGrid = async () => {
-    grid.innerHTML = skeleton(6);
-    try {
-      const { items } = await fetchMany(6, cat, history.map((h) => h.title));
-      grid.innerHTML = items.length ? items.map(card).join("") : "";
-    } catch { grid.innerHTML = ""; }
+  const loadRandom = () => {
+    const list = inCat(cat).filter((n) => n !== history[history.length - 1]);
+    if (!list.length) return;
+    const item = list[Math.floor(Math.random() * list.length)];
+    history.push(item); showFeatured(item);
+  };
+  const showGrid = () => {
+    const rest = inCat(cat).filter((n) => n !== history[0]);
+    if (!rest.length) { grid.innerHTML = ""; return; }
+    const pages = Math.ceil(rest.length / 6);
+    const p = page % pages;
+    grid.innerHTML = rest.slice(p * 6, p * 6 + 6).map(card).join("");
   };
   app.querySelectorAll("[data-news-cat]").forEach((b) => {
     b.setAttribute("aria-pressed", String(b.dataset.newsCat === cat));
     b.addEventListener("click", () => {
       cat = b.dataset.newsCat;
       app.querySelectorAll("[data-news-cat]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      history.length = 0;
       const q = new URL(location.href); if (cat === "all") q.searchParams.delete("category"); else q.searchParams.set("category", cat);
       window.history.replaceState(null, "", q);
-      loadRandom().then(loadGrid);
+      showLatest();
     });
   });
   app.querySelector("[data-news-random]")?.addEventListener("click", loadRandom);
-  app.querySelector("[data-news-more]")?.addEventListener("click", loadGrid);
+  app.querySelector("[data-news-more]")?.addEventListener("click", () => { page++; showGrid(); });
   prevBtn?.addEventListener("click", () => { if (history.length > 1) { history.pop(); showFeatured(history[history.length - 1]); } });
-  loadRandom().then(loadGrid);
+  showLatest();
 })();
