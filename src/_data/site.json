@@ -12,7 +12,7 @@
     "email": "akabiriaslifar@fsm.edu.tr"
   },
   "social": [
-    { "name": "LinkedIn – Alireza Shahin Kabiriaslifar", "href": "https://www.linkedin.com/in/ali-reza-shahin-kabiri-1327b1127/", "icon": "linkedin" }
+    { "name": "LinkedIn – Alireza Shahin Kabiriaslifar", "href": "https://www.linkedin.com/in/alireza-shahin-kabiri-1327b1127/", "icon": "linkedin" }
   ],
   "groups": [
     { "key": "home", "title": "Home", "file": "index.html" },
