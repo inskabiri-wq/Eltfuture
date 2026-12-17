@@ -1087,3 +1087,11 @@ main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !impor
 .privacy li { margin: 8px 0; }
 .privacy a { color: var(--brand); }
 .footer-base a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== Project / resource boxes: every box the same shape and height ===== */
+.dir { grid-auto-rows: 1fr; }
+.dir-item { height: 100%; }
+.dir-body { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.dir-item .dir-body h3 { display: block; margin: 2px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dir-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; min-height: 22px; align-items: center; }
+.dir-item .dir-body p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
