@@ -5,13 +5,13 @@ bodyClass: dark-top
 scripts: [news]
 ---
 {% from "partials/icons.njk" import icon %}
-<div data-news-api="{{ site.newsApi }}" hidden></div>
+<div data-news-src="news.json?v={{ buildId }}" hidden></div>
 <section class="page-hero has-crumbs">
   <div class="wrap">
     <div class="page-hero-icon">{{ icon("news") }}</div>
     <p class="eyebrow">AI Daily News</p>
     <h1>AI Daily News</h1>
-    <p class="lead">Curated AI updates for the Prep community.</p>
+    <p class="lead">Curated AI news for language teachers, updated every Monday.</p>
   </div>
 </section>
 

@@ -1,0 +1,674 @@
+[
+ {
+  "title": "AI tools for teachers linked to higher test scores",
+  "summary": "A study of 353 US school districts found that AI tools for teachers, costing under $4 per student a year, were followed by higher test scores, most of all in middle school math. A separate trial in Türkiye found no average gain.",
+  "url": "https://fortune.com/2026/12/17/ai-tools-teachers-test-scores-middle-school-math-study/",
+  "source": "Fortune",
+  "category": "research",
+  "date_iso": "2026-12-17"
+ },
+ {
+  "title": "OpenAI releases GPT-6.3 Astra",
+  "summary": "OpenAI's new flagship model for ChatGPT and Codex is its first that can take in sound and video directly. Paid users get three times the usage they had with GPT-6.2 Astra.",
+  "url": "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html",
+  "source": "CNBC",
+  "category": "industry",
+  "date_iso": "2026-12-11"
+ },
+ {
+  "title": "Massachusetts teachers call for a pause on student AI",
+  "summary": "The Massachusetts Teachers Association asked for a one-year statewide moratorium on AI platforms that students use directly, citing mental health, learning and the student–teacher relationship.",
+  "url": "https://boston.com/news/local-news/2026/12/08/mass-teachers-association-calls-for-ai-moratorium-in-schools",
+  "source": "Boston.com",
+  "category": "education",
+  "date_iso": "2026-12-08"
+ },
+ {
+  "title": "Schools can lock Copilot Chat to Study and Learn",
+  "summary": "A new Microsoft 365 admin setting keeps students in Study and Learn, a tutor-style mode, so they can't switch to general Copilot Chat. Teachers and staff keep the normal Copilot.",
+  "url": "https://techcommunity.microsoft.com/blog/educationblog/lock-copilot-chat-to-study-and-learn-for-students/4576011",
+  "source": "Microsoft Education Blog",
+  "category": "ai-tools",
+  "date_iso": "2026-12-08"
+ },
+ {
+  "title": "Google launches Gemini 4 Live Translate",
+  "summary": "Google's new speech-to-speech model translates conversations in more than 70 languages and roughly halves the wait before translation starts. It is rolling out in Google Translate, Google Meet and the Gemini API.",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+  "source": "Google",
+  "category": "ai-tools",
+  "date_iso": "2026-12-02"
+ },
+ {
+  "title": "China sets AI literacy standards for school students",
+  "summary": "China's Ministry of Education issued an AI literacy framework for primary and secondary students: 12 indicators in four areas (values, knowledge, skills and thinking). AI literacy will count in school quality assessments.",
+  "url": "https://www.globaltimes.cn/page/202611/1375330.shtml",
+  "source": "Global Times",
+  "category": "education",
+  "date_iso": "2026-11-30"
+ },
+ {
+  "title": "DeepL launches Aure v2 for live speech translation",
+  "summary": "DeepL's new voice model translates speech straight into speech, with half the delay of the first Aure. It works in six languages, including English, German, French and Spanish.",
+  "url": "https://www.unite.ai/deepl-launches-aure-v2-with-end-to-end-speech-translation/",
+  "source": "Unite.AI",
+  "category": "ai-tools",
+  "date_iso": "2026-11-26"
+ },
+ {
+  "title": "Gemini 3 Flash (Spain launch coverage)",
+  "summary": "Google releases Gemini 3 Flash: faster and more accessible model aimed at everyday tasks with better latency/cost tradeoffs.",
+  "url": "https://www.lasexta.com/tecnologia-tecnoxplora/internet/google-lanza-gemini-3-flash-version-mas-rapida-accesible-muy-potente_2025121869441110ea66eb7353177505.html",
+  "source": "LaSexta",
+  "category": "industry",
+  "date_iso": "2025-12-18"
+ },
+ {
+  "title": "Gemini 3 Flash (Spanish tech coverage)",
+  "summary": "Consumer tech coverage frames Gemini 3 Flash as a faster default that competes with ChatGPT for everyday reasoning.",
+  "url": "https://vandal.elespanol.com/random/google-estrena-gemini-3-flash-gratis-en-espana-la-ia-que-planta-cara-a-gpt-con-mas-velocidad-y-mejor-razonamiento/38928.html",
+  "source": "Vandal / El Español",
+  "category": "industry",
+  "date_iso": "2025-12-01"
+ },
+ {
+  "title": "NCERT develops AI textbooks for Grades 11–12",
+  "summary": "India’s NCERT forms a team to develop dedicated AI textbooks for senior secondary students; signals curriculum shift toward AI literacy.",
+  "url": "https://timesofindia.indiatimes.com/education/news/ncert-constitutes-dedicated-team-to-develop-artificial-intelligence-textbooks-for-classes-11-and-12-what-will-students-really-learn/articleshow/126115703.cms",
+  "source": "Times of India",
+  "category": "industry",
+  "date_iso": "2025-12-01"
+ },
+ {
+  "title": "Gemini replacing Google Assistant delayed to 2026 (The Verge)",
+  "summary": "Google delays full switch from Google Assistant to Gemini on Android into 2026; implications for classroom voice workflows and device management.",
+  "url": "https://www.theverge.com/news/848455/google-assistant-gemini-upgrade-2026",
+  "source": "The Verge",
+  "category": "industry",
+  "date_iso": "2025-12-01"
+ },
+ {
+  "title": "Gemini replacing Assistant delayed (TechRadar)",
+  "summary": "Transition to Gemini as default assistant pushed back; reflects complexity of assistant integrations across devices.",
+  "url": "https://www.techradar.com/phones/android/the-switch-from-google-assistant-to-gemini-on-android-devices-has-been-pushed-back-to-next-year",
+  "source": "TechRadar",
+  "category": "industry",
+  "date_iso": "2025-12-01"
+ },
+ {
+  "title": "Anthropic open-sources Agent Skills standard",
+  "summary": "Anthropic announces open standard for reusable 'Agent Skills' modules; could speed up building safe classroom agents with consistent behaviors.",
+  "url": "https://www.techradar.com/pro/anthropic-takes-the-fight-to-openai-with-enterprise-ai-tools-and-theyre-going-open-source-too",
+  "source": "TechRadar",
+  "category": "industry",
+  "date_iso": "2025-12-01"
+ },
+ {
+  "title": "OpenAI warns AI browsers may never be fully secure (TOI)",
+  "summary": "Report echoes OpenAI’s stance: prompt injection is persistent risk for web-browsing agents; suggests stronger safeguards and user caution.",
+  "url": "https://timesofindia.indiatimes.com/technology/tech-news/openai-warns-ai-browsers-may-never-be-fully-secure-says-prompt-injection-may-never-be-solved/articleshow/126138136.cms",
+  "source": "Times of India",
+  "category": "industry",
+  "date_iso": "2025-12-01"
+ },
+ {
+  "title": "Gemini 3 Flash (Hindi coverage)",
+  "summary": "Report highlights Gemini 3 Flash’s speed, multimodal ability and suitability for real-time apps and agent workflows.",
+  "url": "https://navbharattimes.indiatimes.com/tech/ai-news/google-launches-fastest-ai-model-ever-low-cost-high-performance-superfast-reasoning-capability-gemini-3-flash/articleshow/126116666.cms",
+  "source": "Navbharat Times",
+  "category": "industry",
+  "date_iso": "2025-12-01"
+ },
+ {
+  "title": "OpenAI: Prompt injection may never be fully solved (ITPro)",
+  "summary": "OpenAI warns AI browser agents remain vulnerable to prompt injection; relevant for teaching safe tool-use and security awareness.",
+  "url": "https://www.itpro.com/technology/artificial-intelligence/openai-chatgpt-atlas-ai-browser-prompt-injection-attack-risk",
+  "source": "ITPro",
+  "category": "industry",
+  "date_iso": "2025-12-01"
+ },
+ {
+  "title": "Italy Comprehensive New AI Law (Orrick)",
+  "summary": "Explains Italian AI law sector rules (incl. data use in health/research) and how it interacts with EU AI Act requirements.",
+  "url": "https://www.orrick.com/en/Insights/2025/10/Italy-Comprehensive-New-AI-Law",
+  "source": "Orrick",
+  "category": "industry",
+  "date_iso": "2025-10-01"
+ },
+ {
+  "title": "Italy AI law overview (Norton Rose Fulbright)",
+  "summary": "Practical summary of Law 132/2025: new offences for deepfakes, aggravating circumstance for AI-assisted crimes, and sector obligations.",
+  "url": "https://www.nortonrosefulbright.com/en/knowledge/publications/9bfedfea/italy-enacts-law-no-132-2025-on-artificial-intelligence-sector-rules-and-next-steps",
+  "source": "Norton Rose Fulbright",
+  "category": "industry",
+  "date_iso": "2025-10-01"
+ },
+ {
+  "title": "Italy enacts comprehensive AI law (Council of Europe IRIS)",
+  "summary": "Italy’s Law 132/2025 supports AI Act application; includes criminalization of deepfake dissemination and human authorship rules for copyright.",
+  "url": "https://merlin.obs.coe.int/download/10424/pdf",
+  "source": "Council of Europe / IRIS",
+  "category": "education",
+  "date_iso": "2025-09-23"
+ },
+ {
+  "title": "Italy AI law targets deepfakes (PetaPixel)",
+  "summary": "Popular press overview: Italy’s law introduces penalties and safeguards against deepfake misuse; relevant for digital trust discussions.",
+  "url": "https://petapixel.com/2025/09/19/italy-passes-groundbreaking-ai-law-targeting-criminals-who-make-deepfakes/",
+  "source": "PetaPixel",
+  "category": "industry",
+  "date_iso": "2025-09-19"
+ },
+ {
+  "title": "Study: Can we trust academic AI detectors?",
+  "summary": "Open-access study evaluates AI-output detectors’ accuracy and limitations; warns about ethics and false positives in high-stakes settings.",
+  "url": "https://link.springer.com/article/10.1007/s00701-025-06622-4",
+  "source": "Acta Neurochirurgica (Springer)",
+  "category": "research",
+  "date_iso": "2025-08-07"
+ },
+ {
+  "title": "Creators groups condemn AI Act implementation choices",
+  "summary": "Creators organizations criticize AI Act implementation (copyright/transparency) and demand stronger protections against training-data exploitation.",
+  "url": "https://www.lemonde.fr/en/economy/article/2025/08/02/ai-act-38-global-creators-organizations-condemn-betrayal-of-europe-s-stated-goals_6744006_19.html",
+  "source": "Le Monde",
+  "category": "industry",
+  "date_iso": "2025-08-02"
+ },
+ {
+  "title": "Skadden: GPAI obligations and guidance",
+  "summary": "Summarizes Commission guidance, FAQ and Code approval; highlights timelines and enforcement phases affecting AI services used in education.",
+  "url": "https://www.skadden.com/insights/publications/2025/08/eus-general-purpose-ai-obligations",
+  "source": "Skadden",
+  "category": "industry",
+  "date_iso": "2025-08-01"
+ },
+ {
+  "title": "India launches SOAR (Skilling for AI Readiness)",
+  "summary": "Government initiative aims to build AI awareness and foundational skills among schoolchildren and boost teacher AI literacy.",
+  "url": "https://economictimes.indiatimes.com/news/india/govt-launches-skilling-for-ai-readiness-for-awareness-and-skills-among-schoolchildren/articleshow/122843346.cms",
+  "source": "Economic Times",
+  "category": "industry",
+  "date_iso": "2025-07-22"
+ },
+ {
+  "title": "AP: EU unveils voluntary AI Code of Practice",
+  "summary": "Explainer on EU’s voluntary Code for general-purpose AI; details focus areas and phased rollout of the AI Act.",
+  "url": "https://apnews.com/article/a3df6a1a8789eea7fcd17bffc750e291",
+  "source": "AP News",
+  "category": "industry",
+  "date_iso": "2025-07-10"
+ },
+ {
+  "title": "EU GPAI Code of Practice (official policy page)",
+  "summary": "EU publishes voluntary General-Purpose AI Code of Practice to help providers comply with AI Act—focus on transparency, copyright, safety/security.",
+  "url": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
+  "source": "European Commission",
+  "category": "education",
+  "date_iso": "2025-07-10"
+ },
+ {
+  "title": "Reuters: EU Code of Practice delays & industry pressure",
+  "summary": "EU signals code timing may slip; companies and governments push for clarity/delays—important context for institutional planning.",
+  "url": "https://www.reuters.com/business/media-telecom/code-practice-help-companies-with-ai-rules-may-come-end-2025-eu-says-2025-07-03/",
+  "source": "Reuters",
+  "category": "industry",
+  "date_iso": "2025-07-03"
+ },
+ {
+  "title": "Law firm summary: EU releases final GPAI Code",
+  "summary": "Explains Code structure (transparency, copyright, safety/security) and timing of obligations under the AI Act.",
+  "url": "https://www.wsgr.com/en/insights/eu-releases-final-code-of-practice-for-general-purpose-ai-models.html",
+  "source": "Wilson Sonsini (WSGR)",
+  "category": "industry",
+  "date_iso": "2025-07-01"
+ },
+ {
+  "title": "Meta refuses to sign EU voluntary AI code",
+  "summary": "Meta declines to sign the EU code, citing legal uncertainty; illustrates ongoing tension between regulation and model providers.",
+  "url": "https://www.theverge.com/news/710576/meta-eu-ai-act-code-of-practice-agreement",
+  "source": "The Verge",
+  "category": "industry",
+  "date_iso": "2025-07-01"
+ },
+ {
+  "title": "DLA Piper: EU GPAI Code published",
+  "summary": "Legal overview of Code measures and documentation expectations; relevant for vendors selling AI tools to schools/universities.",
+  "url": "https://www.dlapiper.com/en-us/insights/publications/2025/07/european-union-published-code-of-practice",
+  "source": "DLA Piper",
+  "category": "industry",
+  "date_iso": "2025-07-01"
+ },
+ {
+  "title": "EU Press Release: GPAI Code of Practice",
+  "summary": "Press note explains the Code of Practice and when GPAI rules apply under the AI Act; useful for institutional compliance planning.",
+  "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_25_1787/IP_25_1787_EN.pdf",
+  "source": "European Commission (Presscorner)",
+  "category": "education",
+  "date_iso": "2025-07-01"
+ },
+ {
+  "title": "Introducing Claude 4 (Opus 4 & Sonnet 4)",
+  "summary": "Anthropic launches Claude Opus 4 and Sonnet 4 focused on coding, advanced reasoning and agent workflows—useful for curriculum content and coding classes.",
+  "url": "https://www.anthropic.com/news/claude-4",
+  "source": "Anthropic",
+  "category": "ai-tools",
+  "date_iso": "2025-05-22"
+ },
+ {
+  "title": "EU EACEA: AILit Framework launch event",
+  "summary": "EU education community launches draft AILit framework and classroom use cases; supports structured AI literacy progression.",
+  "url": "https://ec.europa.eu/newsroom/eacea_oep/items/884834/",
+  "source": "European Commission (EACEA)",
+  "category": "education",
+  "date_iso": "2025-05-22"
+ },
+ {
+  "title": "TechCrunch: o3 and o4-mini Launch",
+  "summary": "News coverage on OpenAI’s o3 and o4‑mini—positioned as reasoning-first models that pause and work through problems before responding.",
+  "url": "https://techcrunch.com/2025/04/16/openai-launches-a-pair-of-ai-reasoning-models-o3-and-o4-mini/",
+  "source": "TechCrunch",
+  "category": "industry",
+  "date_iso": "2025-04-16"
+ },
+ {
+  "title": "GPT-4.1 Model Series in the API",
+  "summary": "GPT‑4.1, 4.1‑mini and 4.1‑nano launched for developers; focus on coding, instruction-following and long context for reliable drafting and analysis.",
+  "url": "https://openai.com/index/gpt-4-1/",
+  "source": "OpenAI",
+  "category": "ai-tools",
+  "date_iso": "2025-04-14"
+ },
+ {
+  "title": "OpenAI o3 & o4-mini Reasoning Models",
+  "summary": "o‑series models trained to 'think longer' before answering; intended for hard reasoning, math and coding; better for complex student support with oversight.",
+  "url": "https://openai.com/index/introducing-o3-and-o4-mini/",
+  "source": "OpenAI",
+  "category": "ai-tools",
+  "date_iso": "2025-04-01"
+ },
+ {
+  "title": "AZoAI: Deepfake Democracy—AI threatens 2025 elections",
+  "summary": "Explainer argues AI misinformation and deepfakes threaten election integrity; stresses frameworks for disclosure and verification.",
+  "url": "https://www.azoai.com/news/20250203/Deepfake-Democracy-AI-Threatens-2025-Elections-Worldwide.aspx",
+  "source": "AZoAI",
+  "category": "industry",
+  "date_iso": "2025-02-03"
+ },
+ {
+  "title": "OpenAI Deep Research (Agent Reports)",
+  "summary": "Deep Research generates sourced, multi-step reports; July 2025 update adds visual browser in agent mode—useful for student research but needs fact-checking.",
+  "url": "https://openai.com/index/introducing-deep-research/",
+  "source": "OpenAI",
+  "category": "ai-tools",
+  "date_iso": "2025-02-02"
+ },
+ {
+  "title": "AILit Framework (AI literacy for schools)",
+  "summary": "AI Literacy Framework for primary/secondary education with scenarios for teachers across engaging with, creating with, managing and designing AI.",
+  "url": "https://ailiteracyframework.org/",
+  "source": "AILit Framework",
+  "category": "education",
+  "date_iso": "2025-01-01"
+ },
+ {
+  "title": "EU AI Act key dates (implementation timeline page)",
+  "summary": "Public timeline lists AI Act key dates and responsibilities; good quick reference for compliance planning.",
+  "url": "https://artificialintelligenceact.eu/implementation-timeline/",
+  "source": "AI Act resource (Future of Life Institute project)",
+  "category": "industry",
+  "date_iso": "2024-08-01"
+ },
+ {
+  "title": "GPT-4o Launch (multimodal model)",
+  "summary": "OpenAI releases GPT‑4o: faster multimodal (text+vision+audio) model and cost improvements for real-time tutoring, translation and classroom use cases.",
+  "url": "https://openai.com/index/hello-gpt-4o/",
+  "source": "OpenAI",
+  "category": "ai-tools",
+  "date_iso": "2024-05-13"
+ },
+ {
+  "title": "Brennan Center: Regulating deepfakes in elections",
+  "summary": "Research report outlines policy options for synthetic media regulation in elections; helps teach digital citizenship and information literacy.",
+  "url": "https://www.brennancenter.org/our-work/research-reports/regulating-ai-deepfakes-and-synthetic-media-political-arena",
+  "source": "Brennan Center for Justice",
+  "category": "industry",
+  "date_iso": "2023-2025 "
+ },
+ {
+  "title": "GPT-4.1 on Azure AI Foundry",
+  "summary": "Azure OpenAI adds GPT‑4.1 family, enabling institutions to deploy newer models with enterprise controls and compliance.",
+  "url": "https://azure.microsoft.com/en-us/blog/announcing-the-gpt-4-1-model-series-for-azure-ai-foundry-developers/",
+  "source": "Microsoft Azure Blog",
+  "category": "ai-tools",
+  "date_iso": ""
+ },
+ {
+  "title": "Study: University AI policy guidelines analysis (Sweden)",
+  "summary": "Document analysis of Swedish university AI policies identifies common themes and gaps (privacy, integrity, pedagogy) for higher ed governance.",
+  "url": "https://uu.diva-portal.org/smash/get/diva2%3A1990930/FULLTEXT01.pdf",
+  "source": "Uppsala University (DiVA)",
+  "category": "research",
+  "date_iso": ""
+ },
+ {
+  "title": "Systematic review: GenAI & academic integrity (MDPI)",
+  "summary": "Systematic review summarizes GenAI’s impact on authorship, plagiarism detection and assessment fairness in higher education.",
+  "url": "https://www.mdpi.com/2078-2489/16/4/296",
+  "source": "Information (MDPI)",
+  "category": "research",
+  "date_iso": ""
+ },
+ {
+  "title": "Systematic review: Reassessing academic integrity in age of AI",
+  "summary": "Review synthesizes evidence on AI’s impact on integrity, including detection, student behavior and policy responses.",
+  "url": "https://www.sciencedirect.com/science/article/pii/S2590291125000269",
+  "source": "Internet Interventions / ScienceDirect",
+  "category": "research",
+  "date_iso": ""
+ },
+ {
+  "title": "ScienceDirect: Generative AI in higher education (global perspective)",
+  "summary": "Global perspective on GAI in higher ed: trends in policy, authentic assessment design, and training to build AI literacy and equity.",
+  "url": "https://www.sciencedirect.com/science/article/pii/S2666920X24001516",
+  "source": "Computers & Education: Artificial Intelligence",
+  "category": "research",
+  "date_iso": ""
+ },
+ {
+  "title": "Turnitin AI detector evaluation (false positives concern)",
+  "summary": "Paper evaluates a detector used with Turnitin amid false-positive concerns; discusses reliability issues and risks of mislabeling students.",
+  "url": "https://revistaaloma.blanquerna.edu/index.php/aloma/article/download/831/200200389",
+  "source": "Aloma (journal PDF)",
+  "category": "research",
+  "date_iso": ""
+ },
+ {
+  "title": "Explainable AI (XAI)",
+  "summary": "XAI increases transparency vs black-box decisions. In education: builds trust in scoring/feedback, helps explain grades, and surfaces bias. Can be simulated by prompting for reasoning steps.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "Zero-Shot vs Few-Shot Learning",
+  "summary": "Zero-shot = no examples (less reliable); few-shot = uses examples (more consistent). In education, few-shot improves alignment for grading/feedback tasks.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "Anthropic Principle of AI Alignment",
+  "summary": "AI behavior reflects values in data/training. Risks cultural bias and unfair outputs. Needs inclusive datasets and critical AI literacy.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "Generative AI vs. Predictive AI",
+  "summary": "Predictive AI forecasts outcomes; generative AI creates content. Education: clarify tool roles (e.g., ChatGPT generative; some scoring tools predictive).",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "AI Ethics Principles (EU AI Act 2024)",
+  "summary": "Themes: transparency, fairness, accountability, human oversight; risk-based regulation affects education tools, especially high-risk student-facing systems.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "AI in Assessment (Formative vs. Summative)",
+  "summary": "AI is more appropriate for low-stakes formative feedback than high-stakes summative grading, where fairness/validity and integrity risks are higher.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "Academic Integrity & AI (Cheating & Plagiarism)",
+  "summary": "AI misuse includes ghostwriting, exams, essays. Stats noted: 43% use AI for coursework; 22% knowingly cheat. Example: 2024 Turkish exam fraud using hidden camera + ChatGPT. Insight: cheating methods evolve and are harder to detect.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "Novelty Effect",
+  "summary": "New tools can cause temporary engagement gains that fade. Important to separate short-term excitement from real learning improvements.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "Teaching with GenAI Report (Avallain & Oriel Square, 2025)",
+  "summary": "Themes: Time-saving, creativity, output quality, and responsible use. Findings: AI reduces teacher workload but oversight is needed; creative uses include lesson planning/content generation/student engagement; output quality varies (good drafts, not final); ethics: privacy, bias, misuse need frameworks.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "AI Hallmarks of Effective Prompts",
+  "summary": "Good prompts: clear role, specific task, context, constraints. Example: 'As an IELTS examiner, summarize in 100 words focusing on coherence/cohesion'.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "AI Solutionism",
+  "summary": "Over-reliance on AI as a universal fix can ignore ethics, inequality, and human judgement. Examples include biased hiring tools and privacy-invading surveillance/proctoring. Calls for human-centred approaches.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "Videos to Watch for AI",
+  "summary": "Curated video links (e.g., playlists) as supplementary AI learning resources.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "AI Literacy",
+  "summary": "Understanding how AI works, its limits and risks; skills include distinguishing facts from AI text and discussing bias/hallucinations/over-reliance in class.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "Turing Test (1950 → 2025)",
+  "summary": "Turing Test: machine judged human-like in text chat. 2025 milestone claims raise concerns for identity, social engineering and digital trust.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "Trinity College Dublin GenAI essay guidelines",
+  "summary": "University allows GenAI use if credited; uncredited AI-generated content counts as plagiarism—shows shift from bans to transparency rules.",
+  "url": "https://www.thesun.ie/tech/14735157/trinity-college-dublin-ai-gen-ai-essay-guidelines-tech/",
+  "source": "The Sun (Ireland)",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "State of Deepfake Legislation 2025 (Ballotpedia report)",
+  "summary": "Mid-year report tracks trends and bill topics on deepfakes (2019–2025); useful for civic education and media literacy modules.",
+  "url": "https://ballotpedia.s3.amazonaws.com/images/3/3b/State_of_Deepfake_Legislation_2025_Annual_Report.pdf",
+  "source": "Ballotpedia",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "Human-in-the-Loop (HITL)",
+  "summary": "Combines AI efficiency with human judgment. In education: teachers review AI feedback before giving it to students to reduce errors and ensure accountability.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "RICCE Framework for Prompting",
+  "summary": "R=Role, I=Input, C=Context, C=Constraints, E=Examples/Evaluation. Structure improves prompt clarity and output quality (e.g., IELTS examiner feedback prompts).",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "UK Government: Generative AI in education guidance",
+  "summary": "UK guidance: pupils should use GenAI only with safeguards (supervision, filtering/monitoring); emphasizes privacy and safe deployment.",
+  "url": "https://www.gov.uk/government/publications/generative-artificial-intelligence-in-education/generative-artificial-intelligence-ai-in-education",
+  "source": "GOV.UK",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "R Street: 2025 deepfake election legislation update",
+  "summary": "Policy commentary summarizing wave of state proposals targeting deceptive AI in elections; includes lessons for policy design.",
+  "url": "https://www.rstreet.org/commentary/update-on-2025-state-legislation-to-regulate-election-deepfakes/",
+  "source": "R Street Institute",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "Gamification with AI",
+  "summary": "AI can personalize rewards/levels/challenges (e.g., language apps). Boosts engagement but can overemphasize extrinsic rewards; balance with deep learning.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "AI Detectors Are NOT Reliable",
+  "summary": "High false positives can wrongly flag students. Detectors are vulnerable to paraphrasing/sampling tricks and degrade outside training data. Not suitable for high-stakes enforcement.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "Bias in AI Training Data",
+  "summary": "Internet training data can encode stereotypes (gender, race, class). Education risk: reinforces unfair assumptions. Mitigation: curated data, debiasing, critical literacy.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "Hallucinations in AI",
+  "summary": "AI can generate confident falsehoods (fabricated facts/citations). Risks misinformation in education. Mitigation: verification + human oversight.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "Manifesto for Teaching & Learning in the Time of GenAI (2024)",
+  "summary": "47-author manifesto: benefits include time-saving, personalization, creativity, inclusion; risks include digital divide, bias, integrity issues, misinformation and loss of empathy. Advocates evidence-based, ethical adoption.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "Bloomberg Law: Deepfake election laws spread",
+  "summary": "Analysis of state deepfake election laws and court challenges; highlights free-speech tensions and enforcement complexity.",
+  "url": "https://news.bloomberglaw.com/bloomberg-law-analysis/analysis-deepfake-election-laws-spread-amid-court-challenges-12",
+  "source": "Bloomberg Law",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "ELIZA (1960s Chatbot)",
+  "summary": "Early chatbot using pattern matching for psychotherapy-style dialogue. Sparked 'ELIZA effect' where users over-trust it. Weizenbaum warned against using AI in empathy-heavy roles like therapy/education.",
+  "url": "",
+  "source": "",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "VentureBeat: Deep Research Expanded to Plus/Team",
+  "summary": "Expansion widens access to agent-style research tools, increasing need for AI literacy and citation habits in classrooms.",
+  "url": "https://venturebeat.com/ai/openai-expands-deep-research-access-to-plus-users-heating-up-ai-agent-wars-with-deepseek-and-claude/",
+  "source": "VentureBeat",
+  "category": "industry",
+  "date_iso": ""
+ },
+ {
+  "title": "European Schools: Framework for educational use of GenAI",
+  "summary": "Policy framework guiding GenAI use in schools; highlights rapid adoption, cognitive impacts and need for clear boundaries.",
+  "url": "https://www.eursc.eu/BasicTexts/2025-01-D-65-en-2.pdf",
+  "source": "European Schools",
+  "category": "education",
+  "date_iso": ""
+ },
+ {
+  "title": "EU Guidelines for GPAI providers",
+  "summary": "Commission guidance clarifies scope of obligations for general-purpose AI model providers—supports procurement and risk management in education.",
+  "url": "https://digital-strategy.ec.europa.eu/en/policies/guidelines-gpai-providers",
+  "source": "European Commission",
+  "category": "education",
+  "date_iso": ""
+ },
+ {
+  "title": "OECD Education Today: AI literacy framework",
+  "summary": "Article introduces a measurable AI literacy framework for youth, linking AI understanding to privacy and digital citizenship.",
+  "url": "https://oecdedutoday.com/new-ai-literacy-framework-to-equip-youth-in-an-age-of-ai/",
+  "source": "OECD Education Today",
+  "category": "education",
+  "date_iso": ""
+ },
+ {
+  "title": "UNESCO Guidance for GenAI in education & research (PDF)",
+  "summary": "Guidance stresses validating GenAI for ethical/pedagogical appropriateness; calls for long-term reflection on assessment and learning impacts.",
+  "url": "https://unesco.org.uk/site/assets/files/10375/guidance_for_generative_ai_in_education_and_research.pdf",
+  "source": "UNESCO",
+  "category": "education",
+  "date_iso": ""
+ },
+ {
+  "title": "UNESCO: AI competency framework for students",
+  "summary": "Framework helps integrate AI learning objectives into school curricula; focuses on responsible, creative and critical AI citizenship.",
+  "url": "https://www.unesco.org/en/articles/ai-competency-framework-students",
+  "source": "UNESCO",
+  "category": "education",
+  "date_iso": ""
+ },
+ {
+  "title": "EU AI Act implementation timeline (EPRS factsheet)",
+  "summary": "At-a-glance timeline of AI Act phases; helps schools/universities map compliance milestones and upcoming standards.",
+  "url": "https://www.europarl.europa.eu/RegData/etudes/ATAG/2025/772906/EPRS_ATA%282025%29772906_EN.pdf",
+  "source": "European Parliament (EPRS)",
+  "category": "education",
+  "date_iso": ""
+ },
+ {
+  "title": "UNESCO AI competency framework for teachers (PDF)",
+  "summary": "PDF outlines teacher competencies for the teacher–AI–student dynamic, including ethics, pedagogy and responsible classroom practice.",
+  "url": "https://unesco-asp.dk/wp-content/uploads/2025/02/AI-Competency-framework-for-teachers_UNESCO_2024.pdf",
+  "source": "UNESCO (PDF mirror)",
+  "category": "education",
+  "date_iso": ""
+ },
+ {
+  "title": "UNESCO: What to know about AI competency frameworks",
+  "summary": "UNESCO launches competency frameworks for teachers and students to support responsible AI use and curriculum alignment.",
+  "url": "https://www.unesco.org/en/articles/what-you-need-know-about-unescos-new-ai-competency-frameworks-students-and-teachers",
+  "source": "UNESCO",
+  "category": "education",
+  "date_iso": ""
+ }
+]
