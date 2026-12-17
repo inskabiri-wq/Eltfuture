@@ -2,7 +2,7 @@
 <header class="site-header" data-header>
   <div class="wrap header-row">
     <a class="brand" href="./" aria-label="{{ site.fullName }} – home">
-      <img src="assets/img/logo.webp" alt="" width="40" height="40">
+      <img src="assets/img/logo.webp?v=3" alt="" width="40" height="40">
       <span class="brand-word">Prep<b>AI</b></span>
     </a>
     {%- set isApp = current and current.kind in ["tool", "app"] %}
@@ -47,7 +47,7 @@
 {%- set tabIcons = { home: "home", projects: "grid", resources: "folder", updates: "bell", about: "users" } %}
 <div class="mobile-menu" id="mobile-menu" hidden>
   <div class="mm-top">
-    <a class="brand" href="./"><img src="assets/img/logo.webp" alt="" width="34" height="34"><span class="brand-word">Prep<b>AI</b></span></a>
+    <a class="brand" href="./"><img src="assets/img/logo.webp?v=3" alt="" width="34" height="34"><span class="brand-word">Prep<b>AI</b></span></a>
     <button class="btn-icon" data-menu-close aria-label="Close menu">{{ icon("close") }}</button>
   </div>
   <div class="mm-body">

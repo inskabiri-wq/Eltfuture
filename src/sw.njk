@@ -10,7 +10,7 @@ const FONTS = "fonts-v1";
 const PRECACHE = [
   "./", "offline.html", "manifest.webmanifest", "search-index.json",
   "assets/css/main.css?v={{ buildId }}", "assets/js/site.js?v={{ buildId }}", "assets/fonts/fonts.css?v={{ buildId }}",
-  "assets/img/logo.webp", "assets/icons/icon-192.png?v=2", "favicon.ico?v=2",
+  "assets/img/logo.webp?v=3", "assets/icons/icon-192.png?v=3", "favicon.ico?v=3",
   {%- for p in site.pages %}{% if p.file and p.file != "index.html" %}
   "{{ p.file }}",{% endif %}{% if p.embed %}
   "{{ p.embed }}",{% endif %}{% endfor %}
