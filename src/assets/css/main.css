@@ -1128,3 +1128,10 @@ main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !impor
 .cf-status { margin: 0; padding: 12px 14px; border-radius: var(--r-sm); font-size: var(--fs-sm); }
 .cf-status.is-ok { background: rgba(0, 180, 216, .12); color: #CFF3FB; }
 .cf-status.is-error { background: rgba(230, 90, 90, .15); color: #FFD9D9; }
+
+/* ---------- Real photos (served from this site; risky details removed before upload) ---------- */
+.hero-photo { margin: 0; }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-lg); box-shadow: var(--shadow-lg); }
+.wide-photo { margin: 0 0 clamp(28px, 4vw, 48px); }
+.wide-photo img { display: block; width: 100%; height: auto; max-height: 620px; object-fit: cover; object-position: center 85%; border-radius: var(--r-lg); }
+.wide-photo figcaption { margin-top: 10px; font-size: var(--fs-sm); color: var(--muted); }

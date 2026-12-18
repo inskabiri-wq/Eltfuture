@@ -85,6 +85,7 @@ online-report-calculator.html:
       text: Works with Empower, Unlock, WEXT New and Gateway.
 
 lab-appointment-system.html:
+  heroPhoto: { name: planner, w: 1600, h: 1066, alt: "An open monthly planner with two felt-tip pens" }
   shot: assets/img/apps/lab-appointment-system.webp
   shotAlt: "The Lab Appointment Booking calendar: one week, day by day, with each time slot marked available or not available."
   shotNote: ""
