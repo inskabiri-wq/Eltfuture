@@ -11,7 +11,8 @@
   {%- endif %}
 {%- endmacro %}
 <section class="page-hero has-crumbs">
-  <div class="wrap">
+  <div class="wrap{% if sc.heroPhoto %} split{% endif %}">
+    {%- if sc.heroPhoto %}<div>{% endif %}
     <div class="page-hero-icon">{{ icon(scIcon) }}</div>
     <p class="eyebrow">{{ sc.eyebrow }}</p>
     <h1>{{ sc.title }}</h1>
@@ -22,6 +23,8 @@
     </div>
     {%- if scAppUrl %}<p class="app-note">Opens in a new tab · sign-in required</p>{% endif %}
     <div class="tags" style="margin-top:24px">{% for f in sc.facts %}<span class="tag tag-ink">{{ f }}</span>{% endfor %}</div>
+    {%- if sc.heroPhoto %}{% set hp = sc.heroPhoto %}</div>
+    <figure class="hero-photo"><img src="assets/img/photos/{{ hp.name }}-1600.webp" srcset="assets/img/photos/{{ hp.name }}-800.webp 800w, assets/img/photos/{{ hp.name }}-1600.webp {{ hp.w }}w" sizes="(min-width: 900px) 46vw, 100vw" width="{{ hp.w }}" height="{{ hp.h }}" alt="{{ hp.alt }}" fetchpriority="high"></figure>{% endif %}
   </div>
 </section>
 {%- if sc.shot %}
