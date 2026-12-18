@@ -506,7 +506,7 @@ function hasEncodingIssue(name) {
     return /[ÃÂ¼¶ž±]/.test(name) || /Ã[A-Za-z]/.test(name);
 }
 
-// "university D304", "D-304" and "d304" all give "D304"
+// "Prep D304", "D-304" and "d304" all give "D304"
 function classCode(s) {
     const m = String(s || '').replace(/([A-Za-z])[\s\-_.]+(\d{3})/g, '$1$2').match(/([A-Z]\d{3})/i);
     return m ? m[1].toUpperCase() : '';
@@ -1795,7 +1795,7 @@ function sampleWorkbooks(p) {
         files.rep = [{ name: 'WEXT_sample_report.xlsx', wb }];
     } else if (p === 'gateway') {
         const aoa = [['Class Name', 'Student Name', 'User Name', 'Correct Answers', 'Total Completed Questions', 'Average Score (%)', 'Completion (%)', 'Overall Score (%)']];
-        people.forEach((s, i) => { const ov = i % 9 === 5 ? 0 : Math.round(35 + rnd() * 60); aoa.push(['university ' + s.cls, s.first + ' ' + reportName(s), 'user' + s.no, ov, 100, ov, ov ? 100 : 0, ov]); });
+        people.forEach((s, i) => { const ov = i % 9 === 5 ? 0 : Math.round(35 + rnd() * 60); aoa.push(['Prep ' + s.cls, s.first + ' ' + reportName(s), 'user' + s.no, ov, 100, ov, ov ? 100 : 0, ov]); });
         const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Summary');
         files.rep = { name: 'Gateway_sample_report.xlsx', wb };
     } else {
@@ -1806,7 +1806,7 @@ function sampleWorkbooks(p) {
             people.forEach((s, i) => {
                 const done = i % 10 === 6 ? 0 : Math.max(1, n - Math.floor(rnd() * 3));
                 const units = Array.from({ length: n }, (_, u) => u < done ? Math.round(45 + rnd() * 55) : '');
-                aoa.push(['university ' + s.cls, s.first, reportName(s), '', ...units, done ? Math.round(45 + rnd() * 50) : 0]);
+                aoa.push(['Prep ' + s.cls, s.first, reportName(s), '', ...units, done ? Math.round(45 + rnd() * 50) : 0]);
             });
             const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Sayfa2');
             files[slot] = { name: P.short[k].replace('/', '') + '_sample_report.xlsx', wb };

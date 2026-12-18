@@ -13,7 +13,7 @@ Eight apps on the site run on Google Apps Script. Their data stays in Google She
 | Testing Roadmap | `theme-testing-roadmap.html` | Testing Unit Roadmap |
 | Result Analysis | `theme-result-analysis.html` | Prep Results Analyzer |
 | Feedback Dashboard | `theme-feedback-dashboard.html` | Prep Feedback Dashboard |
-| Lab Appointment System | `theme-lab-appointment-system.html` | university Lab Booking |
+| Lab Appointment System | `theme-lab-appointment-system.html` | Lab Booking |
 
 The exact web-app links are in `src/_data/site.json` (the `"app"` field of each page).
 
@@ -33,7 +33,7 @@ The exact web-app links are in `src/_data/site.json` (the `"app"` field of each 
    - Editing the existing deployment keeps the **same URL**, so the website needs no change.
    - Don't use "New deployment": it creates a new URL.
 
-**To undo:** delete everything between `Prep AI site theme · START` and `Prep AI site theme · END`, save, and deploy again.
+**To undo:** delete everything between the `site theme · START` and `site theme · END` comment lines, save, and deploy again.
 
 The block only changes colours and fonts. Status colours are kept (done green, in progress amber, paused purple, errors red), and the app's code, data and passwords are untouched.
 
@@ -47,11 +47,11 @@ Do this for every app in the table above:
 4. Choose **Version: New version**, then click **Deploy**. The URL stays the same.
 
 After this:
-- **Outside university:** someone without an university.edu account who opens the app, from the website or directly, gets Google's **"You need permission"** page. They never see the data.
-- **university member, already signed in:** the app opens normally inside the website.
-- **university member, not signed in:** Google asks them to sign in. Some browsers (Safari, Firefox) block that sign-in inside an embedded frame. In that case the website's lock screen offers **open it in a new tab**, where sign-in always works.
+- **Outside the university:** someone without a university account who opens the app, from the website or directly, gets Google's **"You need permission"** page. They never see the data.
+- **University member, already signed in:** the app opens normally inside the website.
+- **University member, not signed in:** Google asks them to sign in. Some browsers (Safari, Firefox) block that sign-in inside an embedded frame. In that case the website's lock screen offers **open it in a new tab**, where sign-in always works.
 
-The "university members only" screen on the website is a notice, not a lock: the website is public. The real lock is the **Who has access** setting above.
+The "Private access" screen on the website is a notice, not a lock: the website is public. The real lock is the **Who has access** setting above.
 
 ## Online Report Calculator: making it truly university-only
 

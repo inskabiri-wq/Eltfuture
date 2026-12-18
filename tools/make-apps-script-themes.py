@@ -78,7 +78,7 @@ APPS = {
   ::-webkit-scrollbar-track { background: #1B263B !important; }
   ::-webkit-scrollbar-thumb { background: #415A77 !important; }
 """),
-    "lab-appointment-system": ("Lab Appointment System (university Lab Booking)", "", """
+    "lab-appointment-system": ("Lab Appointment System (Lab Booking)", "", """
   :root { --primary:#0B5A80; --primary-dark:#0D1B2A; --primary-light:#E3F7FB;
           --gray-50:#F5F7FA; --gray-100:#EBEFF4; --gray-200:#DCE3EC; --gray-300:#C3CFDD; --gray-400:#8D9DB4; --gray-500:#778DA9; --gray-600:#536378; }
   body { background: linear-gradient(135deg, #0D1B2A 0%, #0B5A80 100%) !important; }
