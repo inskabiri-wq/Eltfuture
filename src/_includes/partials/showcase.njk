@@ -3,6 +3,7 @@
     Without it: presentation only, and "Open the app" shows a "no permission" pop-up.
     `sc.shot` / `sc.shotAlt`: optional picture of the app. -#}
 {% from "partials/icons.njk" import icon %}
+{% from "partials/photo.njk" import photo %}
 {%- macro openButton(cls) -%}
   {%- if scAppUrl %}
   <a class="btn {{ cls }} btn-lg" href="{{ scAppUrl }}" target="_blank" rel="noopener">{{ icon("lock", "ico ico-sm") }} Open the app {{ icon("external", "ico ico-sm") }}</a>
@@ -24,7 +25,7 @@
     {%- if scAppUrl %}<p class="app-note">Opens in a new tab · sign-in required</p>{% endif %}
     <div class="tags" style="margin-top:24px">{% for f in sc.facts %}<span class="tag tag-ink">{{ f }}</span>{% endfor %}</div>
     {%- if sc.heroPhoto %}{% set hp = sc.heroPhoto %}</div>
-    <figure class="hero-photo"><img src="assets/img/photos/{{ hp.name }}-1600.webp" srcset="assets/img/photos/{{ hp.name }}-800.webp 800w, assets/img/photos/{{ hp.name }}-1600.webp {{ hp.w }}w" sizes="(min-width: 900px) 46vw, 100vw" width="{{ hp.w }}" height="{{ hp.h }}" alt="{{ hp.alt }}" fetchpriority="high"></figure>{% endif %}
+    <figure class="hero-photo">{{ photo(photos[hp.name], hp.alt, "(min-width: 900px) 46vw, 100vw", true) }}</figure>{% endif %}
   </div>
 </section>
 {%- if sc.shot %}

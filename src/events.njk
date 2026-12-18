@@ -4,6 +4,7 @@ permalink: events.html
 bodyClass: dark-top
 ---
 {% from "partials/icons.njk" import icon %}
+{% from "partials/photo.njk" import photo %}
 {%- set e = text.event -%}
 <section class="page-hero has-crumbs">
   <div class="wrap">
@@ -61,10 +62,10 @@ bodyClass: dark-top
       <h2 class="h-section">Where we <em>present</em></h2>
       <p class="lead">{{ e.talksIntro }}</p>
     </div>
-    <figure class="wide-photo"><img src="assets/img/photos/presenting-inged-1600.webp" srcset="assets/img/photos/presenting-inged-800.webp 800w, assets/img/photos/presenting-inged-1600.webp 1500w" sizes="(min-width: 1280px) 1200px, 100vw" width="1500" height="880" alt="Alireza Shahin Kabiriaslifar presenting a session on AI in the lesson, in front of a projected slide" loading="lazy" decoding="async"><figcaption>Presenting at the 23rd INGED International ELT Conference, Tokat, November 2026.</figcaption></figure>
     <div class="talks">
       {%- for t in e.talks %}
-      <article class="talk{% if t.upcoming %} talk-next{% endif %}">
+      <article class="talk{% if t.upcoming %} talk-next{% endif %}{% if t.photo %} has-photo{% endif %}">
+        {%- if t.photo %}<figure class="talk-photo">{{ photo(photos[t.photo], t.photoAlt, "(min-width: 900px) 40vw, 100vw", false, t.photoPos) }}</figure>{% endif %}
         <header class="talk-head">
           <span class="talk-place">{{ t.place }}{% if t.upcoming %} <span class="talk-badge">Upcoming</span>{% endif %}</span>
           <h3>{{ t.title }}</h3>
