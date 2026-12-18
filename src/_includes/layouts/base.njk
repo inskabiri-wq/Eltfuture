@@ -8,6 +8,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{% if selfFile == "index.html" %}{{ site.fullName }}{% else %}{{ pageTitle }} · {{ site.name }}{% endif %}</title>
   <meta name="description" content="{{ pageDesc }}">
   <link rel="canonical" href="{{ site.url }}/{% if selfFile != 'index.html' %}{{ selfFile }}{% endif %}">
