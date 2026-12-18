@@ -4,6 +4,7 @@ permalink: about-us.html
 bodyClass: dark-top
 ---
 {% from "partials/icons.njk" import icon %}
+{% from "partials/photo.njk" import photo %}
 <section class="page-hero has-crumbs">
   <div class="wrap">
     <div class="page-hero-icon">{{ icon("users") }}</div>
@@ -74,6 +75,7 @@ bodyClass: dark-top
       </div>
       <p class="lead mb-0">{{ text.about }}</p>
     </div>
+    <figure class="wide-photo" style="margin-top:clamp(28px,4vw,48px)">{{ photo(photos["eap-writing-talk"], "Alireza Shahin Kabiriaslifar beside his title slide: Advancing EAP Writing Assessments through Generative AI", "(min-width: 1280px) 1200px, 100vw", false, "center 40%") }}<figcaption>Presenting “Advancing EAP Writing Assessments through Generative AI”.</figcaption></figure>
   </div>
 </section>
 

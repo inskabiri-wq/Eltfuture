@@ -335,6 +335,9 @@ event:
         - title: What the Numbers Tell Us
           type: Accepted session
     - place: Tokat · November 2026
+      photo: presenting-inged
+      photoAlt: Alireza Shahin Kabiriaslifar presenting a session on AI in the lesson at INGED Tokat
+      photoPos: 30% center
       title: 23rd INGED International ELT Conference
       meta: Tokat Gaziosmanpaşa University · 6–8 November 2026
       theme: "Teaching Beyond the Machine: Humanity, Peace, Resilience, and Technology"
@@ -345,6 +348,9 @@ event:
         - title: "Practical AI Mediation for Classroom Communication: Automating Speaking and Vocabulary Tasks"
           type: Workshop
     - place: Bodrum · May 2026
+      photo: tesol-bodrum
+      photoAlt: Alireza Shahin Kabiriaslifar presenting his session overview at TESOL Türkiye in Bodrum
+      photoPos: 25% center
       title: 7th TESOL Türkiye International ELT Conference
       meta: TED Bodrum College, Muğla · 15–16 May 2026
       theme: Mediation in ELT for a Connected World
@@ -357,6 +363,9 @@ event:
         - title: "Reframing AI in EAP Writing: From Research Findings to Classroom Practice"
           type: Interactive paper
     - place: Berlin · March 2026
+      photo: eaquals-berlin
+      photoAlt: Alireza Shahin Kabiriaslifar presenting on grounding AI with retrieval at the Eaquals conference in Berlin
+      photoPos: 45% center
       title: Eaquals International Conference 2026
       meta: H4 Hotel Alexanderplatz, Berlin · 12–14 March 2026
       note: Second consecutive Eaquals presentation

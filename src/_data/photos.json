@@ -1,0 +1,38 @@
+{
+ "presenting-inged": {
+  "name": "presenting-inged",
+  "w": 1500,
+  "h": 880,
+  "color": "#9b9891"
+ },
+ "laptop-table": {
+  "name": "laptop-table",
+  "w": 1600,
+  "h": 1036,
+  "color": "#a09692"
+ },
+ "planner": {
+  "name": "planner",
+  "w": 1600,
+  "h": 1066,
+  "color": "#cfcdcb"
+ },
+ "tesol-bodrum": {
+  "name": "tesol-bodrum",
+  "w": 1330,
+  "h": 745,
+  "color": "#726d69"
+ },
+ "eaquals-berlin": {
+  "name": "eaquals-berlin",
+  "w": 1600,
+  "h": 900,
+  "color": "#948a82"
+ },
+ "eap-writing-talk": {
+  "name": "eap-writing-talk",
+  "w": 1600,
+  "h": 830,
+  "color": "#78797c"
+ }
+}
