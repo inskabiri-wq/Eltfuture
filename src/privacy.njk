@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 permalink: privacy.html
 title: Privacy
-description: "Privacy on the Prep AI website: no accounts, no forms, no cookies, no tracking. What is stored on your device and which outside services the pages use."
+description: "Privacy on the Prep AI website: no accounts, no cookies, no tracking. What the contact form does, what is stored on your device and which outside services the pages use."
 bodyClass: dark-top
 ---
 {% from "partials/icons.njk" import icon %}
@@ -11,7 +11,7 @@ bodyClass: dark-top
     <div class="page-hero-icon">{{ icon("shield") }}</div>
     <p class="eyebrow">Privacy</p>
     <h1>Your privacy on this website</h1>
-    <p class="lead">This website does not collect personal data. There are no accounts, no forms, no cookies, no analytics and no tracking.</p>
+    <p class="lead">This website does not collect personal data. There are no accounts, no cookies, no analytics and no tracking.</p>
   </div>
 </section>
 
@@ -19,6 +19,13 @@ bodyClass: dark-top
   <div class="wrap-narrow prose privacy">
     <h2 class="h-section">What we collect</h2>
     <p>Nothing. You can read every page without signing in or giving us any information.</p>
+
+    <h2 class="h-section">The contact form</h2>
+    {%- if site.contact.formEndpoint %}
+    <p>When you press <b>Send message</b>, the name, email address, school and message you typed are sent through Google Apps Script, which emails them to us. They are not stored on this website. We use them only to answer you. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</p>
+    {%- else %}
+    <p>The contact form on the home page sends nothing through this website. <b>Send with Gmail</b> opens Gmail with your message filled in, and <b>Use another email app</b> opens your own email app. Nothing leaves your device until you press Send there, and then it is an ordinary email to us.</p>
+    {%- endif %}
 
     <h2 class="h-section">What is stored on your own device</h2>
     <ul>

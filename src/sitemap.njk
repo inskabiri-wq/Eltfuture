@@ -7,4 +7,5 @@ eleventyExcludeFromCollections: true
 {%- for p in site.pages %}{% if p.file %}
   <url><loc>{{ site.url }}/{% if p.file != "index.html" %}{{ p.file }}{% endif %}</loc><changefreq>monthly</changefreq><priority>{% if p.file == "index.html" %}1.0{% elif p.kind == "hub" %}0.8{% else %}0.6{% endif %}</priority></url>
 {%- endif %}{% endfor %}
+  <url><loc>{{ site.url }}/start-here.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

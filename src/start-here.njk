@@ -1,0 +1,74 @@
+---
+layout: layouts/base.njk
+permalink: start-here.html
+title: Start here
+description: "New to Prep AI? A short guide for language teachers: which free AI tool to use for which job, and how to start in ten minutes."
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+{%- set sh = text.startHere -%}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("target") }}</div>
+    <p class="eyebrow">Start here · For teachers</p>
+    <h1>New here? <em>Start here</em></h1>
+    <p class="lead">{{ sh.lead }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What do you want to do?</p>
+      <h2 class="h-section">Pick a job, open the tool</h2>
+    </div>
+    <div class="grid grid-3 start-jobs">
+      {%- for j in sh.jobs %}
+      <a class="card start-job" href="{{ j.href }}">
+        <span class="card-ico">{{ icon(j.icon) }}</span>
+        <h3>{{ j.job }}</h3>
+        <p class="start-tool">Use <b>{{ j.tool }}</b></p>
+        <p>{{ j.how }}</p>
+        <span class="start-needs">{{ j.needs }}</span>
+        <span class="arrow-link">Open {{ icon("arrow") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-ink-2">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Your first ten minutes</p>
+      <h2 class="h-section" style="color:#fff">From a blank page to a lesson plan</h2>
+    </div>
+    <div class="steps">
+      {%- for s in sh.first %}
+      <div class="step"><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Good to know</p>
+      <h2 class="h-section">Three rules before you start</h2>
+    </div>
+    <div class="steps start-tips">
+      {%- for t in sh.tips %}
+      <div class="step"><h3>{{ t.title }}</h3><p>{{ t.text }}</p></div>
+      {%- endfor %}
+    </div>
+    <a class="banner start-cta" href="index.html#contact">
+      <div>
+        <small>Questions · Workshops</small>
+        <h2>Want a session for your school?</h2>
+        <p>Write to us about AI training for teachers, workshops or working together.</p>
+      </div>
+      <span class="btn btn-cyan">{{ icon("mail", "ico ico-sm") }} Contact us</span>
+    </a>
+  </div>
+</section>

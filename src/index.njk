@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 permalink: index.html
 bodyClass: home
-scripts: [news]
+scripts: [news, contact]
 ---
 {% from "partials/icons.njk" import icon %}
 {%- set projectCount = (site.pages | where("group", "projects") | whereNot("kind", "hub")).length -%}
@@ -25,7 +25,7 @@ scripts: [news]
       <p class="lead rise rise-3">{{ site.tagline }}</p>
       <div class="btn-row rise rise-4">
         <a class="btn btn-cyan btn-lg" href="about-us.html">Learn More {{ icon("arrow", "ico ico-sm") }}</a>
-        <a class="btn btn-ghost btn-lg" href="projects.html">Explore projects</a>
+        <a class="btn btn-ghost btn-lg" href="start-here.html">Start here</a>
       </div>
       <div class="hero-meta rise rise-4">
         <div><b>{{ projectCount }}</b>projects &amp; tools</div>
@@ -151,13 +151,38 @@ scripts: [news]
 </section>
 
 <section class="section section-ink" id="contact">
-  <div class="wrap-narrow center">
-    <p class="eyebrow">Contact Us</p>
-    <h2 class="h-section" style="color:#fff">Let’s work together</h2>
-    <p class="lead" style="margin-inline:auto">{{ text.contactText }}</p>
-    <div class="btn-row" style="justify-content:center;margin-top:28px">
-      <a class="btn btn-cyan btn-lg" href="mailto:{{ site.contact.email }}">{{ icon("mail", "ico ico-sm") }} Send Email</a>
-      <a class="btn btn-ghost btn-lg" href="keep-in-touch.html">Digital business card</a>
+  <div class="wrap-narrow">
+    <div class="center">
+      <p class="eyebrow">Contact Us</p>
+      <h2 class="h-section" style="color:#fff">Let’s work together</h2>
+      <p class="lead" style="margin-inline:auto">{{ text.contactText }}</p>
     </div>
+    {%- set ep = site.contact.formEndpoint or "" %}
+    <form class="contact-form" data-contact-form data-to="{{ site.contact.email }}" data-endpoint="{{ ep }}">
+      <div class="cf-row">
+        <label class="cf-field">Your name<input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+        <label class="cf-field">Your email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      </div>
+      <div class="cf-row">
+        <label class="cf-field"><span>School or organisation <small>(optional)</small></span><input name="org" type="text" autocomplete="organization" maxlength="150"></label>
+        <label class="cf-field">Topic
+          <select name="topic">
+            <option>AI training or a workshop</option>
+            <option>Using our tools</option>
+            <option>Working together</option>
+            <option>Something else</option>
+          </select>
+        </label>
+      </div>
+      <label class="cf-field">Message<textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+      <label class="cf-hp" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      <div class="cf-actions">
+        <button class="btn btn-cyan btn-lg" type="submit" data-cf-send>{{ icon("mail", "ico ico-sm") }} {% if ep %}Send message{% else %}Send with Gmail{% endif %}</button>
+        <a class="cf-link" href="mailto:{{ site.contact.email }}" data-cf-mailto>Use another email app</a>
+        <a class="cf-link" href="keep-in-touch.html">Digital business card</a>
+      </div>
+      <p class="cf-note">{% if ep %}Your message is emailed straight to us. It is not stored on this website.{% else %}Opens Gmail in a new tab with your message ready: press Send there. Nothing is stored on this website.{% endif %} <a href="privacy.html">Privacy</a></p>
+      <p class="cf-status" role="status" aria-live="polite" data-cf-status hidden></p>
+    </form>
   </div>
 </section>
