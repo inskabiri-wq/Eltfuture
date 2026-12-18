@@ -311,7 +311,7 @@
     const start = () => {
       const s = document.createElement("script");
       s.type = "module";
-      s.src = "https://unpkg.com/@splinetool/viewer@2.0.225/build/spline-viewer.js";
+      s.src = "assets/vendor/spline-2.0.225/spline-viewer.js"; // same viewer, served from this site (was unpkg.com)
       document.head.appendChild(s);
       const v = document.createElement("spline-viewer");
       v.setAttribute("url", robot.dataset.scene);
