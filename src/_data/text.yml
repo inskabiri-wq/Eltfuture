@@ -623,3 +623,74 @@ eapShowcase:
       title: English and Turkish
       text: The form and the dashboard both switch between English and Turkish.
   access: This page presents the dashboard. The dashboard itself is private and can’t be opened from this website.
+
+# "Start here" guide for teachers (start-here.html, linked from the home hero)
+startHere:
+  lead: >-
+    Free AI tools for language teachers, made by Prep AI. Pick what you want to do, open the tool,
+    and follow the short how-to. Most take five minutes or less.
+  jobs:
+    - icon: layers
+      job: Plan a lesson
+      tool: Classroom Companion Chatbot
+      href: classroom-companion-chatbot.html
+      how: Tell it the level, the unit, the lesson aim and the timing. It writes a full plan you can then change by asking.
+      needs: Opens in ChatGPT · free account
+    - icon: spark
+      job: Get a CELTA-style lesson plan
+      tool: Prep Lesson Planner
+      href: ai-lesson-plans.html#lesson-planner
+      how: Open it in Claude, answer its questions about your class, and download the plan as a Word file.
+      needs: Opens in Claude · free account
+    - icon: terminal
+      job: Write better prompts
+      tool: Claude Power Vocabulary
+      href: claude-power-vocabulary.html
+      how: Pick a goal, tap a short phrase to copy it, and add it to your prompt. Or build a full prompt in four taps.
+      needs: No sign-in on this site
+    - icon: grid
+      job: Find ready-made prompts
+      tool: AI Language Hub
+      href: ai-language-hub.html
+      how: Search toolkits, the prompt bank and ready-made artifacts. Star the ones you like; they stay in your browser.
+      needs: No sign-in
+    - icon: toolbox
+      job: Find AI platforms for class
+      tool: MDU toolkits
+      href: mdu.html
+      how: Browse AI platforms, interactive tools and publisher platforms for every part of language teaching.
+      needs: No sign-in
+    - icon: shield
+      job: Use AI fairly with students
+      tool: AI Handbooks
+      href: handbook.html
+      how: Read the AI use guidelines for teachers and for students, and the UNESCO AI competency frameworks.
+      needs: No sign-in
+    - icon: news
+      job: Keep up with AI news
+      tool: AI Daily News
+      href: news.html
+      how: Short summaries of AI news for language teachers, with a link to every source. New stories every Monday.
+      needs: No sign-in
+    - icon: flask
+      job: See our student app
+      tool: LinguaLab
+      href: lingualab.html
+      how: Our English practice app for prep students, with vocabulary, grammar, the four skills and classroom games.
+      needs: Teacher accounts are for our own staff
+  first:
+    - title: Find a prompt
+      text: Open the AI Language Hub and search for your next lesson's topic or skill.
+    - title: Make it better
+      text: Add one or two phrases from Claude Power Vocabulary, for example to set the level or the format.
+    - title: Plan the lesson
+      text: Ask the Classroom Companion or the Prep Lesson Planner to turn it into a full lesson plan.
+    - title: Check it
+      text: Read everything before class. AI makes mistakes, and you know your students best.
+  tips:
+    - title: Keep student data out
+      text: Don't paste students' names, grades or personal details into any AI tool.
+    - title: Check before you use
+      text: AI can sound sure and still be wrong. Check facts, answers and level before class.
+    - title: Agree the rules
+      text: Tell students when and how they may use AI. The handbooks have ready-made guidelines.

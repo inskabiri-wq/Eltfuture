@@ -1101,3 +1101,30 @@ main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !impor
 .pp-top .pp-steps { margin: 0; }
 .pp-band .pp-builder { background: none; border-radius: 0; padding: 0; margin: 0; box-shadow: none; }
 .pp-list { padding-top: clamp(36px, 5vw, 56px); }
+
+/* ---------- Start here guide (start-here.html) ---------- */
+.start-job .start-tool { color: var(--ink); margin-bottom: .5em; text-align: left; }
+.start-job .start-tool b { color: var(--brand); }
+.start-needs { align-self: flex-start; text-align: left; font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; color: var(--muted); background: var(--cyan-50); border-radius: 8px; padding: 4px 9px; margin: 0 0 1.1em; }
+.start-tips { margin-bottom: clamp(32px, 5vw, 56px); }
+.start-cta .btn { position: relative; z-index: 1; }
+.start-jobs { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.section-ink-2 .step h3, .section-ink .step h3 { color: var(--ink); }
+
+/* ---------- Contact form (home #contact) ---------- */
+.contact-form { display: grid; gap: 16px; margin-top: 32px; text-align: left; }
+.cf-row { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.cf-field { display: grid; gap: 6px; font-size: var(--fs-xs); font-weight: 600; color: var(--mist); text-transform: uppercase; letter-spacing: .06em; }
+.cf-field small { font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--steel); }
+.cf-field input, .cf-field select, .cf-field textarea { font: inherit; font-size: var(--fs-md); text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--text); background: var(--white); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 11px 13px; min-height: 46px; width: 100%; }
+.cf-field textarea { resize: vertical; min-height: 140px; line-height: 1.5; }
+.cf-field input:focus-visible, .cf-field select:focus-visible, .cf-field textarea:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 6px; }
+.cf-link { color: var(--sky); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.cf-link:hover { color: #fff; }
+.cf-note { margin: 0; color: var(--mist); font-size: var(--fs-sm); }
+.cf-note a { color: var(--sky); }
+.cf-status { margin: 0; padding: 12px 14px; border-radius: var(--r-sm); font-size: var(--fs-sm); }
+.cf-status.is-ok { background: rgba(0, 180, 216, .12); color: #CFF3FB; }
+.cf-status.is-error { background: rgba(230, 90, 90, .15); color: #FFD9D9; }

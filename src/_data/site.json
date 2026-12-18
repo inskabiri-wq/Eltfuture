@@ -8,7 +8,8 @@
   "lang": "en",
   "themeColor": "#0D1B2A",
   "contact": {
-    "email": "akabiriaslifar@fsm.edu.tr"
+    "email": "akabiriaslifar@fsm.edu.tr",
+    "formEndpoint": ""
   },
   "social": [
     { "name": "LinkedIn – Alireza Shahin Kabiriaslifar", "href": "https://www.linkedin.com/in/alireza-shahin-kabiri-1327b1127/", "icon": "linkedin" }
