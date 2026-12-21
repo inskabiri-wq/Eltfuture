@@ -1,5 +1,53 @@
 [
  {
+  "title": "ChatGPT voice gets live video: GPT-Live-1.2",
+  "summary": "OpenAI's new voice model lets ChatGPT listen, speak and see at once, adding live video and phone screen sharing in the iOS and Android apps. It replaces Advanced Voice Mode and is also in the API.",
+  "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+  "source": "OpenAI",
+  "category": "ai-tools",
+  "date_iso": "2026-12-18"
+ },
+ {
+  "title": "Google releases Gemini Helium",
+  "summary": "Google's new fast, lower-cost model replaces Gemini Hydrogen at the same price. It is built for high-volume everyday tasks and is available in the Gemini app, Google AI Studio and the Gemini API.",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+  "source": "Google",
+  "category": "industry",
+  "date_iso": "2026-12-18"
+ },
+ {
+  "title": "Springfield teachers ask for a two-year AI pause",
+  "summary": "The teachers' union in Springfield, Massachusetts, delivered a petition signed by about 2,000 members asking the district to pause new student-facing AI tools, and tools that could replace educators, for two years.",
+  "url": "https://www.wamc.org/news/2026-12-18/springfield-mass-teachers-call-on-district-to-pause-classroom-ai-additions-for-two-years",
+  "source": "WAMC",
+  "category": "education",
+  "date_iso": "2026-12-18"
+ },
+ {
+  "title": "Claude adds live translation and dictation",
+  "summary": "Anthropic's Claude can now translate both sides of a face-to-face conversation in its iPhone and Android apps (beta, paid plans), and a new Quick Write feature takes dictation in almost any app on the desktop.",
+  "url": "https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/",
+  "source": "MacRumors",
+  "category": "ai-tools",
+  "date_iso": "2026-12-17"
+ },
+ {
+  "title": "Mistral previews its Mistral 5 open models",
+  "summary": "Mistral released Mistral 5 Nano and Mistral 5 Flash as open-weight previews with a one-million-token context window. Nano runs on a single Nvidia GPU, and both are available in the Mistral API.",
+  "url": "https://siliconangle.com/2026/12/17/mistral-announces-nano-and-flash-the-first-two-mistral-5-ai-family-models/",
+  "source": "SiliconANGLE",
+  "category": "industry",
+  "date_iso": "2026-12-17"
+ },
+ {
+  "title": "How students justify using AI in their writing",
+  "summary": "Penn State researchers interviewed 20 college students and found at least 23 ways they justify using AI in academic writing, even against course rules, such as saying it saves time or that copying AI text harms no one.",
+  "url": "https://www.psu.edu/news/information-sciences-and-technology/story/beliefs-versus-behavior-study-reveals-how-students-0",
+  "source": "Penn State",
+  "category": "research",
+  "date_iso": "2026-12-17"
+ },
+ {
   "title": "AI tools for teachers linked to higher test scores",
   "summary": "A study of 353 US school districts found that AI tools for teachers, costing under $4 per student a year, were followed by higher test scores, most of all in middle school math. A separate trial in Türkiye found no average gain.",
   "url": "https://fortune.com/2026/12/17/ai-tools-teachers-test-scores-middle-school-math-study/",
