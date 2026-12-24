@@ -23,11 +23,11 @@
   audience: Conference registration needed
   about: Three sessions on using AI well in language teaching.
   sessions:
-    - title: Mediating AI Use in ELT
-      when: Time to be announced
     - title: What the Numbers Tell Us
-      when: Time to be announced
+      when: Friday 12 March, 13:45–14:25 (Seville)
+    - title: "Mediating AI Use in ELT: From Policy to Classroom Practice"
+      when: Friday 12 March, 14:35–15:15 (Seville)
     - title: "Reclaiming Class Time: Practical Automations for Speaking and Vocabulary Preparation"
-      when: Saturday 13 March, 14:00 (Seville)
+      when: Saturday 13 March, 14:00–15:00 (Seville)
   href: https://www.eaquals.org/
   linkLabel: Conference website
