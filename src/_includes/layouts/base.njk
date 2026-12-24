@@ -1,7 +1,7 @@
 {%- set selfFile = (page.url | replace("/", "")) or "index.html" -%}
 {%- set current = site.pages | findBy("file", selfFile) -%}
 {%- set pageTitle = title or (current and current.title) -%}
-{%- set pageDesc = description or (current and current.description) or site.description -%}
+{%- set pageDesc = description or (selfFile != "index.html" and current and current.description) or site.description -%}
 {%- set group = site.groups | findBy("key", current and current.group) -%}
 <!DOCTYPE html>
 <html lang="{{ site.lang }}">
