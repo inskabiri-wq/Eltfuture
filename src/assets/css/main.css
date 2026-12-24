@@ -383,7 +383,7 @@ a.pcard:hover .pcard-visual .ico { transform: scale(1.1) rotate(-4deg); }
 /* Footer */
 .site-footer { background: #08121D; color: var(--mist); padding: clamp(48px, 6vw, 80px) 0 28px; }
 .footer-grid { display: grid; gap: 32px; grid-template-columns: 1.6fr repeat(4, 1fr); }
-.footer-brand p { margin: 16px 0 18px; font-size: var(--fs-sm); max-width: 34ch; }
+.footer-brand .social { margin-top: 18px; }
 .footer-col h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 14px; color: var(--light); }
 .footer-col h2 a { text-decoration: none; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }

@@ -1,7 +1,6 @@
 # Prep AI website
 
-The website of **Prep AI**, the Artificial Intelligence Unit of a university English Preparatory Program:
-an Eleventy site published on GitHub Pages at https://eltfuture.com.
+The website of **Prep AI**: an Eleventy site published on GitHub Pages at https://eltfuture.com.
 
 **Live:** https://eltfuture.com
 

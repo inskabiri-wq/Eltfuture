@@ -2,10 +2,8 @@
 # Everything below comes from the original Google Site unless marked "# new".
 
 about: >-
-  Prep AI is the Artificial Intelligence Unit of a university English Preparatory Program in
-  Istanbul. We follow the latest developments in AI, test what works in our own
-  classrooms, and give teachers practical experience alongside the theory, so they can lead the
-  change rather than react to it.
+  We follow the latest developments in AI, test what works in our own classrooms, and give teachers
+  practical experience alongside the theory, so they can lead the change rather than react to it.
 
 # Home page "About" statement (new)
 aboutHome:
@@ -362,7 +360,6 @@ event:
           type: Presentation · hybrid AI/human evaluation model
   links:
     - { title: Eaquals 2026 Berlin, href: "https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/" }
-  footer: English Preparatory Programme · Istanbul, Türkiye
 
 card:
   name: Alireza Shahin Kabiriaslifar
