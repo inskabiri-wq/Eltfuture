@@ -62,6 +62,13 @@
   linkLabel: Conference website
 
 # ---- Already given in 2026 ----
+- id: oup-study-smarter-2026
+  title: "Study Smarter, Not Just Faster: AI-Supported Learning"
+  type: Oxford University Press session
+  day: "2026-12-14"
+  place: Altınbaş University, Istanbul
+  audience: University students
+
 - id: oup-materials-design-2026
   title: "Effective Digital Tools in Teaching and Learning Processes: AI-Assisted Materials Design"
   type: Oxford University Press workshop
