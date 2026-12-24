@@ -17,14 +17,14 @@
   utcStart: 20261225T070000Z
   utcEnd: 20261225T100000Z
 
-- id: study-smarter-with-ai
-  title: "Study Smarter, Not Just Faster: AI-Supported Learning"
-  type: Oxford University Press session
+- id: oup-materials-design-2027
+  title: "Effective Digital Tools in Teaching and Learning Processes: AI-Assisted Materials Design"
+  type: Oxford University Press workshop
   day: "2027-01-12"
   time: "13:00–14:00 (Istanbul)"
   place: Altınbaş University, Istanbul
   audience: For the host university's teachers
-  about: Easy ways to study with AI, a few quick AI games, and how to use AI the right way.
+  about: Easy, practical AI for lessons, with ready-made prompts for vocabulary, reading and speaking, and clear rules for using AI responsibly.
   utcStart: 20270112T100000Z
   utcEnd: 20270112T110000Z
 
