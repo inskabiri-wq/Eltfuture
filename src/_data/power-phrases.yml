@@ -5,6 +5,9 @@
 #   does    – one plain line
 #   example – optional teacher-relevant prompt
 #   add     – optional sentence for the Prompt builder (shown as a tick box; {level} is filled in)
+#   more    – true = the tick box sits under "More phrases" in the builder
+# tech: the closed "For slides and apps" section at the bottom (group = key from tech_groups).
+# templates: ready-made prompts to copy.
 
 goals:
   - key: better
@@ -22,6 +25,9 @@ goals:
   - key: steps
     title: Work step by step
     icon: route
+  - key: report
+    title: Write a report
+    icon: chart
 
 tasks:
   - label: Reading text
@@ -70,6 +76,19 @@ phrases:
     example: "Which Cambridge exams use this task type? If you don't know, say so – don't guess."
     add: "If you don't know something, say so – don't guess."
 
+  - goal: better
+    phrase: "Ask me one question at a time."
+    does: No wall of eight questions – you answer one, then Claude asks the next.
+    example: "Help me plan my conference talk. Ask me one question at a time until you have enough."
+    add: "Ask me one question at a time before you start."
+    more: true
+  - goal: better
+    phrase: "Give a confidence level for each claim."
+    does: Separates what Claude really knows from what it is guessing.
+    example: "Compare these two reading apps. Give a confidence level for each claim, and tell me which ones I should check myself."
+    add: "Give a confidence level (high, medium or low) for each claim."
+    more: true
+
   # ---------- Control the length & format ----------
   - goal: format
     phrase: "Hard limit: [200] words. A ceiling, not a target."
@@ -94,6 +113,23 @@ phrases:
     does: No "[add more here]" gaps; you get the full thing.
     example: "Give me all 20 sentences for the gap-fill, complete and ready to use – no placeholders."
     add: "Make it complete and ready to use – no placeholders."
+
+  - goal: format
+    phrase: "Under no circumstances [X]."
+    does: A firm "never" that lasts for the whole task, even in unusual cases.
+    example: "Under no circumstances change any slide except 4 and 7. If you need to touch another slide, stop and tell me."
+  - goal: format
+    phrase: "…even if you think something else is better."
+    does: Stops Claude from "improving" a decision you made on purpose.
+    example: "Keep the questions in this order, even if you think another order is better. It matches the recording."
+    add: "Follow my instructions exactly, even if you think something else is better."
+    more: true
+  - goal: format
+    phrase: "Match the style of [this example]."
+    does: Claude copies a real example instead of using its own default style.
+    example: "Write three more exam tasks. Match the style of the task below: same length, same layout, same kind of questions. [paste your example]"
+    add: "Match the style of the example I paste below."
+    more: true
 
   # ---------- Make it fit my class ----------
   - goal: class
@@ -120,12 +156,16 @@ phrases:
     phrase: "Wrong options: same word type, believable but clearly wrong."
     does: Makes multiple-choice distractors that actually test students.
     example: "Write 10 vocabulary questions on jobs. Wrong options: same word type, believable but clearly wrong."
+    add: "For multiple choice, wrong options are the same word type: believable but clearly wrong."
+    more: true
 
   # ---------- Check & improve ----------
   - goal: check
     phrase: "Sanity check the numbers."
     does: Claude checks that totals, counts and percentages add up.
     example: "Make the class results table. Sanity check the numbers: pass + fail must equal the class total."
+    add: "Sanity check the numbers before you finish."
+    more: true
   - goal: check
     phrase: "What am I missing?"
     does: Claude looks for gaps in your idea instead of just agreeing.
@@ -140,6 +180,35 @@ phrases:
     does: Claude explains how it got the answer, so you can see where it went wrong.
     example: "The band scores look wrong. Show your work for student 14: each score you used and how you combined them."
 
+  - goal: check
+    phrase: "No cheerleading – rank the problems."
+    does: Drops the compliments, so the real problems are easy to see.
+    example: "Here is my conference abstract. No cheerleading – rank the problems by how serious they are."
+    add: "No cheerleading – list the problems, most serious first."
+    more: true
+  - goal: check
+    phrase: "Don't tell me it's right – show me."
+    does: Claude gives you proof instead of just saying "this is correct".
+    example: "Don't tell me every word is B1 – show me: list any word you are not sure about, with its level."
+    add: "Don't just tell me it's right – show me how you checked it."
+    more: true
+  - goal: check
+    phrase: "Steelman the other side."
+    does: Gives you the strongest case against your own opinion, not a weak one.
+    example: "I'm thinking of dropping this platform. Steelman the case for keeping it before I decide."
+  - goal: check
+    phrase: "Red-team this."
+    does: Claude tries to break your idea and finds the weak points before others do.
+    example: "Red-team this exam timetable: find every case where a student could be in two places at once."
+    add: "Then red-team it: list what could go wrong in class."
+    more: true
+  - goal: check
+    phrase: "Edge cases first."
+    does: Claude starts with the unusual cases, before the normal one.
+    example: "I'm planning a make-up exam. Edge cases first: list what happens with late students, absences and duplicate names."
+    add: "Edge cases first: think of absent students, fast finishers and mixed levels."
+    more: true
+
   # ---------- Work step by step ----------
   - goal: steps
     phrase: "Plan first. Wait for my OK."
@@ -150,6 +219,8 @@ phrases:
     phrase: "Rough draft only – we'll polish later."
     does: A quick first version so you can check the direction early.
     example: "Rough draft only: headings and one line each for the end-of-term report. We'll polish later."
+    add: "Rough draft only: headings and one line each. We'll polish later."
+    more: true
   - goal: steps
     phrase: "Change only [X]. Keep everything else."
     does: Claude edits just the part you name and leaves the rest alone.
@@ -158,3 +229,146 @@ phrases:
     phrase: "Build on this – don't start again."
     does: Keeps the parts you liked when you ask for a small change.
     example: "Build on this worksheet – don't start again. Just make exercise 2 a bit harder."
+  - goal: steps
+    phrase: "Touch nothing else."
+    does: Short and strong. Add it after any small change you ask for.
+    example: "Change the pass mark from 60 to 65. Touch nothing else."
+  - goal: steps
+    phrase: "Only [X]. Out of scope: [Y, Z]."
+    does: Says what to leave out, so Claude does not wander off the task.
+    example: "Only the listening section. Out of scope: reading, writing and the answer sheet."
+  - goal: steps
+    phrase: "Rank your options, then go with number 1."
+    does: You see the choices, and Claude carries on with the best one without waiting.
+    example: "Suggest three warm-ups for this lesson. Rank your options, then go with number 1 and write it in full."
+    add: "Rank your options, then go with number 1."
+    more: true
+
+  # ---------- Write a report ----------
+  - goal: report
+    phrase: "Pilot-report format, house style."
+    does: Asks for your usual report layout. Paste an old report once so Claude knows it.
+    example: "Write an evaluation report on [platform]. Pilot-report format, house style: same section order as the report I pasted."
+  - goal: report
+    phrase: "Findings → evidence → recommendation."
+    does: Every claim has to point to something you actually saw.
+    example: "Turn my observation notes into a report. Findings → evidence → recommendation for each point."
+  - goal: report
+    phrase: "Decision-ready: end with adopt, pilot or reject."
+    does: You get a clear answer instead of "it depends" – what your manager needs.
+    example: "Decision-ready: end with adopt, pilot or reject, and one paragraph of reasons I can paste into an email."
+
+# ---------- For slides and apps (closed until someone opens it) ----------
+tech_groups:
+  - key: slides
+    title: Editing PowerPoint files
+    icon: layers
+  - key: code
+    title: Changing code safely
+    icon: shield
+  - key: apps
+    title: Building small web apps
+    icon: code
+  - key: sheets
+    title: Google Sheets & Apps Script
+    icon: grid
+
+tech:
+  - group: slides
+    phrase: "Unpack → edit XML → repack → thumbnail QA."
+    does: Names the safe way to edit a branded deck, so Claude does not rebuild it and break the layout.
+    example: "New deck: B2 travel problems, in our brand. Unpack → edit XML → repack → thumbnail QA on every slide before you hand it over."
+  - group: slides
+    phrase: "Use >TEXT< matching."
+    does: On copied slides, this makes Claude change the right text box and not its twin.
+    example: "Slides 6–9 are copies of slide 5. Edit the text with >TEXT< matching so you don't replace the wrong one."
+  - group: slides
+    phrase: "Preserve all branding elements."
+    does: Protects logos, footers, theme colours and master slides.
+    example: "Replace the vocabulary only. Preserve all branding elements: logo position, footer and theme colours stay as they are."
+  - group: slides
+    phrase: "Thumbnail QA before delivery – show me every slide."
+    does: You see text that runs over or a broken layout before you open the file.
+    example: "Add the answer slides. Thumbnail QA before delivery – show me every slide."
+
+  - group: code
+    phrase: "Smoke test it."
+    does: A quick "does it run at all?" check that catches the big breaks.
+    example: "After the edit, smoke test it: load the page, open each game once and confirm there are no errors."
+  - group: code
+    phrase: "Do a regression check."
+    does: Claude lists what worked before and checks that the change did not break it.
+    example: "Before you give me the final file, do a regression check: list every feature this change touches and confirm each one still works."
+  - group: code
+    phrase: "Drop-in replacement."
+    does: The new part fits exactly where the old one was, so you can paste it in.
+    example: "Give me a drop-in replacement for calculateScore(): same name, same inputs, same kind of result."
+  - group: code
+    phrase: "Don't refactor working code."
+    does: Stops a one-line fix from arriving as a full rewrite.
+    example: "Fix the timer bug. Don't refactor working code – it's tested and it stays."
+
+  - group: apps
+    phrase: "Single-file HTML, vanilla JS, no build step."
+    does: One file that opens in any browser, with nothing to install.
+    example: "New tool: collocations practice. Single-file HTML, vanilla JS, no build step, ready to upload."
+  - group: apps
+    phrase: "Follow my house conventions: [list them]."
+    does: Makes new code look like the code you already have.
+    example: "Follow my house conventions: el() and text() helpers, one state object called S, and a banner comment above each section."
+  - group: apps
+    phrase: "localStorage as the database – no cloud."
+    does: Data stays in the user's own browser. Good for simple tools with no accounts.
+    example: "Build a personal task list. localStorage as the database – no cloud and no sign-in."
+  - group: apps
+    phrase: "CDN: cdnjs only. Chart.js, not Recharts."
+    does: Names the libraries that load reliably, so Claude does not pick others.
+    example: "Add a results chart. CDN: cdnjs only. Chart.js, not Recharts."
+  - group: apps
+    phrase: "Include the anthropic-dangerous-direct-browser-access header."
+    does: Lets a page call Claude straight from the browser. For private testing only – anyone who opens the page could copy your API key.
+    example: "This is a private test page on my computer. Include the anthropic-dangerous-direct-browser-access header, and ask me for the key instead of saving it in the file."
+  - group: apps
+    phrase: "Only [@yourschool.edu] accounts can sign in."
+    does: Keeps a tool for your own school, behind a sign-in.
+    example: "Add Google sign-in. Only @yourschool.edu accounts can sign in, and check it on the server too."
+
+  - group: sheets
+    phrase: "Dynamic detection – no hardcoded counts."
+    does: The script finds rows and columns by itself, so it still works when the sheet grows.
+    example: "Add support for new team members. Dynamic detection – no hardcoded counts: it must work with 4 people or 14."
+  - group: sheets
+    phrase: "Keep the function names – other sheets call these."
+    does: One edit does not break the other tools that depend on it.
+    example: "Make this script faster. Keep the function names, inputs and outputs – other sheets call these."
+  - group: sheets
+    phrase: "Full counts, not fractions."
+    does: A task shared by two people counts as 1 for each, not 0.5.
+    example: "Count tasks per person. Full counts, not fractions: a task marked Both counts as 1 for each person."
+  - group: sheets
+    phrase: "Read the sheet – don't assume its structure."
+    does: Claude looks columns up by their heading, not by a position it saw once.
+    example: "Update the summary script. Read the sheet – don't assume its structure: find each column by its heading."
+
+# ---------- Ready-made prompts ----------
+templates:
+  - title: Honest review of my work
+    icon: search
+    use: Before you send an abstract, a plan or an exam task.
+    prompt: "Review the work below. Be blunt: no cheerleading, don't soften it. What am I missing? What would [my coordinator] object to first? Rank the problems by how serious they are. If you don't know something, say so. [paste your work]"
+  - title: Evaluation report
+    icon: chart
+    use: After you have tried a platform or a course.
+    prompt: "Write an evaluation report on [platform] from my notes below. Pilot-report format, house style. Findings → evidence → recommendation. Sanity check all figures. Be blunt about weaknesses. Decision-ready: end with adopt, pilot or reject. [paste your notes]"
+  - title: New branded slides
+    icon: layers
+    use: When you have a deck in your school's design.
+    prompt: "New deck from the attached file: [topic], [level]. Unpack → edit XML → repack → thumbnail QA. Use >TEXT< matching on copied slides. Preserve all branding elements. Hard limit: [10] slides."
+  - title: New small app
+    icon: code
+    use: A practice tool or a simple tracker.
+    prompt: "Build [what it does]. Single-file HTML, vanilla JS, no build step. localStorage as the database. CDN: cdnjs only. Edge cases first – list them before coding. Flag your assumptions."
+  - title: Fix one bug
+    icon: target
+    use: Something broke and the rest is fine.
+    prompt: "Fix this bug: [describe it]. Change only what is needed and touch nothing else. Before you deliver: regression check and smoke test. Give me the complete file, ready to paste, no placeholders."

@@ -9,12 +9,27 @@
 }
 ---
 {% from "partials/icons.njk" import icon %}
+{% macro card(p) %}
+        <article class="pp-card">
+          <button type="button" class="pp-chip" data-copy="{{ p.phrase }}" aria-label="Copy phrase: {{ p.phrase }}">
+            <code>{{ p.phrase }}</code><span class="pp-chip-act" aria-hidden="true">{{ icon("copy", "ico ico-sm") }}<span data-copy-label>Copy</span></span>
+          </button>
+          <p class="pp-does">{{ p.does }}</p>
+          {%- if p.example %}
+          <details class="pp-ex">
+            <summary>Example</summary>
+            <p>{{ p.example }}</p>
+            <button type="button" class="pp-ex-copy" data-copy="{{ p.example }}">{{ icon("copy", "ico ico-sm") }}<span data-copy-label>Copy example</span></button>
+          </details>
+          {%- endif %}
+        </article>
+{% endmacro %}
 <section class="page-hero has-crumbs">
   <div class="wrap">
     <div class="page-hero-icon">{{ icon("terminal") }}</div>
     <p class="eyebrow">Prep AI · Prompting</p>
     <h1>Claude Power Vocabulary</h1>
-    <p class="lead">{{ pp.phrases.length }} short phrases that make Claude give you better teaching materials. Copy one, add it to your prompt, done.</p>
+    <p class="lead">{{ pp.phrases.length + pp.tech.length }} short phrases that make Claude give you better results. Copy one, add it to your prompt, done.</p>
   </div>
 </section>
 
@@ -66,10 +81,18 @@
       <fieldset class="pp-step pp-ticks">
         <legend><span class="pp-sn">4</span> Power phrases <span class="pp-count" data-pp-count aria-live="polite">0 of 3</span></legend>
         <div class="pp-tick-grid">
-        {%- for p in pp.phrases %}{% if p.add %}
+        {%- for p in pp.phrases %}{% if p.add and not p.more %}
         <label class="pp-tick"><input type="checkbox" value="{{ p.add }}"><span>{{ p.phrase }}</span></label>
         {%- endif %}{% endfor %}
         </div>
+        <details class="pp-more">
+          <summary>{{ icon("chev", "ico ico-sm") }}More phrases</summary>
+          <div class="pp-tick-grid">
+          {%- for p in pp.phrases %}{% if p.add and p.more %}
+          <label class="pp-tick"><input type="checkbox" value="{{ p.add }}"><span>{{ p.phrase }}</span></label>
+          {%- endif %}{% endfor %}
+          </div>
+        </details>
       </fieldset>
 
       <div class="pp-preview-wrap">
@@ -101,25 +124,45 @@
       <h2 class="pp-goal" id="pp-g-{{ g.key }}">{{ icon(g.icon) }}{{ g.title }}</h2>
       <div class="pp-grid">
         {%- for p in pp.phrases %}{% if p.goal == g.key %}
-        <article class="pp-card">
-          <button type="button" class="pp-chip" data-copy="{{ p.phrase }}" aria-label="Copy phrase: {{ p.phrase }}">
-            <code>{{ p.phrase }}</code><span class="pp-chip-act" aria-hidden="true">{{ icon("copy", "ico ico-sm") }}<span data-copy-label>Copy</span></span>
-          </button>
-          <p class="pp-does">{{ p.does }}</p>
-          {%- if p.example %}
-          <details class="pp-ex">
-            <summary>Example</summary>
-            <p>{{ p.example }}</p>
-            <button type="button" class="pp-ex-copy" data-copy="{{ p.example }}">{{ icon("copy", "ico ico-sm") }}<span data-copy-label>Copy example</span></button>
-          </details>
-          {%- endif %}
-        </article>
+        {{ card(p) }}
         {%- endif %}{% endfor %}
       </div>
       </section>
       {%- endfor %}
       <p class="empty" data-filter-empty hidden>Nothing matches that filter.</p>
     </div>
+
+    <section class="pp-extra" aria-labelledby="pp-ready">
+      <h2 class="pp-goal" id="pp-ready">{{ icon("clipboard") }}Ready-made prompts</h2>
+      <p class="pp-extra-lead">Several phrases already put together. Copy one and fill in the [brackets].</p>
+      <div class="pp-tpls">
+        {%- for t in pp.templates %}
+        <article class="pp-tpl">
+          <div class="pp-tpl-head"><h3>{{ t.title }}</h3><p>{{ t.use }}</p></div>
+          <p class="pp-tpl-text">{{ t.prompt }}</p>
+          <button type="button" class="pp-ex-copy" data-copy="{{ t.prompt }}" aria-label="Copy prompt: {{ t.title }}">{{ icon("copy", "ico ico-sm") }}<span data-copy-label>Copy prompt</span></button>
+        </article>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <details class="pp-tech">
+      <summary>
+        <span class="pp-tech-ico">{{ icon("code") }}</span>
+        <span class="pp-tech-t"><b>For slides and apps</b><small>{{ pp.tech.length }} more phrases for editing PowerPoint files, code and Google Sheets</small></span>
+        {{ icon("chev") }}
+      </summary>
+      {%- for g in pp.tech_groups %}
+      <section class="pp-group" aria-labelledby="pp-t-{{ g.key }}">
+        <h3 class="pp-goal" id="pp-t-{{ g.key }}">{{ icon(g.icon) }}{{ g.title }}</h3>
+        <div class="pp-grid">
+        {%- for p in pp.tech %}{% if p.group == g.key %}
+        {{ card(p) }}
+        {%- endif %}{% endfor %}
+        </div>
+      </section>
+      {%- endfor %}
+    </details>
 
     <div class="notice mt-l">
       {{ icon("spark") }}

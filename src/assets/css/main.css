@@ -945,7 +945,7 @@ dialog.popup .gate-card { width: 100%; }
 /* ===== Justified text: every line of running text ends on the same right edge ===== */
 main p, main li, .lead, .big-quote, .mf-lead, .profile-summary, .ed-intro, .tl-meta {
   text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; }
-.center p, .card-center p, .center .lead, .section-head.center p, .gate-card p, .vcard p, .tags, .btn, .pp-preview,
+.center p, .card-center p, .center .lead, .section-head.center p, .gate-card p, .vcard p, .tags, .btn, .pp-preview, .pp-tpl-text, .pp-tpl-head p,
 .mm-txt, .news-meta, .source, .dd-desc, .crumbs, .tl-type, .talk-type, .kbd, footer p, .notice p { text-align: inherit; }
 .center, .card-center, .section-head.center, .gate-card { text-align: center; }
 
@@ -1101,6 +1101,32 @@ main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !impor
 .pp-top .pp-steps { margin: 0; }
 .pp-band .pp-builder { background: none; border-radius: 0; padding: 0; margin: 0; box-shadow: none; }
 .pp-list { padding-top: clamp(36px, 5vw, 56px); }
+/* More phrases in the builder, ready-made prompts, closed "For slides and apps" section */
+.pp-more { margin-top: 12px; }
+.pp-more summary { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-dark); border-radius: var(--pill); color: var(--sky); font-size: var(--fs-sm); font-weight: 600; cursor: pointer; list-style: none; }
+.pp-more summary::-webkit-details-marker, .pp-tech summary::-webkit-details-marker { display: none; }
+.pp-more summary:hover { border-color: var(--cyan); }
+.pp-more summary .ico, .pp-tech > summary > .ico { transition: transform .2s; }
+.pp-more[open] > summary .ico, .pp-tech[open] > summary > .ico { transform: rotate(180deg); }
+.pp-more .pp-tick-grid { margin-top: 12px; }
+.pp-extra { margin-top: clamp(32px, 4vw, 48px); }
+.pp-extra-lead { margin: -6px 0 16px; color: var(--muted); }
+.pp-tpls { display: grid; gap: 14px; }
+.pp-tpl { display: grid; gap: 12px 28px; align-items: start; padding: 20px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-sm); }
+.pp-tpl h3 { margin: 0 0 4px; font-size: 1.28rem; line-height: 1.15; }
+.pp-tpl-head p { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+.pp-tpl-text { margin: 0; padding: 12px 14px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--paper); font-family: var(--mono); font-size: .84rem; line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; hyphens: none; -webkit-hyphens: none; }
+.pp-tpl .pp-ex-copy { justify-self: start; justify-content: center; min-width: 124px; }
+@media (min-width: 860px) { .pp-tpl { grid-template-columns: 220px minmax(0, 1fr) auto; } }
+.pp-tech { margin-top: clamp(32px, 4vw, 48px); border: 1px solid var(--line); border-radius: var(--r); background: var(--white); box-shadow: var(--shadow-sm); }
+.pp-tech > summary { display: flex; align-items: center; gap: 14px; padding: 18px 20px; cursor: pointer; list-style: none; }
+.pp-tech-ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--cyan-50); color: var(--brand); }
+.pp-tech-t { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.pp-tech-t b { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.1; color: var(--ink); }
+.pp-tech-t small { color: var(--muted); font-size: var(--fs-sm); }
+.pp-tech > .pp-group { margin: 0; padding: 20px; border-top: 1px solid var(--line); }
+.pp-tech .pp-goal { font-size: 1.4rem; }
+@media (min-width: 720px) { .pp-tech .pp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- Start here guide (start-here.html) ---------- */
 .start-job .start-tool { color: var(--ink); margin-bottom: .5em; text-align: left; }
