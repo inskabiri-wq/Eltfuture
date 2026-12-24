@@ -8,15 +8,16 @@
   const now = new Date();
   const today = key(now.getFullYear(), now.getMonth(), now.getDate());
 
-  // One entry per block of days: "2026-11-06/2026-11-08", or several single days split by spaces.
-  const items = [...root.querySelectorAll("[data-ws-past]")].flatMap((row) => {
-    const card = $(`[data-ws-item="${row.dataset.wsPast}"]`);
-    const blocks = row.dataset.days.split(" ").map((b) => { const [from, to = from] = b.split("/"); return { from, to }; });
-    const past = !card || blocks.at(-1).to < today;
-    row.hidden = !past;
-    if (card) card.hidden = past;
-    const el = past ? row : card;
-    return blocks.map((b) => ({ ...b, el, past, title: el.querySelector("h3").textContent }));
+  // One entry per block of days. Each points to what is on the page for it: a card or row coming up, or a past row.
+  const limit = +root.dataset.wsLimit || Infinity;
+  let shownItems = 0;
+  const items = JSON.parse($("[data-ws-data]").textContent).sort((a, b) => a.days[0][0].localeCompare(b.days[0][0])).flatMap((w) => {
+    const next = $(`[data-ws-item="${w.id}"]`), done = $(`[data-ws-past="${w.id}"]`);
+    const past = w.days.at(-1)[1] < today;
+    if (next) next.hidden = past || ++shownItems > limit;
+    if (done) done.hidden = !past;
+    const el = [next, done].find((e) => e && !e.hidden);
+    return w.days.map(([from, to]) => ({ from, to, past, el, id: w.id, title: w.title }));
   });
   $("[data-ws-empty]").hidden = items.some((i) => !i.past);
   if (!items.length) return;
@@ -30,11 +31,12 @@
   const last = Math.max(thisMonth + 11, ...coming);
   let shown = coming[0] ?? thisMonth;
 
-  const show = (it) => {
+  const show = (it, block = "nearest") => {
+    if (!it.el) { location.href = `workshops.html#${it.id}`; return; }
     root.querySelectorAll(".is-on").forEach((e) => e.classList.remove("is-on"));
     it.el.classList.add("is-on");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    it.el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+    it.el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block });
   };
 
   const draw = () => {
@@ -70,6 +72,10 @@
   });
   $("[data-ws-prev]").addEventListener("click", () => { shown--; draw(); });
   $("[data-ws-next]").addEventListener("click", () => { shown++; draw(); });
+  // workshops.html#id, for example from the home page: open that month and show that workshop.
+  const wanted = items.find((i) => `#${i.id}` === location.hash);
+  if (wanted) shown = monthOf(wanted.from);
   draw();
   cal.hidden = false;
+  if (wanted?.el) show(wanted, "center");
 })();

@@ -16,21 +16,10 @@ scripts: [workshops]
 
 <section class="section">
   <div class="wrap ws" data-ws>
-    <div class="ws-cal" data-ws-cal hidden>
-      <div class="ws-cal-head">
-        <button type="button" class="ws-nav" data-ws-prev aria-label="Previous month">{{ icon("chev") }}</button>
-        <h2 data-ws-month aria-live="polite"></h2>
-        <button type="button" class="ws-nav ws-nav-next" data-ws-next aria-label="Next month">{{ icon("chev") }}</button>
-      </div>
-      <div class="ws-week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-      <div class="ws-days" data-ws-days></div>
-      <p class="ws-key"><span><i class="is-next"></i>Coming up</span><span><i></i>Past</span></p>
-      <div class="ws-months" data-ws-months role="group" aria-label="Months with upcoming workshops"></div>
-    </div>
-
+    {% set calHead = "h2" %}{% include "partials/ws-calendar.njk" %}
     <div class="ws-list">
       <h2 class="ws-title">Coming up</h2>
-      {%- for w in workshops %}{% if not (w | isPast) %}
+      {%- for w in workshops | soonestFirst %}{% if not (w | isPast) %}
       <article class="ws-card" id="{{ w.id }}" data-ws-item="{{ w.id }}">
         {%- if w.dates %}
         <p class="ws-date"><b>{{ w.dates.length }}</b><span>dates, {{ w.datesIn }}</span></p>
@@ -73,9 +62,9 @@ scripts: [workshops]
       </div>
 
       <h2 class="ws-title ws-title-past">Past workshops</h2>
-      <div class="ws-past">
+      <div class="ws-box">
         {%- for w in workshops | newestFirst %}
-        <article class="ws-row" data-ws-past="{{ w.id }}" data-days="{% if w.dates %}{% for d in w.dates %}{{ d.day }}{% if not loop.last %} {% endif %}{% endfor %}{% else %}{{ w.day }}{% if w.lastDay %}/{{ w.lastDay }}{% endif %}{% endif %}"{% if not (w | isPast) %} hidden{% endif %}>
+        <article class="ws-row" data-ws-past="{{ w.id }}"{% if not (w | isPast) %} hidden{% endif %}>
           <p class="ws-when"><b>{{ w.day | dayRange(w.lastDay) if not w.dates else w.dates.length + " dates" }}</b> <span>{{ w.day | monthYear }}</span></p>
           <div>
             <p class="talk-place">{{ w.type }}</p>

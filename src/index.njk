@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 permalink: index.html
 bodyClass: home
-scripts: [news, contact]
+scripts: [news, contact, workshops]
 ---
 {% from "partials/icons.njk" import icon %}
 {%- set projectCount = (site.pages | where("group", "projects") | whereNot("kind", "hub")).length -%}
@@ -46,6 +46,34 @@ scripts: [news, contact]
       <a class="btn btn-ink" href="news.html">{{ icon("news", "ico ico-sm") }} All news <span class="news-count"><span data-news-total>{{ news.length }}</span> articles</span></a>
     </div>
     <div class="grid grid-3" data-news-feed="3"></div>
+  </div>
+</section>
+
+<section class="section-tight" id="workshops">
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="section-head mb-0">
+        <p class="eyebrow">Workshops</p>
+        <h2 class="h-section">What’s <em>coming up</em></h2>
+      </div>
+      <a class="btn btn-ink" href="workshops.html">{{ icon("calendar", "ico ico-sm") }} All workshops</a>
+    </div>
+    <div class="ws ws-home" data-ws data-ws-limit="4">
+      {% set calHead = "h3" %}{% include "partials/ws-calendar.njk" %}
+      <div class="ws-box">
+        {%- for w in workshops | soonestFirst %}{% if not (w | isPast) %}
+        <a class="ws-row" href="workshops.html#{{ w.id }}" data-ws-item="{{ w.id }}">
+          <p class="ws-when"><b>{{ w.dates.length if w.dates else (w.day | dayRange(w.lastDay)) }}</b> <span>{% if w.dates %}dates, {{ w.datesIn }}{% else %}{{ w.day | monthYear }}{% endif %}</span></p>
+          <div>
+            <p class="talk-place">{{ w.type }}</p>
+            <h3>{{ w.title }}</h3>
+            <p class="ws-where">{{ w.place }} · {{ w.audience }}</p>
+          </div>
+        </a>
+        {%- endif %}{% endfor %}
+        <p class="ws-none" data-ws-empty hidden>No dates right now. New workshops will appear here as soon as they are confirmed.</p>
+      </div>
+    </div>
   </div>
 </section>
 

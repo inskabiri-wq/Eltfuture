@@ -26,6 +26,9 @@ export default function (eleventyConfig) {
   // Workshops: the day of the build in Istanbul decides which ones are already past (the page checks again by itself).
   const buildDay = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Istanbul" });
   eleventyConfig.addFilter("isPast", (w) => (w.lastDay || w.day) < buildDay);
+  eleventyConfig.addFilter("soonestFirst", (list) => [...list].sort((a, b) => a.day.localeCompare(b.day)));
+  // What the calendar needs to know: id, title and blocks of days [[from, to], …].
+  eleventyConfig.addFilter("calendarData", (list) => list.map((w) => ({ id: w.id, title: w.title, days: (w.dates || [w]).map((d) => [d.day, d.lastDay || d.day]) })));
   eleventyConfig.addFilter("newestFirst", (list) => [...list].sort((a, b) => b.day.localeCompare(a.day)));
 
   // One build id per build: used for the service worker cache and asset cache-busting.

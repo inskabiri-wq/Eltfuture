@@ -1169,7 +1169,7 @@ main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !impor
 @media (min-width: 960px) { .ws { grid-template-columns: 380px minmax(0, 1fr); } .ws-cal { position: sticky; top: calc(var(--header-h) + 20px); } }
 .ws-cal { padding: 22px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
 .ws-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-.ws-cal-head h2 { margin: 0; font-size: 1.6rem; line-height: 1.1; }
+.ws-month-name { margin: 0; font-size: 1.6rem; line-height: 1.1; }
 .ws-nav { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; }
 .ws-nav .ico { transform: rotate(90deg); }
 .ws-nav-next .ico { transform: rotate(-90deg); }
@@ -1220,7 +1220,7 @@ main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !impor
 .ws-empty p { margin: 0; color: var(--muted); }
 .ws-title { margin: 0; font-size: clamp(1.7rem, 1.4rem + 1vw, 2.2rem); line-height: 1.1; }
 .ws-title-past { margin-top: 22px; }
-.ws-past { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 4px clamp(20px, 3vw, 30px); box-shadow: var(--shadow-sm); }
+.ws-box { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 4px clamp(20px, 3vw, 30px); box-shadow: var(--shadow-sm); }
 .ws-row { display: grid; gap: 6px 30px; margin: 0 -14px; padding: 20px 14px; border-radius: 14px; scroll-margin: calc(var(--header-h) + 20px) 0 90px; transition: box-shadow .2s; }
 .ws-row:not([hidden]) ~ .ws-row:not([hidden]) { border-top: 1px solid var(--line); border-top-left-radius: 0; border-top-right-radius: 0; }
 @media (min-width: 620px) { .ws-row { grid-template-columns: 118px minmax(0, 1fr); } }
@@ -1233,6 +1233,12 @@ main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !impor
 .ws-talks { margin: 8px 0 0; padding-left: 18px; font-size: .95rem; color: var(--steel); }
 .ws-talks li { margin: 0 0 4px; text-align: left; }
 .ws-where { margin: 8px 0 0; font-size: .92rem; color: var(--muted); text-align: left; }
+.ws-home { align-items: stretch; }
+.ws-home .ws-cal { position: static; }
+.ws-home .ws-box { display: grid; align-content: space-evenly; }
+a.ws-row { color: inherit; text-decoration: none; }
+a.ws-row:hover h3 { color: var(--brand); }
+.ws-none { margin: 0; padding: 20px 0; align-self: center; color: var(--muted); text-align: left; }
 .ws-more { margin: 4px 0 0; font-size: .95rem; color: var(--muted); }
 .ws-more a { color: var(--brand); }
 
