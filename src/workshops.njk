@@ -1,0 +1,64 @@
+---
+layout: layouts/base.njk
+permalink: workshops.html
+bodyClass: dark-top
+scripts: [workshops]
+---
+{% from "partials/icons.njk" import icon %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("calendar") }}</div>
+    <p class="eyebrow">Prep AI · Workshops</p>
+    <h1>Upcoming Workshops</h1>
+    <p class="lead">Where and when to join our next workshops, sessions and conference talks.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap ws" data-ws>
+    <div class="ws-cal" data-ws-cal hidden>
+      <div class="ws-cal-head">
+        <button type="button" class="ws-nav" data-ws-prev aria-label="Previous month">{{ icon("chev") }}</button>
+        <h2 data-ws-month aria-live="polite"></h2>
+        <button type="button" class="ws-nav ws-nav-next" data-ws-next aria-label="Next month">{{ icon("chev") }}</button>
+      </div>
+      <div class="ws-week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="ws-days" data-ws-days></div>
+      <div class="ws-months" data-ws-months role="group" aria-label="Months with workshops"></div>
+    </div>
+
+    <div class="ws-list">
+      {%- for w in workshops %}
+      <article class="ws-card" id="{{ w.id }}" data-day="{{ w.day }}" data-last="{{ w.lastDay or w.day }}">
+        <p class="ws-date"><b>{{ w.day | dayRange(w.lastDay) }}</b><span>{{ w.day | monthYear }}</span></p>
+        <div class="ws-main">
+          <p class="talk-place">{{ w.type }}</p>
+          <h3>{{ w.title }}</h3>
+          <ul class="ws-facts">
+            {%- if w.time %}<li>{{ icon("clock", "ico ico-sm") }}{{ w.time }}</li>{% endif %}
+            <li>{{ icon("pin", "ico ico-sm") }}{{ w.place }}</li>
+            <li>{{ icon("users", "ico ico-sm") }}{{ w.audience }}</li>
+          </ul>
+          <p class="ws-about">{{ w.about }}</p>
+          {%- if w.sessions %}
+          <ol class="ws-sessions">
+            {%- for s in w.sessions %}
+            <li><b>{{ s.title }}</b><span>{{ s.when }}</span></li>
+            {%- endfor %}
+          </ol>
+          {%- endif %}
+          <div class="ws-actions">
+            <a class="ws-add" href="workshops/{{ w.id }}.ics" download="{{ w.id }}.ics">{{ icon("calendar", "ico ico-sm") }}Add to my calendar</a>
+            {%- if w.href %}<a class="arrow-link" href="{{ w.href }}" target="_blank" rel="noopener">{{ w.linkLabel }} {{ icon("arrow") }}</a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {%- endfor %}
+      <div class="ws-empty" data-ws-empty{% if workshops.length %} hidden{% endif %}>
+        <h3>No dates right now</h3>
+        <p>New workshops will appear here as soon as they are confirmed.</p>
+      </div>
+      <p class="ws-more">Looking for past talks? See <a href="events.html">Events</a>.</p>
+    </div>
+  </div>
+</section>

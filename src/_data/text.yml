@@ -327,12 +327,14 @@ event:
       upcoming: true
       title: Eaquals International Conference 2027
       meta: Seville, Spain · 11–13 March 2027
-      note: Two sessions accepted
+      note: Three sessions accepted
       href: https://www.eaquals.org/
       sessions:
         - title: Mediating AI Use in ELT
           type: Accepted session
         - title: What the Numbers Tell Us
+          type: Accepted session
+        - title: "Reclaiming Class Time: Practical Automations for Speaking and Vocabulary Preparation"
           type: Accepted session
     - place: Tokat · November 2026
       photo: presenting-inged

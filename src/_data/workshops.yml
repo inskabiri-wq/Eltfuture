@@ -1,0 +1,33 @@
+# Upcoming workshops and talks, shown on workshops.html (calendar + list).
+# Past ones disappear from the page by themselves after their last day.
+# day / lastDay – YYYY-MM-DD in quotes. time – as people read it, with the place's own time zone.
+# utcStart / utcEnd – only for one-session events: used by "Add to my calendar" (YYYYMMDDTHHMMSSZ).
+# Never put here: co-presenters' names, private client sessions, or dates the organiser has not announced.
+- id: study-smarter-with-ai
+  title: "Study Smarter, Not Just Faster: AI-Supported Learning"
+  type: Student session
+  day: "2027-01-12"
+  time: "13:00–14:00 (Istanbul)"
+  place: Altınbaş University, Istanbul
+  audience: For the host university's students
+  about: Easy ways to study with AI, a few quick AI games, and how to use AI the right way.
+  utcStart: 20270112T100000Z
+  utcEnd: 20270112T110000Z
+
+- id: eaquals-seville-2027
+  title: Eaquals International Conference 2027
+  type: Conference talks
+  day: "2027-03-11"
+  lastDay: "2027-03-13"
+  place: Seville, Spain
+  audience: Conference registration needed
+  about: Three sessions on using AI well in language teaching.
+  sessions:
+    - title: Mediating AI Use in ELT
+      when: Time to be announced
+    - title: What the Numbers Tell Us
+      when: Time to be announced
+    - title: "Reclaiming Class Time: Practical Automations for Speaking and Vocabulary Preparation"
+      when: Saturday 13 March, 14:00 (Seville)
+  href: https://www.eaquals.org/
+  linkLabel: Conference website

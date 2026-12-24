@@ -1163,3 +1163,64 @@ main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !impor
 .wide-photo figcaption { margin-top: 10px; font-size: var(--fs-sm); color: var(--muted); }
 .talk-photo { margin: 0; }
 .talk-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r); }
+
+/* ---------- Upcoming workshops: month calendar + list ---------- */
+.ws { display: grid; gap: clamp(24px, 4vw, 48px); align-items: start; }
+@media (min-width: 960px) { .ws { grid-template-columns: 380px minmax(0, 1fr); } .ws-cal { position: sticky; top: calc(var(--header-h) + 20px); } }
+.ws-cal { padding: 22px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
+.ws-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.ws-cal-head h2 { margin: 0; font-size: 1.6rem; line-height: 1.1; }
+.ws-nav { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; }
+.ws-nav .ico { transform: rotate(90deg); }
+.ws-nav-next .ico { transform: rotate(-90deg); }
+.ws-nav:hover:not(:disabled) { border-color: var(--cyan); background: var(--cyan-50); }
+.ws-nav:disabled { opacity: .35; cursor: default; }
+.ws-week, .ws-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; }
+.ws-week { margin-bottom: 6px; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+.ws-days { row-gap: 4px; }
+.ws-day { display: grid; place-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: .95rem; color: var(--steel); }
+.ws-day.is-today { font-weight: 700; color: var(--brand); box-shadow: inset 0 0 0 1px var(--line); border-radius: 12px; }
+.ws-day.has-ws { background: var(--ink); color: #fff; font-weight: 700; border-radius: 12px; cursor: pointer; }
+.ws-day.has-ws:hover { background: var(--brand); }
+.ws-day.has-next { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.ws-day.has-prev { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.ws-months { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.ws-month { min-height: 38px; padding: 0 14px; border-radius: var(--pill); border: 1px solid var(--line); background: var(--white); font-size: var(--fs-sm); font-weight: 600; color: var(--brand); cursor: pointer; }
+.ws-month[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.ws-list { display: grid; gap: 18px; min-width: 0; }
+.ws-card, .ws-empty { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(20px, 3vw, 30px); box-shadow: var(--shadow-sm); }
+.ws-card { display: grid; gap: 16px 30px; scroll-margin: calc(var(--header-h) + 20px) 0 90px; transition: border-color .2s, box-shadow .2s; }
+@media (min-width: 620px) { .ws-card { grid-template-columns: 118px minmax(0, 1fr); } }
+.ws-card.is-on { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), var(--shadow-sm); }
+.ws-date { margin: 0; display: grid; gap: 6px; align-content: start; }
+.ws-date b { font-family: var(--serif); font-weight: 400; font-size: 3rem; line-height: .95; color: var(--ink); white-space: nowrap; }
+.ws-date span { font-size: var(--fs-sm); font-weight: 600; color: var(--brand); }
+@media (max-width: 619px) { .ws-date { display: flex; align-items: baseline; gap: 12px; } .ws-date b { font-size: 2.6rem; } }
+.ws-main .talk-place { margin: 0 0 6px; }
+.ws-main h3 { margin: 0 0 12px; font-size: clamp(1.5rem, 1.3rem + .7vw, 1.9rem); line-height: 1.12; }
+.ws-facts { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .92rem; color: var(--steel); }
+.ws-facts li { display: inline-flex; align-items: center; gap: 7px; text-align: left; }
+.ws-facts .ico { color: var(--brand); }
+.ws-about { margin: 0; color: var(--muted); }
+.ws-sessions { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.ws-sessions li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); text-align: left; }
+.ws-sessions b { font-weight: 600; color: var(--ink); line-height: 1.4; }
+.ws-sessions span { font-size: .88rem; color: var(--muted); }
+.ws-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 18px; }
+.ws-add { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: var(--pill); border: 1px solid var(--line); background: var(--white); font-size: var(--fs-sm); font-weight: 700; color: var(--brand); text-decoration: none; }
+.ws-add:hover { border-color: var(--cyan); background: var(--cyan-50); }
+.ws-empty h3 { margin: 0 0 6px; }
+.ws-empty p { margin: 0; color: var(--muted); }
+.ws-more { margin: 4px 0 0; font-size: .95rem; color: var(--muted); }
+.ws-more a { color: var(--brand); }
+
+/* The last menu opens towards the left, so it never makes the page wider than the screen */
+@media (min-width: 900px) {
+  .nav-list > .nav-item:last-child .dropdown { left: auto; right: 0; transform: translate(0, 8px); }
+  .nav-list > .nav-item:last-child:hover .dropdown, .nav-list > .nav-item:last-child.is-open .dropdown { transform: translate(0, 0); }
+}
+
+/* Five cards without a lonely last one: two in the first row, three in the second */
+@media (min-width: 700px) { .grid-five { grid-template-columns: repeat(6, minmax(0, 1fr)); } .grid-five > * { grid-column: span 3; } .grid-five > :last-child { grid-column: span 6; } }
+@media (min-width: 960px) { .grid-five > :nth-child(n + 3) { grid-column: span 2; } }
+.talk-title { text-align: left; }

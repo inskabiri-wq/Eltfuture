@@ -19,6 +19,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
   eleventyConfig.addFilter("host", (href) => { try { return new URL(href).hostname.replace(/^www\./, ""); } catch { return ""; } });
 
+  // Dates on workshops.html: "11–13" and "March 2027".
+  eleventyConfig.addFilter("dayRange", (from, to) => (to && to !== from ? `${+from.slice(8)}–${+to.slice(8)}` : String(+from.slice(8))));
+  eleventyConfig.addFilter("monthYear", (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }));
+
   // One build id per build: used for the service worker cache and asset cache-busting.
   const buildId = Date.now().toString(36);
   eleventyConfig.addGlobalData("buildId", buildId);

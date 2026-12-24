@@ -199,3 +199,48 @@ testing-roadmap.html:
   lead: >-
     The Testing Unit's initiatives for 2025–2026 in one live view: what is planned, in progress, paused and
     done, with the progress of each initiative.
+
+# Features only. Never put real teachers, classes, hours, rules or timetables from the app here.
+teacher-scheduler.html:
+  shot: assets/img/apps/teacher-scheduler.webp
+  shotAlt: The Teacher Scheduler sign-in page, beside a picture of a calm white building by the water.
+  shotNote: The sign-in page of the app.
+  eyebrow: Projects · Timetables
+  title: Teacher Scheduler
+  lead: >-
+    Builds a teaching timetable step by step. You add your week, classes, teachers and rules. The app
+    suggests a timetable and shows every conflict at once, and nothing is final until you confirm it.
+  facts: [Sign-in required, Separate space for each university, No student data]
+  cardsKicker: What it does
+  cardsTitle: The hard part, done with you
+  cards:
+    - icon: calendar
+      title: Suggests the week
+      text: Teachers for every class and a full timetable that follows your own rules.
+    - icon: shield
+      title: Shows every conflict
+      text: Double bookings, missing hours and long gaps appear as soon as something changes.
+    - icon: users
+      title: Finds a substitute
+      text: When a teacher is away, it suggests a colleague for each lesson and says why.
+  howTitle: The app suggests, you decide
+  howLead: A guided setup with Next and Back. Each step is checked before you go on.
+  steps:
+    - title: Set up the week
+      text: Add days, lesson times, classes and rooms, or import your lists from Excel or Word.
+    - title: Add teachers and rules
+      text: Enter weekly hours and availability, then choose which rules are a must and which are a wish.
+    - title: Check and change
+      text: Move lessons by click or drag. The app shows where a lesson fits and what it changes.
+    - title: Confirm and export
+      text: Confirm the timetable and download it for Word, PDF or a calendar.
+  extras:
+    - icon: loop
+      title: Work together
+      text: Several admins can work at the same time. Changes are saved by themselves, with a history.
+    - icon: globe
+      title: Open to other universities
+      text: A new university can ask for an account. Each one sees only its own timetables.
+  access: >-
+    The app opens only with a confirmed e-mail, and an invitation from your university or an approved
+    request. This page shows no real teachers, classes or timetables.
