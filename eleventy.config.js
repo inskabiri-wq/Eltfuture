@@ -23,6 +23,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("dayRange", (from, to) => (to && to !== from ? `${+from.slice(8)}–${+to.slice(8)}` : String(+from.slice(8))));
   eleventyConfig.addFilter("monthYear", (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }));
 
+  // Workshops: the day of the build in Istanbul decides which ones are already past (the page checks again by itself).
+  const buildDay = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Istanbul" });
+  eleventyConfig.addFilter("isPast", (w) => (w.lastDay || w.day) < buildDay);
+  eleventyConfig.addFilter("newestFirst", (list) => [...list].sort((a, b) => b.day.localeCompare(a.day)));
+
   // One build id per build: used for the service worker cache and asset cache-busting.
   const buildId = Date.now().toString(36);
   eleventyConfig.addGlobalData("buildId", buildId);

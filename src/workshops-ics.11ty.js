@@ -1,6 +1,7 @@
 // One small calendar file per workshop: workshops/<id>.ics ("Add to my calendar").
+const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Istanbul" });
 export const data = {
-  pagination: { data: "workshops", size: 1, alias: "w" },
+  pagination: { data: "workshops", size: 1, alias: "w", before: (all) => all.filter((w) => (w.lastDay || w.day) >= today) },
   permalink: ({ w }) => `workshops/${w.id}.ics`,
   eleventyExcludeFromCollections: true,
 };
@@ -20,12 +21,14 @@ const fold = (line) => {
 };
 
 export function render({ w, site }) {
-  const when = w.utcStart
-    ? [`DTSTART:${w.utcStart}`, `DTEND:${w.utcEnd}`]
-    : [`DTSTART;VALUE=DATE:${ymd(w.day)}`, `DTEND;VALUE=DATE:${ymd(nextDay(w.lastDay || w.day))}`];
   const about = [w.about, ...(w.sessions || []).map((s) => `${s.title} (${s.when})`), `${site.url}/workshops.html`].join("\n");
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Prep AI//Workshops//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
-    `UID:${w.id}@eltfuture.com`, `DTSTAMP:${ymd(w.day)}T000000Z`, ...when,
+  // A workshop with several dates gives one calendar entry per date.
+  const events = (w.dates || [w]).map((d, i) => ["BEGIN:VEVENT",
+    `UID:${w.id}${i ? `-${i + 1}` : ""}@eltfuture.com`, `DTSTAMP:${ymd(d.day)}T000000Z`,
+    ...(d.utcStart
+      ? [`DTSTART:${d.utcStart}`, `DTEND:${d.utcEnd}`]
+      : [`DTSTART;VALUE=DATE:${ymd(w.day)}`, `DTEND;VALUE=DATE:${ymd(nextDay(w.lastDay || w.day))}`]),
     `SUMMARY:${esc(w.title)}`, `LOCATION:${esc(w.place)}`, `DESCRIPTION:${esc(about)}`, `URL:${site.url}/workshops.html`,
-    "END:VEVENT", "END:VCALENDAR", ""].map(fold).join("\r\n");
+    "END:VEVENT"]).flat();
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Prep AI//Workshops//EN", "CALSCALE:GREGORIAN", ...events, "END:VCALENDAR", ""].map(fold).join("\r\n");
 }

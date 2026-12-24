@@ -1,11 +1,25 @@
-# Upcoming workshops and talks, shown on workshops.html (calendar + list).
-# Past ones disappear from the page by themselves after their last day.
+# All workshops and talks since January 2026, shown on workshops.html (calendar + list).
+# Upcoming ones show as cards. After their last day they move to "Past workshops" by themselves.
 # day / lastDay – YYYY-MM-DD in quotes. time – as people read it, with the place's own time zone.
-# utcStart / utcEnd – only for one-session events: used by "Add to my calendar" (YYYYMMDDTHHMMSSZ).
-# Never put here: co-presenters' names, private client sessions, or dates the organiser has not announced.
+# dates – only when the same session runs on several days: [{ day, label, time, utcStart, utcEnd }];
+#   datesIn is the short text beside the number of dates.
+# utcStart / utcEnd – used by "Add to my calendar" (YYYYMMDDTHHMMSSZ).
+# Never put here: co-presenters' names, school or client names we have no permission for,
+# private client sessions, or dates the organiser has not announced (unless the site owner says yes).
+- id: claude-for-coordinators
+  title: Claude Workshop for Coordinators
+  type: In-house workshop
+  day: "2026-12-25"
+  time: "10:00–13:00 (Istanbul)"
+  place: Istanbul
+  audience: By invitation, for programme coordinators
+  about: "A hands-on morning with Claude: calendar, files, shared sheets, skills and agents."
+  utcStart: 20261225T070000Z
+  utcEnd: 20261225T100000Z
+
 - id: study-smarter-with-ai
   title: "Study Smarter, Not Just Faster: AI-Supported Learning"
-  type: Student session
+  type: Oxford University Press session
   day: "2027-01-12"
   time: "13:00–14:00 (Istanbul)"
   place: Altınbaş University, Istanbul
@@ -13,6 +27,21 @@
   about: Easy ways to study with AI, a few quick AI games, and how to use AI the right way.
   utcStart: 20270112T100000Z
   utcEnd: 20270112T110000Z
+
+- id: ai-basics-for-trainers
+  title: AI Basics and Prompt Writing for Trainers
+  type: Speexx Campus masterclass
+  day: "2027-01-20"
+  lastDay: "2027-02-05"
+  datesIn: Jan–Feb
+  time: 45 minutes
+  place: Online
+  audience: For Speexx trainers
+  about: A simple way to write prompts that give a usable answer the first time, and how to check AI output before it reaches a learner.
+  dates:
+    - { day: "2027-01-20", label: Wednesday 20 January 2027, time: "18:00–18:45 Istanbul (16:00 CET)", utcStart: 20270120T150000Z, utcEnd: 20270120T154500Z }
+    - { day: "2027-01-29", label: Friday 29 January 2027, time: "10:00–10:45 Istanbul (08:00 CET)", utcStart: 20270129T070000Z, utcEnd: 20270129T074500Z }
+    - { day: "2027-02-05", label: Friday 5 February 2027, time: "18:00–18:45 Istanbul (16:00 CET)", utcStart: 20270205T150000Z, utcEnd: 20270205T154500Z }
 
 - id: eaquals-seville-2027
   title: Eaquals International Conference 2027
@@ -31,3 +60,65 @@
       when: Saturday 13 March, 14:00–15:00 (Seville)
   href: https://www.eaquals.org/
   linkLabel: Conference website
+
+# ---- Already given in 2026 ----
+- id: oup-materials-design-2026
+  title: "Effective Digital Tools in Teaching and Learning Processes: AI-Assisted Materials Design"
+  type: Oxford University Press workshop
+  day: "2026-11-20"
+  place: Altınbaş University, Istanbul
+  audience: University English teachers
+
+- id: inged-tokat-2026
+  title: 23rd INGED International ELT Conference
+  type: Conference workshops
+  day: "2026-11-06"
+  lastDay: "2026-11-08"
+  place: Tokat, Türkiye
+  audience: English teachers and researchers
+  sessions:
+    - title: "Practical AI Mediation for Classroom Communication: Automating Speaking and Vocabulary Tasks"
+    - title: "Mediating AI Use in a University Prep Programme: From Policy to Classroom Practice"
+
+- id: oup-integrating-ai-2026
+  title: Integrating AI into the Language Classroom
+  type: Oxford University Press workshop
+  day: "2026-10-24"
+  place: Istanbul
+  audience: K–12 English teachers
+
+- id: oup-enriching-elt-2026
+  title: Enriching ELT Lessons with Different AI Activities
+  type: Oxford University Press webinar
+  day: "2026-09-09"
+  place: Online
+  audience: Primary and secondary English teachers
+
+- id: tesol-bodrum-2026
+  title: 7th TESOL Türkiye International ELT Conference
+  type: Conference talks
+  day: "2026-05-15"
+  lastDay: "2026-05-16"
+  place: Bodrum, Türkiye
+  audience: English teachers and researchers
+  sessions:
+    - title: "Mediating AI Use in ELT: From Policy to Classroom Practice in a Turkish University"
+    - title: "Practical AI Mediation for Classroom Communication: Automating Speaking and Vocabulary Tasks with Agents and Artifacts"
+    - title: "Reframing AI in EAP Writing: From Research Findings to Classroom Practice"
+
+- id: ai-course-istanbul-2026
+  title: "Universities in the Age of Automation: AI as a Partner for Productivity and Effectiveness"
+  type: Teacher training course
+  day: "2026-03-26"
+  place: Istanbul
+  audience: English teachers on a two-day AI course
+
+- id: eaquals-berlin-2026
+  title: Eaquals International Conference 2026
+  type: Conference talk
+  day: "2026-03-12"
+  lastDay: "2026-03-14"
+  place: Berlin, Germany
+  audience: Language school leaders and teachers
+  sessions:
+    - title: "Schools in the Age of Automation: AI as a Managerial Partner for Productivity and Effectiveness"

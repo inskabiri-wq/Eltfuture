@@ -94,7 +94,7 @@
     { "file": "events.html", "title": "Events", "group": "updates", "kind": "page", "icon": "mic", "tag": "Conferences",
       "description": "Our Eaquals-funded event, and the conferences where we presented: Eaquals Malta 2025, Berlin 2026 and Seville 2027, TESOL Türkiye Bodrum 2026 and INGED Tokat 2026." },
     { "file": "workshops.html", "title": "Workshops", "group": "updates", "kind": "page", "icon": "calendar", "tag": "Calendar",
-      "description": "A calendar of our upcoming workshops, sessions and conference talks." },
+      "description": "A calendar of our workshops, sessions and conference talks, coming up and past." },
     { "file": "articles.html", "title": "Articles", "group": "updates", "kind": "page", "icon": "doc", "tag": "Reading",
       "description": "Featured articles, educational videos and essential resources on AI in language education." },
     { "file": "about-us.html", "title": "About us", "group": "about", "kind": "page", "icon": "users",

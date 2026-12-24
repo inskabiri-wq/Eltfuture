@@ -9,8 +9,8 @@ scripts: [workshops]
   <div class="wrap">
     <div class="page-hero-icon">{{ icon("calendar") }}</div>
     <p class="eyebrow">Prep AI · Workshops</p>
-    <h1>Upcoming Workshops</h1>
-    <p class="lead">Where and when to join our next workshops, sessions and conference talks.</p>
+    <h1>Workshops</h1>
+    <p class="lead">Our next workshops and talks, and the ones already given.</p>
   </div>
 </section>
 
@@ -24,13 +24,19 @@ scripts: [workshops]
       </div>
       <div class="ws-week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
       <div class="ws-days" data-ws-days></div>
-      <div class="ws-months" data-ws-months role="group" aria-label="Months with workshops"></div>
+      <p class="ws-key"><span><i class="is-next"></i>Coming up</span><span><i></i>Past</span></p>
+      <div class="ws-months" data-ws-months role="group" aria-label="Months with upcoming workshops"></div>
     </div>
 
     <div class="ws-list">
-      {%- for w in workshops %}
-      <article class="ws-card" id="{{ w.id }}" data-day="{{ w.day }}" data-last="{{ w.lastDay or w.day }}">
+      <h2 class="ws-title">Coming up</h2>
+      {%- for w in workshops %}{% if not (w | isPast) %}
+      <article class="ws-card" id="{{ w.id }}" data-ws-item="{{ w.id }}">
+        {%- if w.dates %}
+        <p class="ws-date"><b>{{ w.dates.length }}</b><span>dates, {{ w.datesIn }}</span></p>
+        {%- else %}
         <p class="ws-date"><b>{{ w.day | dayRange(w.lastDay) }}</b><span>{{ w.day | monthYear }}</span></p>
+        {%- endif %}
         <div class="ws-main">
           <p class="talk-place">{{ w.type }}</p>
           <h3>{{ w.title }}</h3>
@@ -40,6 +46,13 @@ scripts: [workshops]
             <li>{{ icon("users", "ico ico-sm") }}{{ w.audience }}</li>
           </ul>
           <p class="ws-about">{{ w.about }}</p>
+          {%- if w.dates %}
+          <ol class="ws-sessions">
+            {%- for d in w.dates %}
+            <li><b>{{ d.label }}</b><span>{{ d.time }}</span></li>
+            {%- endfor %}
+          </ol>
+          {%- endif %}
           {%- if w.sessions %}
           <ol class="ws-sessions">
             {%- for s in w.sessions %}
@@ -53,12 +66,33 @@ scripts: [workshops]
           </div>
         </div>
       </article>
-      {%- endfor %}
-      <div class="ws-empty" data-ws-empty{% if workshops.length %} hidden{% endif %}>
+      {%- endif %}{% endfor %}
+      <div class="ws-empty" data-ws-empty hidden>
         <h3>No dates right now</h3>
         <p>New workshops will appear here as soon as they are confirmed.</p>
       </div>
-      <p class="ws-more">Looking for past talks? See <a href="events.html">Events</a>.</p>
+
+      <h2 class="ws-title ws-title-past">Past workshops</h2>
+      <div class="ws-past">
+        {%- for w in workshops | newestFirst %}
+        <article class="ws-row" data-ws-past="{{ w.id }}" data-days="{% if w.dates %}{% for d in w.dates %}{{ d.day }}{% if not loop.last %} {% endif %}{% endfor %}{% else %}{{ w.day }}{% if w.lastDay %}/{{ w.lastDay }}{% endif %}{% endif %}"{% if not (w | isPast) %} hidden{% endif %}>
+          <p class="ws-when"><b>{{ w.day | dayRange(w.lastDay) if not w.dates else w.dates.length + " dates" }}</b> <span>{{ w.day | monthYear }}</span></p>
+          <div>
+            <p class="talk-place">{{ w.type }}</p>
+            <h3>{{ w.title }}</h3>
+            {%- if w.sessions %}
+            <ul class="ws-talks">
+              {%- for s in w.sessions %}
+              <li>{{ s.title }}</li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+            <p class="ws-where">{{ w.place }} · {{ w.audience }}</p>
+          </div>
+        </article>
+        {%- endfor %}
+      </div>
+      <p class="ws-more">Photos and details of the conference talks are on <a href="events.html">Events</a>.</p>
     </div>
   </div>
 </section>
