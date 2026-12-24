@@ -51,6 +51,7 @@ scripts: [workshops]
           {%- endif %}
           <div class="ws-actions">
             <a class="ws-add" href="workshops/{{ w.id }}.ics" download="{{ w.id }}.ics">{{ icon("calendar", "ico ico-sm") }}Add to my calendar</a>
+            {%- if text.event.talks | findBy("id", w.id) %}<a class="arrow-link" href="events.html#{{ w.id }}">More on Events {{ icon("arrow") }}</a>{% endif %}
             {%- if w.href %}<a class="arrow-link" href="{{ w.href }}" target="_blank" rel="noopener">{{ w.linkLabel }} {{ icon("arrow") }}</a>{% endif %}
           </div>
         </div>
@@ -77,11 +78,15 @@ scripts: [workshops]
             </ul>
             {%- endif %}
             <p class="ws-where">{{ w.place }} · {{ w.audience }}</p>
+            {%- set ev = text.event.talks | findBy("id", w.id) %}
+            {%- if ev %}
+            <a class="arrow-link" href="events.html#{{ w.id }}">{{ "Photos and details" if ev.photo else "More on Events" }} {{ icon("arrow") }}</a>
+            {%- endif %}
           </div>
         </article>
         {%- endfor %}
       </div>
-      <p class="ws-more">Photos and details of the conference talks are on <a href="events.html">Events</a>.</p>
+      <p class="ws-more">Our 2025 event and conference are on <a href="events.html">Events</a>.</p>
     </div>
   </div>
 </section>

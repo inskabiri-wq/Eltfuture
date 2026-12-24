@@ -691,7 +691,7 @@ dialog.popup .gate-card { width: 100%; }
 .talk-sessions li { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .talk-type { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mist); }
 .talk-title { font-weight: 600; color: var(--ink); line-height: 1.4; }
-.talk .arrow-link { margin-top: auto; }
+.talk-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: auto 0 0; }
 
 /* About us: coordinator profile */
 .profile .eyebrow { color: var(--sky); }
@@ -1231,6 +1231,7 @@ main h3.profile-h { font-family: var(--mono) !important; font-weight: 500 !impor
 .ws-row .talk-place { margin: 0 0 4px; }
 .ws-row h3 { margin: 0; font-size: 1.3rem; line-height: 1.2; }
 .ws-talks { margin: 8px 0 0; padding-left: 18px; font-size: .95rem; color: var(--steel); }
+.ws-row .arrow-link { margin-top: 10px; }
 .ws-talks li { margin: 0 0 4px; text-align: left; }
 .ws-where { margin: 8px 0 0; font-size: .92rem; color: var(--muted); text-align: left; }
 .ws-home { align-items: stretch; }

@@ -53,10 +53,13 @@
   about: Three sessions on using AI well in language teaching.
   sessions:
     - title: What the Numbers Tell Us
+      type: Accepted session
       when: Friday 12 March, 13:45–14:25 (Seville)
     - title: "Mediating AI Use in ELT: From Policy to Classroom Practice"
+      type: Accepted session
       when: Friday 12 March, 14:35–15:15 (Seville)
     - title: "Reclaiming Class Time: Practical Automations for Speaking and Vocabulary Preparation"
+      type: Accepted session
       when: Saturday 13 March, 14:00–15:00 (Seville)
   href: https://www.eaquals.org/
   linkLabel: Conference website
@@ -85,7 +88,9 @@
   audience: English teachers and researchers
   sessions:
     - title: "Practical AI Mediation for Classroom Communication: Automating Speaking and Vocabulary Tasks"
+      type: Workshop
     - title: "Mediating AI Use in a University Prep Programme: From Policy to Classroom Practice"
+      type: Workshop / Demonstration
 
 - id: oup-integrating-ai-2026
   title: Integrating AI into the Language Classroom
@@ -110,8 +115,11 @@
   audience: English teachers and researchers
   sessions:
     - title: "Mediating AI Use in ELT: From Policy to Classroom Practice in a Turkish University"
+      type: Interactive paper
     - title: "Practical AI Mediation for Classroom Communication: Automating Speaking and Vocabulary Tasks with Agents and Artifacts"
+      type: Interactive paper
     - title: "Reframing AI in EAP Writing: From Research Findings to Classroom Practice"
+      type: Interactive paper
 
 - id: ai-course-istanbul-2026
   title: "Universities in the Age of Automation: AI as a Partner for Productivity and Effectiveness"
@@ -129,3 +137,4 @@
   audience: Language school leaders and teachers
   sessions:
     - title: "Schools in the Age of Automation: AI as a Managerial Partner for Productivity and Effectiveness"
+      type: Presentation

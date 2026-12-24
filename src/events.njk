@@ -14,6 +14,7 @@ bodyClass: dark-top
     <p class="lead">{{ e.subtitle }}</p>
     <div class="btn-row">
       <a class="btn btn-cyan btn-lg" href="#event">{{ e.siteLabel }} {{ icon("arrow", "ico ico-sm") }}</a>
+      <a class="btn btn-ghost btn-lg" href="workshops.html">{{ icon("calendar", "ico ico-sm") }} Workshops calendar</a>
     </div>
   </div>
 </section>
@@ -64,20 +65,24 @@ bodyClass: dark-top
     </div>
     <div class="talks">
       {%- for t in e.talks %}
-      <article class="talk{% if t.upcoming %} talk-next{% endif %}{% if t.photo %} has-photo{% endif %}">
+      {%- set w = workshops | findBy("id", t.id) if t.id else t %}{% set upcoming = t.id and not (w | isPast) %}
+      <article class="talk{% if upcoming %} talk-next{% endif %}{% if t.photo %} has-photo{% endif %}"{% if t.id %} id="{{ t.id }}"{% endif %}>
         {%- if t.photo %}<figure class="talk-photo">{{ photo(photos[t.photo], t.photoAlt, "(min-width: 900px) 40vw, 100vw", false, t.photoPos) }}</figure>{% endif %}
         <header class="talk-head">
-          <span class="talk-place">{{ t.place }}{% if t.upcoming %} <span class="talk-badge">Upcoming</span>{% endif %}</span>
-          <h3>{{ t.title }}</h3>
+          <span class="talk-place">{{ t.place }}{% if upcoming %} <span class="talk-badge">Upcoming</span>{% endif %}</span>
+          <h3>{{ w.title }}</h3>
           <p class="talk-meta">{{ t.meta }}</p>
           {% if t.theme %}<p class="talk-theme">Theme: <em>{{ t.theme }}</em></p>{% else %}<p class="talk-theme">{{ t.note }}</p>{% endif %}
         </header>
         <ol class="talk-sessions">
-          {%- for s in t.sessions %}
+          {%- for s in w.sessions %}
           <li><span class="talk-type">{{ s.type }}</span><span class="talk-title">{{ s.title }}</span></li>
           {%- endfor %}
         </ol>
-        <a class="arrow-link" href="{{ t.href }}" target="_blank" rel="noopener">{{ "Conference website" if "eaquals" in t.href else "About the organiser" }} {{ icon("arrow") }}</a>
+        <p class="talk-links">
+          {%- if t.id %}<a class="arrow-link" href="workshops.html#{{ t.id }}">See it in the calendar {{ icon("arrow") }}</a>{% endif %}
+          <a class="arrow-link" href="{{ t.href }}" target="_blank" rel="noopener">{{ "Conference website" if "eaquals" in t.href else "About the organiser" }} {{ icon("arrow") }}</a>
+        </p>
       </article>
       {%- endfor %}
     </div>
