@@ -200,11 +200,11 @@ testing-roadmap.html:
     The Testing Unit's initiatives for 2025–2026 in one live view: what is planned, in progress, paused and
     done, with the progress of each initiative.
 
-# Features only. Never put real teachers, classes, hours, rules or timetables from the app here.
+# Features only. Never put teachers' names, their hours or real timetables from the app here. Pictures: names covered.
 teacher-scheduler.html:
-  shot: assets/img/apps/teacher-scheduler.webp
-  shotAlt: The Teacher Scheduler sign-in page, beside a picture of a calm white building by the water.
-  shotNote: The sign-in page of the app.
+  shot: assets/img/apps/teacher-scheduler-rules.webp
+  shotAlt: "The Rules page of Teacher Scheduler: nine steps on the left, the rules with charts in the middle, and the conflicts on the right. Names are hidden."
+  shotNote: The Rules page of the app. Names are hidden.
   eyebrow: Projects · Timetables
   title: Teacher Scheduler
   lead: >-
@@ -243,4 +243,4 @@ teacher-scheduler.html:
       text: A new university can ask for an account. Each one sees only its own timetables.
   access: >-
     The app opens only with a confirmed e-mail, and an invitation from your university or an approved
-    request. This page shows no real teachers, classes or timetables.
+    request.
