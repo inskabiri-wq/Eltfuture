@@ -8,6 +8,7 @@ scripts: [news, contact, workshops]
 {% from "partials/badge.njk" import badge %}
 {%- set projectCount = (site.pages | where("group", "projects") | whereNot("kind", "hub") | topPages).length -%}
 {%- set resourceCount = (site.pages | where("group", "resources") | whereNot("kind", "hub") | topPages).length -%}
+{%- set courseCount = [course, ethics, quizzes].length -%}
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-bg" aria-hidden="true">
     <div class="hero-grid"></div>
@@ -30,6 +31,7 @@ scripts: [news, contact, workshops]
       <div class="hero-meta rise rise-4">
         <div><b>{{ projectCount }}</b>projects</div>
         <div><b>{{ resourceCount }}</b>resources</div>
+        <div><b>{{ courseCount }}</b>courses</div>
       </div>
     </div>
   </div>
