@@ -1,0 +1,223 @@
+---
+layout: layouts/base.njk
+permalink: index.html
+bodyClass: home
+scripts: [news, contact, workshops]
+---
+{% from "partials/icons.njk" import icon %}
+{% from "partials/badge.njk" import badge %}
+{%- set projectCount = (site.pages | where("group", "projects") | whereNot("kind", "hub") | topPages).length -%}
+{%- set resourceCount = (site.pages | where("group", "resources") | whereNot("kind", "hub") | topPages).length -%}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-robot" data-robot data-scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode">
+    <picture>
+      <source media="(max-width: 999px)" srcset="assets/img/robot-m.webp" width="860" height="1582">
+      <img class="robot-poster" src="assets/img/robot-d.webp" alt="" width="1400" height="1150" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <h1 id="hero-title" class="rise rise-2">ELT Future</h1>
+      <p class="lead rise rise-3">{{ site.promise }}</p>
+      <div class="btn-row rise rise-4">
+        <a class="btn btn-cyan btn-lg" href="start-here.html">Start here {{ icon("arrow", "ico ico-sm") }}</a>
+        <a class="btn btn-ghost btn-lg" href="about-us.html">About us</a>
+      </div>
+      <div class="hero-meta rise rise-4">
+        <div><b>{{ projectCount }}</b>projects</div>
+        <div><b>{{ resourceCount }}</b>resources</div>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#news" aria-label="Scroll to the AI news">Scroll{{ icon("chev", "ico ico-sm") }}</a>
+</section>
+
+<section class="section-tight section-news" id="news" data-news-src="news.json?v={{ buildId }}">
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="section-head mb-0">
+        <p class="eyebrow">AI news</p>
+        <h2 class="h-section">The latest in <em>AI</em></h2>
+      </div>
+      <a class="btn btn-ink" href="news.html">{{ icon("news", "ico ico-sm") }} All news <span class="news-count"><span data-news-total>{{ news.length }}</span> articles</span></a>
+    </div>
+    <div class="grid grid-3" data-news-feed="3"></div>
+  </div>
+</section>
+
+{% set subSlim = true %}{% include "partials/subscribe.njk" %}
+
+<section class="section-tight" id="workshops">
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="section-head mb-0">
+        <p class="eyebrow">Workshops</p>
+        <h2 class="h-section">What’s <em>coming up</em></h2>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-outline" href="#contact">{{ icon("mail", "ico ico-sm") }} Request assistance</a>
+        <a class="btn btn-ink" href="workshops.html">{{ icon("calendar", "ico ico-sm") }} All workshops</a>
+      </div>
+    </div>
+    <div class="ws ws-home" data-ws data-ws-limit="4">
+      {% set calHead = "h3" %}{% include "partials/ws-calendar.njk" %}
+      <div class="ws-box">
+        {%- for w in workshops | soonestFirst %}{% if not (w | isPast) %}
+        <a class="ws-row" href="workshops.html#{{ w.id }}" data-ws-item="{{ w.id }}">
+          <p class="ws-when"><b>{{ w.dates.length if w.dates else (w.day | dayRange(w.lastDay)) }}</b> <span>{% if w.dates %}dates, {{ w.datesIn }}{% else %}{{ w.day | monthYear }}{% endif %}</span></p>
+          <div>
+            <p class="talk-place">{{ w.type | hideNames | safe }}</p>
+            <h3>{{ w.title }}</h3>
+            <p class="ws-where">{{ w.place | hideNames | safe }} · {{ w.audience | hideNames | safe }}</p>
+          </div>
+        </a>
+        {%- endif %}{% endfor %}
+        <p class="ws-none" data-ws-empty hidden>No dates right now. New workshops will appear here as soon as they are confirmed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="mf-rail" aria-hidden="true"><span>01</span><i></i><span>About</span></div>
+    <div class="mf-body">
+      <p class="eyebrow">About ELT Future</p>
+      <h2 id="about-title" class="mf-statement">{{ text.aboutHome.statement | safe }}</h2>
+      <p class="mf-lead">{{ text.aboutHome.lead }}</p>
+      <ol class="mf-pillars">
+        {%- for pl in text.aboutHome.pillars %}
+        <li><span class="mf-num">{{ "0" ~ loop.index }}</span><h3>{{ pl.title }}</h3><p>{{ pl.text }}</p></li>
+        {%- endfor %}
+      </ol>
+      <a class="arrow-link mf-link" href="about-us.html">Who is behind ELT Future {{ icon("arrow") }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="activities">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">What We Do</p>
+      <h2 class="h-section">Training, projects, events and community</h2>
+    </div>
+    <div class="grid grid-4">
+      {%- for a in text.activities %}
+      <article class="card card-center">
+        <div class="card-ico">{{ icon(a.icon) }}</div>
+        <h3>{{ a.title }}</h3>
+        <p class="mb-0">{{ a.description }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-ink" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Our Projects</p>
+      <h2 class="h-section" style="color:#fff">Built by teachers, for teachers</h2>
+    </div>
+    <div class="grid grid-3">
+      {%- for p in text.homeProjects %}
+      <a class="card card-ink pcard" href="{{ p.href }}">
+        {%- set size = p.shot | webpSize %}
+        <img class="rm-shot" src="{{ p.shot }}" alt="" width="{{ size[0] }}" height="{{ size[1] }}" loading="lazy">
+        <div class="pcard-body">
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.description }}</p>
+          <div class="pcard-lock">{{ badge(site.pages | findBy("file", p.href)) }}</div>
+          <div class="tags">{% for t in p.tags %}<span class="tag tag-ink">{{ t }}</span>{% endfor %}</div>
+          <span class="arrow-link">View Project {{ icon("arrow") }}</span>
+        </div>
+      </a>
+      {%- endfor %}
+    </div>
+    <div class="center mt-l"><a class="btn btn-cyan" href="projects.html">View All Projects {{ icon("arrow", "ico ico-sm") }}</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="section-head mb-0">
+        <p class="eyebrow">Toolbox</p>
+        <h2 class="h-section">Open a tool</h2>
+      </div>
+      <a class="arrow-link" href="resources.html">All resources {{ icon("arrow") }}</a>
+    </div>
+    {%- set toolbox = ["ai-language-hub.html", "claude-power-vocabulary.html", "ai-lesson-plans.html", "classroom-companion-chatbot.html", "useful-websites.html", "courses.html"] %}
+    <div class="dir dir-3">
+      {%- for f in toolbox %}{% set k = site.pages | findBy("file", f) %}
+      <a class="dir-item" href="{{ k.file }}">
+        <span class="card-ico">{{ icon(k.icon) }}</span>
+        <span><h3>{{ k.title }} {{ badge(k) }}</h3><p>{{ k.description }}</p></span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section editorial" id="articles" aria-labelledby="reading-title">
+  <div class="wrap">
+    <header class="ed-head">
+      <p class="eyebrow">Reading list</p>
+      <h2 id="reading-title" class="ed-title">Worth <em>reading</em></h2>
+      <p class="ed-intro">New reports, research and guides on AI in teaching.</p>
+    </header>
+    <div class="ed-grid">
+      {%- for a in text.articles %}
+      <a class="ed-item{% if loop.first %} ed-lead{% endif %}" href="{{ a.href }}" target="_blank" rel="noopener">
+        <span class="ed-num">{{ "0" ~ loop.index }}</span>
+        <span class="ed-kicker">{{ a.badge }}</span>
+        <h3>{{ a.title }}</h3>
+        <span class="ed-meta">{{ a.meta }}</span>
+        <span class="ed-go" aria-hidden="true">{{ icon("arrow") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+    <p class="ed-more"><a class="arrow-link" href="articles.html">All articles, videos and resources {{ icon("arrow") }}</a></p>
+  </div>
+</section>
+
+<section class="section section-ink" id="contact">
+  <div class="wrap-narrow">
+    <div class="center">
+      <p class="eyebrow">Contact Us</p>
+      <h2 class="h-section" style="color:#fff">Let’s work together</h2>
+      <p class="lead" style="margin-inline:auto">{{ text.contactText }}</p>
+    </div>
+    {%- set ep = site.contact.formEndpoint or "" %}
+    <form class="contact-form" data-contact-form data-to="{{ site.contact.email }}" data-endpoint="{{ ep }}" data-pages="{{ site.pages | commentPages | json }}">
+      <div class="cf-row">
+        <label class="cf-field">Your name<input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+        <label class="cf-field">Your email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      </div>
+      <div class="cf-row">
+        <label class="cf-field"><span>School or organisation <small>(optional)</small></span><input name="org" type="text" autocomplete="organization" maxlength="150"></label>
+        <label class="cf-field">Topic
+          <select name="topic">
+            {# the value is the name that the mail script (apps-script/contact-form) knows #}<option value="AI training or a workshop">Assistance with AI</option>
+            <option>Using our tools</option>
+            <option>Working together</option>
+            <option>Something else</option>
+          </select>
+        </label>
+      </div>
+      <label class="cf-field">Message<textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+      <label class="cf-hp" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      <div class="cf-actions">
+        <button class="btn btn-cyan btn-lg" type="submit" data-cf-send>{{ icon("mail", "ico ico-sm") }} {% if ep %}Send message{% else %}Send with Gmail{% endif %}</button>
+        <a class="cf-link" href="mailto:{{ site.contact.email }}" data-cf-mailto>Use another email app</a>
+        <a class="cf-link" href="keep-in-touch.html">Digital business card</a>
+      </div>
+      <p class="cf-note">{% if ep %}Your message is emailed straight to us. It is not stored on this website.{% else %}Opens Gmail in a new tab with your message ready: press Send there. Nothing is stored on this website.{% endif %} <a href="privacy.html">Privacy</a></p>
+      <p class="cf-status" role="status" aria-live="polite" data-cf-status hidden></p>
+    </form>
+  </div>
+</section>

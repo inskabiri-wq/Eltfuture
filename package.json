@@ -1,0 +1,16 @@
+{
+  "name": "eltfuture",
+  "private": true,
+  "description": "ELT Future website – Eleventy build for GitHub Pages",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "test": "node tests/files.mjs && node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.2.0",
+    "js-yaml": "4.3.3",
+    "playwright-core": "1.63.0"
+  },
+  "type": "module"
+}

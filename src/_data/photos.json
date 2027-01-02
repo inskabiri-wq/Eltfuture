@@ -1,0 +1,38 @@
+{
+ "ai-in-the-lesson-talk": {
+  "name": "ai-in-the-lesson-talk",
+  "w": 1500,
+  "h": 880,
+  "color": "#9b9891"
+ },
+ "laptop-table": {
+  "name": "laptop-table",
+  "w": 1600,
+  "h": 1036,
+  "color": "#a09692"
+ },
+ "planner": {
+  "name": "planner",
+  "w": 1600,
+  "h": 1066,
+  "color": "#cfcdcb"
+ },
+ "mediating-ai-talk": {
+  "name": "mediating-ai-talk",
+  "w": 1330,
+  "h": 745,
+  "color": "#726d69"
+ },
+ "eaquals-berlin": {
+  "name": "eaquals-berlin",
+  "w": 1600,
+  "h": 900,
+  "color": "#948a82"
+ },
+ "eap-writing-slide": {
+  "name": "eap-writing-slide",
+  "w": 1600,
+  "h": 830,
+  "color": "#78797c"
+ }
+}

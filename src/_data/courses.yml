@@ -1,0 +1,14 @@
+# courses.html: the list of courses. The courses themselves are in course.yml and ethics.yml.
+title: Courses for language teachers
+lead: "Free online courses that you do alone, at your own speed. You sign in with Google, read a little, try it and check yourself. Each course ends with a test and a certificate."
+button: See the course
+which:
+  title: Which one do I need?
+  # course: the id in course.yml or ethics.yml
+  rows:
+    - { need: "I am new to AI, or I want to put in order what I know.", course: teachers }
+    - { need: "I want to know what the EU AI Act says about schools.", course: teachers }
+    - { need: "I use AI, but I am not always sure what is right.", course: ethics }
+    - { need: "I want to write rules for AI together with my class.", course: ethics }
+  after: "You can take them in any order. If you want to do both, start with AI for Language Teachers."
+note: "All courses are self-study. The tests and the certificates are not official and not accredited, and they have no legal value."

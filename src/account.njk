@@ -1,0 +1,135 @@
+---
+layout: layouts/base.njk
+title: My learning
+description: "Your ELT Future account: your courses, certificates and saved lesson plans on every device."
+within: courses.html
+bodyClass: dark-top
+noindex: true
+account: true
+scripts: [certificate]
+---
+{% from "partials/icons.njk" import icon %}
+<div data-account>
+  <div data-ac-view="out">
+    <section class="page-hero has-crumbs ac-hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Your account</p>
+          <h1>My <em>learning</em></h1>
+          <p class="lead">Your courses, certificates and lesson plans, on every device.</p>
+          <ul class="ac-gets">
+            <li>{{ icon("lock") }} <span>Open all the lesson plans, courses and tools.</span></li>
+            <li>{{ icon("loop") }} <span>Stop a course on your phone and continue on your computer.</span></li>
+            <li>{{ icon("doc") }} <span>Find your certificates again at any time.</span></li>
+            <li>{{ icon("folder") }} <span>Save the lesson plans you want to use.</span></li>
+          </ul>
+        </div>
+        <div class="ac-panel">
+          <h2>Sign in</h2>
+          <p>We use Google, so there is no new password to remember.</p>
+          {% include "partials/google-button.njk" %}
+          <p class="ac-msg" data-ac-msg role="status"></p>
+          <p class="ac-small">We keep your name, your email, your course results and your saved plans. You can delete them at any time. <a href="privacy.html#account">Privacy</a></p>
+          <p class="ac-open">You need an account for the lesson plans, courses and tools, and it is free. News, events and workshops are open to everyone. <a href="start-here.html">Start here</a></p>
+          <noscript><p class="ac-small">Signing in needs JavaScript.</p></noscript>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div data-ac-view="main" hidden>
+    <section class="page-hero has-crumbs ac-in">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">My learning</p>
+          <h1><span data-ac-hello>Welcome back,</span> <em data-ac-first></em></h1>
+          <p class="lead" data-ac-lead>Your courses are opening.</p>
+        </div>
+        <div class="ac-top"><a class="btn btn-ghost" href="#accounts" data-ac-owner hidden>Accounts and comments<span data-ac-new></span></a><a class="btn btn-ghost" href="#settings">Settings</a><button class="btn btn-ghost" type="button" data-ac-out>Sign out</button></div>
+      </div>
+    </section>
+    <section class="ac-sec"><div class="wrap"><h2>My courses</h2><div data-ac-courses></div></div></section>
+    <section class="ac-sec"><div class="wrap"><h2>Saved lesson plans</h2><div data-ac-plans></div></div></section>
+    <section class="ac-sec"><div class="wrap"><h2>Open for you</h2>
+      <div class="go-links ac-links">
+        {%- for x in [["ai-lesson-plans.html#plans", "All lesson plans"], ["ai-lesson-plans.html#free-pdf", "PDF: " + pack.title], ["ai-language-hub.html", "AI Language Hub"], ["claude-power-vocabulary.html", "Claude Power Vocabulary"], ["useful-websites.html", "Useful Websites"], ["classroom-companion-chatbot.html", "Classroom Companion Chatbot"], ["courses.html", "Courses"]] %}
+        <a href="{{ x[0] }}"><span>{{ x[1] }}</span>{{ icon("arrow", "ico ico-sm") }}</a>
+        {%- endfor %}
+      </div>
+      <p class="ac-only">Pages marked “Team only” are for our own team. They stay closed also after you sign in.</p>
+    </div></section>
+    {% set subSlim = true %}{% include "partials/subscribe.njk" %}
+  </div>
+
+  {#- Only for the person who runs the website: the database refuses everybody else. #}
+  <div data-ac-view="accounts" hidden>
+    <section class="page-hero has-crumbs ac-in">
+      <div class="wrap">
+        <div><p class="eyebrow">Only you can see this page</p><h1>Accounts and <em>comments</em></h1><p class="lead" data-ac-count></p></div>
+        <div class="ac-top"><button class="btn btn-ghost" type="button" data-ac-copy hidden>Copy the list</button><a class="btn btn-ghost" href="#">Back to my learning</a></div>
+      </div>
+    </section>
+    <section class="ac-sec"><div class="wrap"><h2>Comments</h2>
+      <p class="ac-none" data-ac-voices-note role="status"></p>
+      <div class="ac-ask">
+        <h3>Ask these questions before you put a comment on the website</h3>
+        <ol>
+          <li>Does it name or describe a real person, school or company? <b>It should be no.</b></li>
+          <li>Does it say something bad about them that you cannot prove? <b>It should be no.</b></li>
+          <li>Would you be happy to see it next to your own name? <b>It should be yes.</b></li>
+        </ol>
+        <p>If you are not sure, delete it. The red note “Please check” helps you, but it cannot find everything.</p>
+      </div>
+      <div data-ac-voices></div>
+    </div></section>
+    <section class="ac-sec"><div class="wrap"><h2>Everybody with an account</h2><div class="ac-table" tabindex="0" role="region" aria-label="All accounts"><table>
+      <thead><tr><th>Name</th><th>Email</th><th>Since</th>{% for c in [course, ethics] %}<th>{{ c.title }}</th>{% endfor %}</tr></thead>
+      <tbody data-ac-list></tbody>
+    </table></div></div></section>
+    <section class="ac-sec"><div class="wrap"><h2>Files for signed-in people</h2>
+      <div class="ac-row two">
+        <div><h3>{{ pack.title }}</h3><p data-ac-upload-note role="status"></p></div>
+        <label class="btn btn-outline ac-upload">Choose the PDF<input class="sr-only" type="file" accept="application/pdf" data-ac-upload="pack" data-name="{{ pack.file }}"></label>
+      </div>
+      <div class="ac-row two">
+        <div><h3>{{ text.planner.title }}</h3><p data-ac-upload-note role="status"></p></div>
+        <label class="btn btn-outline ac-upload">Choose the planner file<input class="sr-only" type="file" accept=".md,text/markdown,text/plain" data-ac-upload="lesson-planner" data-name="{{ text.planner.file }}"></label>
+      </div>
+    </div></section>
+  </div>
+
+  <div data-ac-view="settings" hidden>
+    <section class="page-hero has-crumbs ac-in">
+      <div class="wrap">
+        <div><p class="eyebrow">My learning</p><h1>Settings</h1></div>
+        <div class="ac-top"><a class="btn btn-ghost" href="#">Back to my learning</a></div>
+      </div>
+    </section>
+    <section class="ac-sec ac-settings">
+      <div class="wrap">
+        <form data-ac-name-form>
+          <label for="ac-name">Name on your certificates</label>
+          <div><input id="ac-name" type="text" autocomplete="name" maxlength="60" required><button class="btn btn-ink" type="submit">Save</button></div>
+          <small data-ac-name-note role="status"></small>
+        </form>
+        <div><h2>Email</h2><p data-ac-email></p></div>
+        <div>
+          <h2>Delete my account</h2>
+          <p>This deletes your name, email, course results, saved plans and comments from our database and from the website. Certificates you already saved or printed stay valid.</p>
+          <button type="button" class="linkish ac-delete" data-ac-delete>Delete my account</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<dialog class="cr-notice" data-ac-dialog aria-labelledby="ac-dialog-title">
+  <h2 id="ac-dialog-title">Delete your account?</h2>
+  <p>Your course results, saved plans and comments will be gone, and we cannot bring them back. Google may ask you to sign in once more.</p>
+  <p class="ac-msg" data-ac-dialog-msg role="status"></p>
+  <div class="btn-row"><button class="btn btn-ink" type="button" data-ac-delete-yes>Delete it</button><button class="btn btn-outline" type="button" data-ac-delete-no autofocus>Keep it</button></div>
+</dialog>
+
+<template data-ac-icon="arrow">{{ icon("arrow", "ico ico-sm") }}</template>
+<template data-ac-icon="download">{{ icon("download", "ico ico-sm") }}</template>
+<script type="application/json" id="ac-lessons">{{ lessons.concat(tested or []) | lessonNames | json | safe }}</script>

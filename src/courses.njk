@@ -1,0 +1,47 @@
+---
+layout: layouts/base.njk
+permalink: courses.html
+bodyClass: dark-top
+account: true
+---
+{% from "partials/icons.njk" import icon %}
+{%- set list = [course, ethics] -%}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("brain") }}</div>
+    <p class="eyebrow">Resources · Courses</p>
+    <h1>{{ courses.title }}</h1>
+    <p class="lead">{{ courses.lead }}</p>
+    {%- if site.account.open and site.account.firebase %}
+    <div class="btn-row"><a class="btn btn-ghost" href="account.html">{{ icon("user", "ico ico-sm") }} <span data-ac-link><span class="when-out">Sign in</span><span class="when-in">My learning</span></span></a></div>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="section" aria-label="Courses">
+  <div class="wrap co-list">
+    {%- for c in list %}
+    <article class="co-item">
+      <h2><a href="{{ c.file }}">{{ c.title }}</a></h2>
+      <p class="co-text">{{ c.card.text }}</p>
+      <ol class="co-mods" aria-label="Modules">{% for m in c.modules %}<li>{{ m.title }}</li>{% endfor %}</ol>
+      <p class="co-facts">{{ c.landing.facts | join(" · ") }}</p>
+      <a class="btn btn-ink" href="{{ c.file }}" aria-label="{{ courses.button }}: {{ c.title }}">{{ courses.button }} {{ icon("arrow", "ico ico-sm") }}</a>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section section-ink" aria-labelledby="co-which">
+  <div class="wrap">
+    <h2 class="h-section" id="co-which" style="color:#fff">{{ courses.which.title }}</h2>
+    <ul class="co-which">
+      {%- for r in courses.which.rows %}
+      {%- set c = list | findBy("id", r.course) %}
+      <li><span>{{ r.need }}</span><a href="{{ c.file }}">{{ c.title }} {{ icon("arrow", "ico ico-sm") }}</a></li>
+      {%- endfor %}
+    </ul>
+    <p class="co-after">{{ courses.which.after }}</p>
+    <p class="co-after">{{ courses.note }}</p>
+  </div>
+</section>

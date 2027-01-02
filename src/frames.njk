@@ -1,0 +1,96 @@
+---
+layout: layouts/base.njk
+permalink: "{{ fp.file }}"
+eleventyComputed:
+  title: "{{ fp.title }}"
+  description: "{{ fp.description }}"
+---
+{% from "partials/icons.njk" import icon %}
+{%- set g = site.groups | findBy("key", fp.group) -%}
+{%- set src = fp.embed if fp.kind == "tool" else fp.app -%}
+{%- if fp.hero %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon(fp.icon) }}</div>
+    <p class="eyebrow">{{ g.title }} · {{ fp.tag }}</p>
+    <h1>{{ fp.title }}</h1>
+    <p class="lead">{{ fp.lead or fp.description }}</p>
+    <div class="btn-row">
+      <a class="btn btn-cyan btn-lg when-in" href="#hub">{{ icon("arrow", "ico ico-sm") }} Open the hub</a>
+      <a class="btn btn-cyan btn-lg when-out" href="#sign-in">{{ icon("lock", "ico ico-sm") }} Sign in to open the hub</a>
+      <button class="btn btn-ghost btn-lg" data-share="" data-share-title="{{ fp.title }} · {{ site.name }}">{{ icon("share", "ico ico-sm") }} Share</button>
+    </div>
+  </div>
+</section>
+{%- else %}
+<div class="frame-bar app-bar">
+  <div class="wrap frame-bar-row">
+    <a class="brand app-brand" href="./" aria-label="{{ site.name }} – home"><img src="assets/img/logo.webp?v=3" alt="" width="34" height="34"><span class="brand-word">ELT<b>Future</b></span></a>
+    <span class="app-sep" aria-hidden="true"></span>
+    <div class="frame-title">
+      <h1>{{ fp.title }}{% if fp.members %} <span class="lock">{{ icon("lock") }} Team only</span>{% endif %}</h1>
+    </div>
+  </div>
+</div>
+{%- endif %}
+{%- set locked = fp.signIn and site.account.open and site.account.firebase %}
+{%- if fp.signIn %}{% set ex = text.hubExamples %}
+<section class="section when-out">
+  <div class="wrap">
+    <p class="ex-label">Two prompts you can use now</p>
+    <div class="grid grid-2 hub-try">
+      {%- for x in ex %}
+      <div class="card">
+        <h2>{{ x.title }}</h2>
+        <p class="hub-prompt">{{ x.text }}</p>
+        <button class="btn btn-ink btn-sm" type="button" data-copy="{{ x.text }}">{{ icon("copy", "ico ico-sm") }} Copy the prompt</button>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="gate-spot" id="sign-in" data-ac-gate>
+      {%- set gateTitle = "Sign in to open the whole hub" %}{% set gateText = "It is free. You get all the tools, the prompt bank and the ready-made artifacts, with a search." %}
+      {% include "partials/sign-in-first.njk" %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+<div class="frame-wrap{% if fp.hero %} frame-after-hero{% endif %}"{% if fp.signIn %} data-ac-locked{% endif %} id="{{ 'hub' if fp.hero else 'app' }}" data-online="{{ 'required' if fp.kind == 'app' else 'optional' }}">
+  <div class="frame-loading" aria-hidden="true"><div>Loading {{ fp.appTitle or fp.title }}…</div></div>
+  <iframe {% if fp.members %}data-src{% elif locked %}data-ac-src{% else %}src{% endif %}="{{ src }}{% if fp.signIn and not locked %}?open{% endif %}" title="{{ fp.appTitle or fp.title }}"{% if fp.kind == "app" %} allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"{% else %} allow="clipboard-read; clipboard-write; fullscreen; web-share"{% endif %}></iframe>
+  {%- if fp.members %}
+  <div class="gate" data-gate>
+    <div class="gate-card" role="dialog" aria-modal="false" aria-labelledby="gate-title">
+      <div class="gate-ico">{{ icon("lock") }}</div>
+      <h2 id="gate-title">Team only</h2>
+      <p>{{ fp.appTitle or fp.title }} contains internal data. You need permission to open it: sign in with your university Google account.</p>
+      <div class="btn-row">
+        <button class="btn btn-cyan" data-gate-open>{{ icon("lock", "ico ico-sm") }} I have access – open</button>
+        <a class="btn btn-outline" href="./">Back to home</a>
+      </div>
+      <p class="fine">Not in our team? You don’t have permission to view this page. If the app doesn’t load after signing in, <a href="{{ src }}" target="_blank" rel="noopener">open it in a new tab</a>.</p>
+    </div>
+  </div>
+  {%- endif %}
+  {%- if fp.kind == "app" %}
+  <button class="acct-help" type="button" data-denied-show>{{ icon("lock", "ico ico-sm") }}<span>Google error or wrong account? <b>Fix it</b></span></button>
+  {%- endif %}
+  {%- if fp.kind == "app" %}
+  <div class="gate denied" data-denied hidden>
+    <div class="gate-card" role="alert" aria-labelledby="denied-title">
+      <div class="gate-ico">{{ icon("lock") }}</div>
+      <h2 id="denied-title">Sign in with your university account</h2>
+      <p>{{ fp.appTitle or fp.title }} is only for university accounts.</p>
+      <div class="btn-row">
+        <a class="btn btn-cyan" href="https://accounts.google.com/Logout?continue={{ src | urlencode }}" target="_blank" rel="noopener">{{ icon("lock", "ico ico-sm") }} Sign in with your university account</a>
+      </div>
+      <p class="fine">Other Google accounts in this browser are signed out first. <a href="./">Back to home</a></p>
+    </div>
+  </div>
+  {%- endif %}
+  <div class="frame-offline" hidden>
+    {{ icon("wifi-off") }}
+    <h2>You’re offline</h2>
+    <p class="muted">{{ fp.appTitle or fp.title }} {% if fp.kind == "app" %}runs on Google Apps Script and {% endif %}needs an internet connection.</p>
+  </div>
+</div>
+<p class="sr-only">{{ fp.description }}</p>

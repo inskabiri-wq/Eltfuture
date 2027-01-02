@@ -1,0 +1,108 @@
+---
+layout: layouts/base.njk
+permalink: about-us.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+{% from "partials/photo.njk" import photo %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("users") }}</div>
+    <p class="eyebrow">About us</p>
+    <h1>ELT Future</h1>
+    <p class="lead">{{ site.tagline }}</p>
+    <div class="btn-row">
+      <a class="btn btn-cyan btn-lg" href="keep-in-touch.html">{{ icon("card", "ico ico-sm") }} Business card</a>
+      <a class="btn btn-ghost btn-lg" href="{{ site.social[0].href }}" target="_blank" rel="noopener">LinkedIn {{ icon("external", "ico ico-sm") }}</a>
+      <a class="btn btn-ghost btn-lg" href="events.html">Conference talks</a>
+    </div>
+  </div>
+</section>
+
+{%- set pr = text.profile %}
+<section class="section section-ink profile" id="coordinator" aria-labelledby="profile-title">
+  <div class="wrap">
+    <div class="profile-top">
+      <img class="profile-photo" src="assets/img/ali-reza-kabiri-320.webp" alt="{{ pr.name }}" width="160" height="160" loading="lazy">
+      <div>
+        <p class="eyebrow">Unit coordinator</p>
+        <h2 id="profile-title" class="display-2">{{ pr.name }}</h2>
+        <p class="profile-role">{{ pr.role }}</p>
+      </div>
+    </div>
+    <p class="profile-summary">{{ pr.summary }}</p>
+    <dl class="profile-stats">
+      {%- for s in pr.stats %}<div><dt>{{ s.value }}</dt><dd>{{ s.label }}</dd></div>{% endfor %}
+    </dl>
+
+    <div class="profile-grid">
+      <div>
+        <h3 class="profile-h">Experience</h3>
+        <ol class="timeline">
+          {%- for x in pr.experience %}
+          <li>
+            <span class="tl-when">{{ x.when }}</span>
+            <h4>{{ x.role }}</h4>
+            <p class="tl-org">{{ x.org }}</p>
+            <ul>{% for pt in x.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+          </li>
+          {%- endfor %}
+        </ol>
+      </div>
+      <div>
+        <h3 class="profile-h">Expertise</h3>
+        <ul class="expertise">
+          {%- for e in pr.expertise %}<li><b>{{ e.title }}</b><span>{{ e.text }}</span></li>{% endfor %}
+        </ul>
+        <h3 class="profile-h">Qualifications</h3>
+        <ul class="creds">{% for c in pr.credentials %}<li>{{ c }}</li>{% endfor %}</ul>
+        <h3 class="profile-h">Research</h3>
+        {%- for r in pr.research %}<p class="research"><b>{{ r.title }}</b><br><span>{{ r.meta }}</span></p>{% endfor %}
+        <h3 class="profile-h">Languages</h3>
+        <p class="research">{{ pr.languages }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div class="section-head mb-0">
+        <p class="eyebrow">Who we are</p>
+        <h2 class="h-section">Learning, teaching and following the latest in AI</h2>
+      </div>
+      <p class="lead mb-0">{{ text.about }}</p>
+    </div>
+    <figure class="wide-photo" style="margin-top:clamp(28px,4vw,48px)">{{ photo(photos["eap-writing-slide"], "Alireza Shahin Kabiriaslifar beside his title slide: Advancing EAP Writing Assessments through Generative AI", "(min-width: 1280px) 1200px, 100vw", false, "center 40%") }}<figcaption>Presenting “Advancing EAP Writing Assessments through Generative AI”.</figcaption></figure>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">The person behind it</p>
+      <h2 class="h-section">Who is behind ELT Future</h2>
+    </div>
+    <div class="grid {{ 'grid-2' if text.team.length > 1 else '' }}" style="max-width:{{ '900px' if text.team.length > 1 else '440px' }};margin-inline:auto">
+      {%- for m in text.team %}
+      {%- set coord = "Coordinator" in m.role %}
+      <article class="card team-card">
+        <div class="avatar{% if not coord %} alt{% endif %}">{% if coord %}<img src="assets/img/ali-reza-kabiri-320.webp" alt="{{ m.name }}" width="96" height="96" loading="lazy">{% else %}{{ m.initials }}{% endif %}</div>
+        <h3>{{ m.name }}</h3>
+        <p class="role{% if not coord %} alt{% endif %}">{{ m.role }}</p>
+        <p>{{ m.bio }}</p>
+        {%- if m.contact %}
+        <div class="btn-row" style="justify-content:center;margin-top:auto">
+          <a class="btn btn-sm btn-ink" href="{{ m.contact }}" target="_blank" rel="noopener">Contact</a>
+          <a class="btn btn-sm btn-outline" href="keep-in-touch.html">Business card</a>
+        </div>
+        {%- else %}
+        <span class="tag" style="margin-top:auto">Internal Contact</span>
+        {%- endif %}
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

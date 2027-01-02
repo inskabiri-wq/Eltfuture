@@ -1,0 +1,65 @@
+---
+layout: layouts/base.njk
+permalink: news.html
+bodyClass: dark-top
+scripts: [news]
+---
+{% from "partials/icons.njk" import icon %}
+{%- set cats = { "ai-tools": "AI Tools", research: "Research", industry: "Industry", education: "Education AI" } %}
+{%- set top = news[0] %}
+{%- macro day(n) %}{% if n.date_iso %}<span>{{ n.date_iso | shortDate }}</span>{% endif %}{% endmacro %}
+{%- macro name(n) %}{% if n.url | isWeb %}<a href="{{ n.url }}" target="_blank" rel="noopener">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %}{% endmacro %}
+<div data-news-src="news.json?v={{ buildId }}" hidden></div>
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("news") }}</div>
+    <p class="eyebrow">New every week</p>
+    <h1>AI News</h1>
+    <p class="lead">Curated AI news for language teachers, updated every Monday.</p>
+  </div>
+</section>
+
+<section class="section-tight" data-news-app>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Category">
+        <button class="chip" data-news-cat="all">All</button>
+        <button class="chip" data-news-cat="ai-tools">AI Tools</button>
+        <button class="chip" data-news-cat="research">Research</button>
+        <button class="chip" data-news-cat="industry">Industry</button>
+        <button class="chip" data-news-cat="education">Education AI</button>
+      </div>
+      <span class="muted" style="font-size:.85rem" data-news-count>{{ news.length }} articles</span>
+    </div>
+
+    {#- The newest stories are written here when the website is built, in the same form as assets/js/news.js writes them. #}
+    <article class="news-featured" aria-live="polite" data-news-featured>
+      <div class="news-meta"><span class="tag tag-cyan">{{ cats[top.category] or "All" }}</span>{{ day(top) }}{% if top.source %}<span>· {{ top.source }}</span>{% endif %}</div>
+      <h2>{{ name(top) }}</h2>
+      {% if top.summary %}<p class="lead">{{ top.summary }}</p>{% endif %}
+      {% if top.url | isWeb %}<div class="btn-row"><a class="btn btn-cyan" href="{{ top.url }}" target="_blank" rel="noopener">Read article →</a><button class="btn btn-outline" data-copy="{{ top.url }}">Copy link</button></div>{% endif %}
+    </article>
+    <div class="btn-row" style="margin-top:16px">
+      <button class="btn btn-ink" data-news-random>Random article</button>
+      <button class="btn btn-outline" data-news-prev disabled>← Previous</button>
+    </div>
+
+    <div class="toolbar mt-l">
+      <div class="section-head mb-0">
+        <p class="eyebrow">More stories</p>
+        <h2 class="h-section">Keep reading</h2>
+      </div>
+      <button class="btn btn-outline btn-sm" data-news-more>{{ icon("loop", "ico ico-sm") }} Show other stories</button>
+    </div>
+    <div class="grid grid-3" data-news-grid>
+    {%- for n in news.slice(1, 7) %}
+      <article class="card news-card">
+        <div class="news-meta"><span class="tag tag-cyan">{{ cats[n.category] or "All" }}</span>{{ day(n) }}</div>
+        <h3>{{ name(n) }}</h3>
+        {% if n.summary %}<p>{{ n.summary }}</p>{% endif %}
+        <div class="news-foot">{% if n.source %}<span class="source">{{ n.source }}</span>{% else %}<span></span>{% endif %}{% if n.url | isWeb %}<a class="arrow-link" href="{{ n.url }}" target="_blank" rel="noopener">Read {{ icon("arrow") }}</a>{% endif %}</div>
+      </article>
+    {%- endfor %}
+    </div>
+  </div>
+</section>

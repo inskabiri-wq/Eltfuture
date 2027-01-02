@@ -1,0 +1,100 @@
+{#- A project page. Set `sc` (the page's text block) and `scIcon` before including; same layout as exam-assignment-tool.njk.
+    Our own team's apps ("members" in site.json) are presentation only: "Open the app" shows the pop-up "This app is
+    private" with an "Email us" button, never a way into the app.
+    Other apps with `scAppUrl`: "Open the app" opens the real app in a new tab (the app asks for sign-in).
+    `sc.shot` / `sc.shotAlt`: optional picture of the app. -#}
+{% from "partials/icons.njk" import icon %}
+{% from "partials/photo.njk" import photo %}
+{%- macro openButton(cls) -%}
+  {%- if scAppUrl and not fp.members %}
+  <a class="btn {{ cls }} btn-lg" href="{{ scAppUrl }}" target="_blank" rel="noopener">{{ icon("lock", "ico ico-sm") }} Open the app {{ icon("external", "ico ico-sm") }}</a>
+  {%- else %}
+  <button class="btn {{ cls }} btn-lg" type="button" data-dialog="no-access">{{ icon("lock", "ico ico-sm") }} Open the app</button>
+  {%- endif %}
+{%- endmacro %}
+<section class="page-hero has-crumbs">
+  <div class="wrap{% if sc.heroPhoto %} split{% endif %}">
+    {%- if sc.heroPhoto %}<div>{% endif %}
+    <div class="page-hero-icon">{{ icon(scIcon) }}</div>
+    <p class="eyebrow">{{ sc.eyebrow }}</p>
+    <h1>{{ sc.title }}</h1>
+    <p class="lead">{{ sc.lead }}</p>
+    <div class="btn-row">
+      {{ openButton("btn-cyan") }}
+      <a class="btn btn-ghost btn-lg" href="#how">How it works</a>
+    </div>
+    {%- if scAppUrl %}<p class="app-note">{% if fp.members %}Private: only for our own team{% else %}Opens in a new tab · sign-in required{% endif %}</p>{% endif %}
+    <div class="tags" style="margin-top:24px">{% for f in sc.facts %}<span class="tag tag-ink">{{ f }}</span>{% endfor %}</div>
+    {%- if sc.heroPhoto %}{% set hp = sc.heroPhoto %}</div>
+    <figure class="hero-photo">{{ photo(photos[hp.name], hp.alt, "(min-width: 900px) 46vw, 100vw", true) }}</figure>{% endif %}
+  </div>
+</section>
+{%- if sc.shot %}
+<section class="section-tight app-shot-wrap">
+  <div class="wrap">
+    <figure class="app-shot">{% set size = sc.shot | webpSize %}<img src="{{ sc.shot }}" alt="{{ sc.shotAlt }}" width="{{ size[0] }}" height="{{ size[1] }}" loading="lazy">{% if sc.shotNote %}<figcaption>{{ sc.shotNote }}</figcaption>{% endif %}</figure>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{{ sc.cardsKicker }}</p>
+      <h2 class="h-section">{{ sc.cardsTitle }}</h2>
+    </div>
+    <div class="grid grid-{{ 4 if sc.cards.length == 4 else 3 }}">
+      {%- for k in sc.cards %}
+      <div class="card skill">
+        <div class="card-ico">{{ icon(k.icon) }}</div>
+        <h3>{{ k.title }}</h3>
+        <p>{{ k.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-ink planner" id="how" aria-labelledby="sc-how">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">How it works</p>
+      <h2 id="sc-how" class="mf-statement" style="color:#fff">{{ sc.howTitle }}</h2>
+      <p class="lead">{{ sc.howLead }}</p>
+    </div>
+    <ol class="planner-steps">
+      {%- for s in sc.steps %}
+      <li><span class="mf-num">{{ "0" ~ loop.index }}</span><div><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {%- if sc.extras %}
+    <div class="grid grid-2">
+      {%- for k in sc.extras %}
+      <div class="card skill">
+        <div class="card-ico">{{ icon(k.icon) }}</div>
+        <h3>{{ k.title }}</h3>
+        <p>{{ k.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    <div class="notice{% if sc.extras %} mt-l{% endif %}">
+      {{ icon("lock") }}
+      <div><h3>Private access</h3><p>{{ sc.access }}</p></div>
+    </div>
+    <div class="btn-row" style="margin-top:28px">
+      {{ openButton("btn-ink") }}
+    </div>
+  </div>
+</section>
+
+{%- if fp.members or not scAppUrl %}
+{%- set pvText = "We built it for our own team. Would a tool like this help at your school? Email us and tell us what you need." %}
+{%- set pvAsk = "Interested in the " ~ (sc.title or fp.title) %}
+{% include "partials/private-popup.njk" %}
+{%- endif %}

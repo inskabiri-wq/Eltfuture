@@ -1,0 +1,24 @@
+{#- The pop-up "This … is private" for everything that needs access from the university. Include it once per page.
+    `pvWhat`: "app", "folder", "website" … · `pvTitle` / `pvText`: other words for the title and the sentence under it.
+    `pvAsk`: the subject of an email to us; the pop-up then shows "Email us" (for the team's own apps, which are never opened from here).
+    `pvOpen`: true when there is a real address behind it. Then use <a href="…" data-dialog="no-access"> on the page:
+    site.js shows this pop-up first and gives the address to "I have access". Without either, the pop-up only closes. -#}
+{% from "partials/icons.njk" import icon %}
+<dialog class="popup" id="no-access" aria-labelledby="no-access-title">
+  <div class="gate-card">
+    <div class="gate-ico">{{ icon("lock") }}</div>
+    <h2 id="no-access-title">{{ pvTitle or ("This " ~ (pvWhat or "app") ~ " is private") }}</h2>
+    <p>{{ pvText or "You don’t have permission to open it." }}</p>
+    <div class="btn-row">
+      {%- if pvAsk %}
+      <a class="btn btn-cyan" href="mailto:{{ site.contact.email }}?subject={{ pvAsk | urlencode }}">{{ icon("mail", "ico ico-sm") }} Email us</a>
+      <button class="btn btn-outline" type="button" data-dialog-close>Close</button>
+      {%- elif pvOpen %}
+      <a class="btn btn-cyan" href="#" target="_blank" rel="noopener" data-dialog-go>I have access {{ icon("external", "ico ico-sm") }}</a>
+      <button class="btn btn-outline" type="button" data-dialog-close>Close</button>
+      {%- else %}
+      <button class="btn btn-cyan" type="button" data-dialog-close>Close</button>
+      {%- endif %}
+    </div>
+  </div>
+</dialog>

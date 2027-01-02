@@ -1,0 +1,55 @@
+{#- One lesson plan as an accordion, for both lists on ai-lesson-plans.html (the plans from lessons.yml and tested.yml).
+    Import it `with context`, so it sees `site`. Optional fields from a full plan: `aims` {main, sub}, steps as
+    [minutes, stage, what happens], `problems` [[problem, solution]] and `language` [[item, notes]]. -#}
+{% from "partials/icons.njk" import icon %}
+{% macro lessonPlan(l) %}
+<details class="lp" id="{{ l.id }}"{% if not l.example %} data-ac-locked{% endif %} data-level="{{ l.level }}" data-skill="{{ l.skill }}" data-minutes="{{ l.minutes }}">
+  <summary>
+    <span class="lp-level">{{ l.level }}</span>
+    <span class="lp-head"><h3>{{ l.title }}</h3><span class="lp-aim">{{ l.aim }}</span></span>
+    <span class="lp-meta"><span>{{ l.skill }}</span> <span>{{ l.minutes }} minutes</span></span>
+    {{ icon("chev", "ico lp-chev") }}
+  </summary>
+  <div class="lp-body">
+    <div>
+      {%- if l.aims %}
+      <div class="lp-aims">
+        <p><b>Main aim:</b> {{ l.aims.main }}</p>
+        {%- if l.aims.sub and l.aims.sub.length %}<p><b>Also:</b> {{ l.aims.sub | join(" ") }}</p>{% endif %}
+      </div>
+      {%- endif %}
+      <h4>In class</h4>
+      <ol class="lp-steps">
+        {%- for s in l.steps %}
+        <li><b>{{ s[0] }} min</b><span>{% if s[2] %}<strong>{{ s[1] }}.</strong> {{ s[2] }}{% else %}{{ s[1] }}{% endif %}</span></li>
+        {%- endfor %}
+      </ol>
+      <p class="lp-need"><b>You need:</b> {{ l.need }}</p>
+      {%- if l.problems and l.problems.length %}
+      <h4 class="lp-sub">What can go wrong</h4>
+      <ul class="lp-problems">
+        {%- for pr in l.problems %}<li><b>{{ pr[0] }}</b> {{ pr[1] }}</li>{% endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+    <div>
+      <h4>The prompt</h4>
+      <p class="lp-prompt">{{ l.prompt }}</p>
+      <div class="lp-actions">
+        <button type="button" class="btn btn-ink btn-sm" data-copy="{{ l.prompt }}">{{ icon("copy", "ico ico-sm") }} Copy the prompt</button>
+        <a class="btn btn-outline btn-sm" href="https://claude.ai/new?q={{ l.prompt | urlencode }}" target="_blank" rel="noopener">{{ icon("spark", "ico ico-sm") }} Open in Claude</a>
+        {%- if site.account.open and site.account.firebase %}
+        <button type="button" class="btn btn-outline btn-sm when-in" data-save-plan="{{ l.id }}" aria-pressed="false">{{ icon("folder", "ico ico-sm") }} <span>Save this plan</span></button>
+        {%- endif %}
+      </div>
+      <p class="lp-need"><b>Check first:</b> {{ l.check }}</p>
+      {%- if l.language and l.language.length %}
+      <h4 class="lp-sub">The language</h4>
+      <ul class="lp-problems">
+        {%- for lg in l.language %}<li><b>{{ lg[0] }}</b> {{ lg[1] }}</li>{% endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+  </div>
+</details>
+{% endmacro %}

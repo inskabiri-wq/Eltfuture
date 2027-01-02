@@ -1,0 +1,102 @@
+{%- set selfFile = (page.url | replace("/", "")) or "index.html" -%}
+{#- "within": a page that belongs to a page in the menu, such as a course; "trail": the pages between the two -#}
+{%- set current = site.pages | findBy("file", within or selfFile) -%}
+{%- set pageTitle = title or (current and current.title) -%}
+{%- set pageDesc = description or (selfFile != "index.html" and current and current.description) or site.description -%}
+{%- set group = site.groups | findBy("key", current and current.group) -%}
+<!DOCTYPE html>
+{#- "all-open": the account is switched off in site.json, so nothing is locked -#}
+{%- set accountOpen = site.account.open and site.account.firebase %}
+<html lang="{{ site.lang }}"{% if not accountOpen %} class="all-open"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>{% if selfFile == "index.html" %}{{ site.fullName }}{% else %}{{ pageTitle }} · {{ site.name }}{% endif %}</title>
+  <meta name="description" content="{{ pageDesc }}">
+  {% if noindex %}<meta name="robots" content="noindex">
+  {% endif %}<link rel="canonical" href="{{ site.url }}/{% if selfFile != 'index.html' %}{{ selfFile }}{% endif %}">
+  <meta name="theme-color" content="{{ site.themeColor }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.fullName }}">
+  <meta property="og:title" content="{{ pageTitle if selfFile != 'index.html' else site.fullName }}">
+  <meta property="og:description" content="{{ pageDesc }}">
+  <meta property="og:url" content="{{ site.url }}/{% if selfFile != 'index.html' %}{{ selfFile }}{% endif %}">
+  <meta property="og:image" content="{{ site.url }}/assets/img/og.png?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico?v=3" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon-48.png?v=3" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="{{ site.shortName }}">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  {#- The font of the titles starts at once. The others follow: fonts.css has stand-ins of the same size for them. #}
+  <link rel="preload" href="assets/fonts/instrument-serif-normal-latin-d65c26.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v={{ buildId }}">
+  <link rel="stylesheet" href="assets/css/main.css?v={{ buildId }}">
+  {#- Scripts that build the top of a page: the first picture waits for them, so nothing moves afterwards. #}
+  {%- for s in firstScripts or [] %}
+  <script src="assets/js/{{ s }}.js?v={{ buildId }}" defer blocking="render"></script>
+  {%- endfor %}
+  <script>if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add("is-embed");</script>
+  {%- if site.account.firebase %}
+  {#- "is-in": somebody is signed in on this browser. Every lock on the website follows this class. #}
+  <script>try { if (localStorage.getItem("prepai-account")) document.documentElement.classList.add("is-in"); } catch {}</script>
+  {%- if account %}
+  {#- My learning: the first picture waits for this script, so it is already the right one. #}
+  <script type="module" src="assets/js/account.js?v={{ buildId }}" blocking="render"></script>
+  {%- endif %}
+  {%- endif %}
+  {%- if selfFile == "index.html" %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": site.fullName,
+    "url": site.url + "/",
+    "logo": site.url + "/assets/img/logo.png",
+    "email": site.contact.email,
+    "description": site.description,
+    "sameAs": [site.social[0].href]
+  } | json | safe }}</script>
+  {%- endif %}
+</head>
+<body class="{{ bodyClass or '' }}{% if current and current.kind in ['tool','app'] %}{% if current.hero %} dark-top has-hero-frame{% else %} is-frame{% endif %}{% endif %}">
+  <a class="skip" href="#main">Skip to content</a>
+  {% include "partials/header.njk" %}
+  <main id="main" tabindex="-1">
+    {%- if current and current.file != "index.html" and (current.kind not in ['tool','app'] or current.hero) and not hideCrumbs %}
+    <nav class="crumbs wrap" aria-label="Breadcrumb">
+      <a href="./">Home</a>
+      {%- if group and group.file != current.file %}<span aria-hidden="true">/</span><a href="{{ group.file }}">{{ group.title }}</a>{% endif %}
+      {%- if current.parent %}{% set up = site.pages | findBy("file", current.parent) %}<span aria-hidden="true">/</span><a href="{{ up.file }}">{{ up.title }}</a>{% endif %}
+      {%- if within %}<span aria-hidden="true">/</span><a href="{{ current.file }}">{{ current.title }}</a>{% endif %}
+      {%- for t in trail %}<span aria-hidden="true">/</span><a href="{{ t.file }}">{{ t.title }}</a>{% endfor %}
+      <span aria-hidden="true">/</span><span aria-current="page">{{ title if within else current.title }}</span>
+    </nav>
+    {%- endif %}
+    {{ content | safe }}
+    {%- set hasComments = accountOpen and current and current.comments and current.file == selfFile %}
+    {%- if hasComments %}{% include "partials/comments.njk" %}{% endif %}
+  </main>
+  {% if not (current and current.kind in ['tool','app'] and not current.hero) %}{% include "partials/footer.njk" %}{% endif %}
+  {% include "partials/search.njk" %}
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="assets/js/site.js?v={{ buildId }}" defer></script>
+  {%- for s in scripts or [] %}
+  <script src="assets/js/{{ s }}.js?v={{ buildId }}" defer></script>
+  {%- endfor %}
+  {%- if hasComments %}
+  <script src="assets/js/comments.js?v={{ buildId }}" defer></script>
+  {%- endif %}
+  {%- if (account or hasComments or (accountOpen and current and current.signIn)) and site.account.firebase %}
+  <script type="application/json" id="account-config">{{ { firebase: site.account.firebase, sdk: "./vendor/firebase.js?v=" + buildId, courses: [course, ethics] | accountCourses, comments: site.pages | commentPages } | json | safe }}</script>
+  {%- if not account %}
+  <script type="module" src="assets/js/account.js?v={{ buildId }}"></script>
+  {%- endif %}
+  {%- endif %}
+</body>
+</html>

@@ -1,0 +1,6 @@
+{% from "partials/icons.njk" import icon %}
+{#- The small lock on a card: "Team only" always stays, "Sign in to open" goes away after signing in. `k`: a page from site.json -#}
+{% macro badge(k) -%}
+{%- if k.members %}<span class="lock">{{ icon("lock") }} Team only</span>
+{%- elif k.signIn %}<span class="lock lock-in when-out">{{ icon("lock") }} Sign in to open</span>{% endif -%}
+{%- endmacro %}

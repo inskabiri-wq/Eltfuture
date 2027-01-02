@@ -1,0 +1,84 @@
+---
+layout: layouts/base.njk
+permalink: privacy.html
+title: Privacy
+description: "Privacy on the ELT Future website: no cookies and no tracking. You need an account only for the lesson plans, courses and tools. Who is responsible and what your rights are. What the contact form does, what is stored on your device and which outside services the pages use."
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("shield") }}</div>
+    <p class="eyebrow">Privacy</p>
+    <h1>Your privacy on this website</h1>
+    <p class="lead">{% if site.account.open %}You need an account only for the lesson plans, courses and tools. You can read the news, events and workshops without one.{% else %}You can read every page without an account.{% endif %} There are no cookies, no analytics and no tracking. We get personal data only when you send us a message{% if site.account.firebase %}{% if site.newsletter.url %}, subscribe to the weekly email{% endif %} or make an account{% elif site.newsletter.url %} or subscribe to the weekly email{% endif %}.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-narrow prose privacy">
+    <h2 class="h-section">What we collect</h2>
+    <p>Nothing while you read. When you send us a message, we get only what you write in it.{% if site.newsletter.url %} When you subscribe to the weekly email, we get your email address.{% endif %}{% if site.account.firebase %} When you make an account, we get what is listed under <a href="#account">Your account</a>.{% endif %}</p>
+
+    <h2 class="h-section">Who is responsible</h2>
+    <p>{{ site.sharing.author }} runs this website and answers the messages. Write to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
+
+    <h2 class="h-section">The contact form</h2>
+    {%- if site.contact.formEndpoint %}
+    <p>When you press <b>Send message</b>, the name, email address, school and message you typed are sent through Google Apps Script, which emails them to us. They are not stored on this website. The emails stay in our mailboxes, on servers of our email providers (Google and Microsoft, through GoDaddy) that can be in other countries. We use them only because you wrote to us: to answer you and, if you asked for one, to plan a workshop. We keep them only as long as we need them for this, and we do not give them to anybody else. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a> and <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft's privacy statement</a>.</p>
+    {%- else %}
+    <p>The contact form on the home page sends nothing through this website. <b>Send with Gmail</b> opens Gmail with your message filled in, and <b>Use another email app</b> opens your own email app. Nothing leaves your device until you press Send there, and then it is an ordinary email to us.</p>
+    {%- endif %}
+
+    {%- if site.newsletter.url %}
+
+    <h2 class="h-section" id="weekly-email">The weekly email</h2>
+    <p>If you type your email address and press <b>Subscribe</b>, the page of our newsletter on Substack opens with your address filled in. You finish signing up there. Substack, a company in the United States, keeps the list of addresses and sends the email for us, and we can see the list. We use your address only for this email. You can unsubscribe at any time with the link in each email, or write to us and we will remove you. Substack may use cookies on its own pages. See <a href="https://substack.com/privacy" target="_blank" rel="noopener">Substack's privacy policy</a>.</p>
+    {%- endif %}
+
+    {%- if site.account.firebase %}
+
+    <h2 class="h-section" id="account">Your account</h2>
+    <p>You need an account to open the lesson plans, the courses, the PDF with activities and the tools: AI Language Hub, Claude Power Vocabulary, Useful Websites and Classroom Companion. You can read the rest of the website without one. The pages marked "Team only" stay closed also after you sign in: they are for our own team. If you press <b>Sign in with Google</b>, Google tells us your name, your email address and the address of your profile picture. We do not use the picture, and we never see your password.</p>
+    <p>We then keep one record for you: your name, your email address, the modules you finished, your test result and its date, the lesson plans you saved, and the days your record was made and last changed. We use it to open these pages for you, to show you your courses and plans on every device, and to see who takes our courses. We do not send you emails because of it, and we do not give it to anybody else.</p>
+    <p>The record is kept in Firebase, a service of Google. Your courses and plans are on servers in the European Union. Google may keep the sign-in details on servers in the United States. Only you and the person who runs this website can see your record. The website's owner has a list of all accounts with these details. We keep it until you delete it: open <a href="account.html#settings">Settings</a> and choose <b>Delete my account</b>, or write to us. Google can keep technical copies for a short time after that. See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Google's page on privacy in Firebase</a>.</p>
+    <p>The account is for adults. Please do not make one for your students.</p>
+    {%- if site.account.open %}
+
+    <h2 class="h-section" id="comments">Comments</h2>
+    <p>If you are signed in, you can write a comment on the pages of our tools, courses and lesson plans. We keep your comment, the name and the job you typed, the page, the day and the number of your account. We read every comment first, and we may decide not to show it. If we put it on the website, everybody can see the comment with the name, the job and the month. Your first name is enough. Please do not write about students or other people.</p>
+    <p>If a comment is about you, or if you think that something is wrong with it, please use <b>Report a comment</b> under the comments, or write to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>. We read your message and take the comment off if there is a problem.</p>
+    <p>You can delete your comment at any time on the same page. If you delete your account, your comments go too. The comments are kept in Firebase, like your account. When you scroll down to them, your browser gets them from Google, so Google receives your IP address, also when you are not signed in.</p>
+    {%- endif %}
+    {%- endif %}
+
+    <h2 class="h-section">What is stored on your own device</h2>
+    <ul>
+      <li><b>Offline copy.</b> If your browser supports it, the site keeps a copy of the pages you have visited, so they open without an internet connection and the site can be installed as an app.</li>
+      <li><b>AI Language Hub favourites.</b> The prompts you mark as favourites are saved in your browser, so they are still there next time.</li>
+      <li><b>Courses.</b> The modules you finish and your test result are saved in your browser. The name you type for the certificate is not saved or sent to us. It is only on your certificate and in its QR code, so anybody who scans the code can read it.</li>
+      {%- if site.account.firebase %}
+      <li><b>Your sign-in.</b> If you have an account, your browser remembers that you are signed in, together with your name, your email address and your saved plans, so that pages open quickly. When you sign out, this and your course progress are removed from the browser. They stay in your account.</li>
+      {%- endif %}
+    </ul>
+    <p>This stays on your device. It is never sent to us and we cannot see it{% if site.account.firebase %}, unless you sign in: then we also keep your course progress in your account{% endif %}. You can clear it at any time in your browser's settings.</p>
+
+    <h2 class="h-section">Hosting</h2>
+    <p>The site is hosted on GitHub Pages. Like any web host, GitHub receives your IP address when your browser asks for a page and may keep technical logs for security. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</p>
+
+    <h2 class="h-section">Outside services</h2>
+    <ul>
+      <li><b>The 3D robot</b> on the home page loads only on large screens. Its viewer is served from this website; the 3D scene itself comes from Spline (spline.design). See <a href="https://spline.design/privacy" target="_blank" rel="noopener">Spline's privacy policy</a>.</li>
+      <li><b>Fonts and the AI news</b> are served from this website itself, not from Google.</li>
+      <li><b>Share buttons</b> contact LinkedIn or WhatsApp only when you choose one.</li>
+      {%- if site.account.firebase %}
+      <li><b>Sign in with Google</b> connects to Google when you press the button. On phones and in Safari, it connects when you open a page with that button, because the Google window would not open otherwise.</li>
+      {%- endif %}
+      <li><b>Links to other websites</b>, such as LinkedIn, Google Drive folders, the members' apps, conference websites, LinguaLab and Teacher Scheduler, follow those websites' own privacy policies. The members' apps ask you to sign in with Google.</li>
+    </ul>
+
+    <h2 class="h-section">Your rights</h2>
+    <p>You can ask us what we have about you, and ask us to correct it or delete it. In Türkiye the law for this is KVKK, and in the EU it is the GDPR. Write to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>. If you are not happy with our answer, you can complain to the data protection authority in your country.</p>
+    <p class="muted" style="font-size:.88rem">Last updated: December 2026.</p>
+  </div>
+</section>

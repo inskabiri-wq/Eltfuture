@@ -1,0 +1,96 @@
+---
+layout: layouts/base.njk
+permalink: articles.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+{% from "partials/photo.njk" import photo %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">ELT Future · Articles</p>
+      <h1>Articles, videos &amp; resources</h1>
+      <p class="lead">Conference highlights, research, videos and the documents we keep coming back to.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <a class="banner" href="{{ text.eaqualsBadge.href }}">
+      <div><small>{{ text.eaqualsBadge.label }}</small><h2>{{ text.eaqualsBadge.title }}</h2><p>{{ text.eaqualsBadge.text }}</p></div>
+      <span class="btn btn-cyan">Our conference talks {{ icon("arrow", "ico ico-sm") }}</span>
+    </a>
+  </div>
+</section>
+
+<section class="section editorial" id="featured" aria-labelledby="featured-title">
+  <div class="wrap">
+    <header class="ed-head">
+      <p class="eyebrow">Reading list</p>
+      <h2 id="featured-title" class="ed-title">Featured <em>articles</em></h2>
+      <p class="ed-intro">Our own article, and new reports, research and guides on AI in teaching.</p>
+    </header>
+    {#- The big box is our own article (site.json: a page with "parent": "articles.html"). The others are from text.yml. #}
+    <div class="ed-grid ed-own">
+      {%- set own = site.pages | findBy("parent", "articles.html") %}
+      <a class="ed-item ed-lead" href="{{ own.file }}">
+        <span class="ed-num">01</span>
+        <span class="ed-kicker">{{ own.tag }}</span>
+        <span class="ed-pic">{{ photo(photos[own.photo], "", "(min-width: 900px) 580px, 1px", false, "left top") }}</span>
+        <h3>{{ own.title }}</h3>
+        <span class="ed-meta">{{ own.date }} · {{ own.read }}</span>
+        <span class="ed-go" aria-hidden="true">{{ icon("arrow") }}</span>
+      </a>
+      {%- for a in text.articles %}
+      <a class="ed-item" href="{{ a.href }}" target="_blank" rel="noopener">
+        <span class="ed-num">{{ "0" ~ (loop.index + 1) }}</span>
+        <span class="ed-kicker">{{ a.badge }}</span>
+        <h3>{{ a.title }}</h3>
+        <span class="ed-meta">{{ a.meta }}</span>
+        <span class="ed-go" aria-hidden="true">{{ icon("arrow") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+    <p class="ed-more"><a class="arrow-link" href="{{ text.articlesMore.href }}" target="_blank" rel="noopener">{{ text.articlesMore.title }} {{ icon("arrow") }}</a></p>
+  </div>
+</section>
+
+<section class="section section-ink-2" id="videos">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Video Library</p>
+      <h2 class="h-section" style="color:#fff">Educational Videos</h2>
+      <p class="lead">Watch our collection of inspiring videos featuring teacher insights, AI in the classroom, and professional development.</p>
+    </div>
+    <div class="grid grid-3">
+      {%- for v in text.videos %}
+      <a class="card card-ink" href="{{ v.href }}" target="_blank" rel="noopener">
+        <div class="lcard-visual {{ 'v-cyan' if loop.index == 2 else 'v-ink' }}"><span class="tag tag-ink src">{{ v.source }}</span>{{ icon("play") }}</div>
+        <h3>{{ v.title }}</h3>
+        <p class="source" style="color:var(--mist-2)">{{ v.meta }}</p>
+      </a>
+      {%- endfor %}
+    </div>
+    <p class="mt-l"><a class="arrow-link" style="color:var(--cyan)" href="{{ text.videosMore.href }}" target="_blank" rel="noopener">{{ text.videosMore.title }} {{ icon("arrow") }}</a></p>
+  </div>
+</section>
+
+<section class="section" id="essentials">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Quick Access</p>
+      <h2 class="h-section">Essential Resources</h2>
+      <p class="lead">Two resources that we use often.</p>
+    </div>
+    <div class="files">
+      {%- for r in text.essentials %}
+      <a class="file-row" href="{{ r.href }}" target="_blank" rel="noopener">
+        <span class="badge badge-web">WEB</span>
+        <span><h3>{{ r.title }}</h3><p>{{ r.meta }} · {{ r.href | host }}</p></span>
+        <span class="go">{{ icon("external") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

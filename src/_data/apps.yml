@@ -1,0 +1,252 @@
+# Stand-alone pages for the member apps (built by src/apps.njk, one page per site.json entry with "standalone": true).
+# "Open the app" opens the real app in a new tab, where Google asks the visitor to sign in.
+# Add a picture of the app with `shot: assets/img/apps/<name>.webp` and `shotAlt: …`.
+
+result-analysis.html:
+  shot: assets/img/apps/result-analysis.webp
+  shotAlt: "The Results Analyzer start page: upload this year’s workbook, and optionally last year’s."
+  shotNote: ""
+  eyebrow: Projects · Results analysis
+  title: Result Analysis
+  lead: >-
+    In a big programme it is easy to notice too late that a student has problems. Result Analysis brings every
+    student's results from all four modules into one place, so teachers and leaders see early who needs help
+    and speak to these students first.
+  facts: [Private access, "About 1,700 students", Modules I–IV]
+  cardsKicker: What it answers
+  cardsTitle: Three simple questions
+  cards:
+    - icon: users
+      title: Who failed, and why?
+      text: Click a number and the students behind it appear.
+    - icon: user
+      title: One student's whole year
+      text: Click a name to see all four modules side by side.
+    - icon: target
+      title: Who needs help now?
+      text: A list, in order, of the students to speak to first, before the exam.
+  howTitle: From one workbook to clear decisions
+  howLead: All four modules in one file, one clear picture of the year.
+  steps:
+    - title: Upload the workbook
+      text: One Excel file with a sheet for each module, in the columns the team already uses.
+    - title: Stays on your computer
+      text: The file is read in your browser. Nothing is uploaded and no student data leaves the room.
+    - title: Explore
+      text: Every number can be clicked to show exactly which students are behind it.
+    - title: Act early
+      text: At-risk learners are flagged early, and leadership gets clear data for decisions.
+  extras:
+    - icon: loop
+      title: Next module, one step
+      text: Add the new sheet, upload the file, and the whole page updates.
+    - icon: shield
+      title: Nothing hidden
+      text: Disagree with a figure? Open it and check the names yourself.
+
+online-report-calculator.html:
+  shot: assets/img/apps/online-report-calculator.webp
+  shotAlt: The Online Report Calculator showing a class's results, charts and a student list.
+  shotNote: Shown with the calculator’s built-in sample of fictional students. Some names are blurred.
+  eyebrow: Projects · Grading
+  title: Online Report Calculator
+  lead: >-
+    Our students also work on online platforms, and their scores come in many different reports. The
+    calculator turns these reports into final scores for every class: upload the reports, check the matches
+    and download the results.
+  facts: [Private access, Four online platforms, Files stay on your computer]
+  cardsKicker: What it does
+  cardsTitle: From platform reports to final scores
+  cards:
+    - icon: calc
+      title: Final scores
+      text: Calculates each student's final score, with the completion bonus and compensation points.
+    - icon: clipboard
+      title: Data checks
+      text: Flags duplicates, close name matches and missing reports, so you can match them by hand.
+    - icon: chart
+      title: Charts
+      text: The score distribution and a class-by-class comparison at a glance.
+  howTitle: Four steps, one download
+  howLead: Upload, check, review and export.
+  steps:
+    - title: Upload the reports
+      text: Add the reports exported from the online platforms.
+    - title: Check the data
+      text: Fix duplicates and confirm any student the calculator isn't sure about.
+    - title: Review the results
+      text: Search by name or student number and filter by class.
+    - title: Export
+      text: A detailed Excel file with names, anonymous PDFs, or one PDF per class in a single ZIP.
+  extras:
+    - icon: lock
+      title: Private by design
+      text: Files are read in your browser and never uploaded anywhere.
+    - icon: book
+      title: Four platforms
+      text: Works with the reports of four online course platforms.
+
+lab-appointment-system.html:
+  heroPhoto: { name: planner, alt: "An open monthly planner with two felt-tip pens" }
+  shot: assets/img/apps/lab-appointment-system.webp
+  shotAlt: "The Lab Appointment Booking calendar: one week, day by day, with each time slot marked available or not available."
+  shotNote: ""
+  eyebrow: Projects · Booking
+  title: Lab Appointment System
+  lead: >-
+    Many classes need the lab, but it is not always free. In this shared weekly calendar teachers see at once
+    which lessons are available, booked or not available, and they book a free one with a single click.
+  facts: [Private access, Weekly calendar, 45-minute lesson slots]
+  cardsKicker: What it does
+  cardsTitle: Booking the lab, simply
+  cards:
+    - icon: calendar
+      title: Weekly view
+      text: One week at a time, day by day, with arrows to move between weeks and a Today button.
+    - icon: clipboard
+      title: Book in one click
+      text: Click an available (green) slot to book it for your class.
+    - icon: close
+      title: Cancel a booking
+      text: Plans changed? Cancel your booking and the slot is free again.
+  howTitle: Three steps to a booking
+  howLead: Find the week, choose a slot, book it.
+  steps:
+    - title: Open the week
+      text: Go to the week you need, or jump back to this week with Today.
+    - title: Choose a free slot
+      text: Green slots are available, booked and unavailable ones are marked.
+    - title: Book it
+      text: Your class's booking goes into the shared calendar for everyone to see.
+ai-roadmap.html: &roadmap
+  shot: assets/img/apps/ai-roadmap.webp
+  shotAlt: "The AI Roadmap dashboard: totals, task distribution, overall progress and weekly workload."
+  shotNote: "Team members’ names are blurred."
+  eyebrow: Projects · Roadmaps
+  title: AI Roadmap
+  lead: >-
+    Our AI teaching initiatives in one live view: what is planned, in progress, paused and done, on a
+    timeline. The team can plan the next step together, and nobody has to collect the news by hand.
+  facts: [Private access, 2025–2026, Live from a Google Sheet]
+  cardsKicker: What it shows
+  cardsTitle: Every initiative at a glance
+  cards:
+    - icon: route
+      title: Timeline
+      text: Each initiative on a timeline, from start to finish.
+    - icon: gauge
+      title: Progress
+      text: Progress statistics for the whole roadmap and for each initiative.
+    - icon: target
+      title: Status
+      text: Done, in progress or paused, each in its own colour.
+  howTitle: Plan once, everyone sees it
+  howLead: The roadmap reads its data from the unit's own sheet.
+  steps:
+    - title: The unit plans
+      text: Initiatives, owners and dates go into the roadmap sheet.
+    - title: The sheet is updated
+      text: As work moves on, the status and progress are updated in the sheet.
+    - title: The roadmap updates
+      text: The page reads the sheet, so it is always current.
+    - title: Everyone sees the same picture
+      text: Staff and leaders follow progress in one place.
+
+mdu-roadmap.html:
+  shot: assets/img/apps/mdu-roadmap.webp
+  shotAlt: "The MDU Roadmap dashboard: totals, task distribution and overall progress."
+  shotNote: "Names are blurred."
+  <<: *roadmap
+  title: MDU Roadmap
+  lead: >-
+    The Materials Development Unit (MDU) and its initiatives for 2025–2026 in one live view: what is planned,
+    in progress, paused and done, and how much work there is in each week. This makes it easier to share the work and to keep the dates.
+
+cpd-roadmap.html:
+  shot: assets/img/apps/cpd-roadmap.webp
+  shotAlt: "The CPD Roadmap dashboard: totals, task distribution, overall progress and weekly workload."
+  shotNote: "Team members’ names are blurred."
+  <<: *roadmap
+  title: CPD Roadmap
+  lead: >-
+    CPD (continuing professional development) is the training that helps teachers to keep learning. This
+    roadmap shows the initiatives for 2025–2026 in one live view: what is planned, in progress, paused and
+    done.
+
+sasu-roadmap.html:
+  shot: assets/img/apps/sasu-roadmap.webp
+  shotAlt: "The SaSu Roadmap dashboard: totals, task distribution, overall progress and filters."
+  shotNote: "Team members’ names are blurred."
+  <<: *roadmap
+  title: SaSu Roadmap
+  lead: >-
+    The projects of the Academic Support Unit (SaSu) in one live view: a table, year by year, with progress
+    bars and summary figures. The filters help you to find one project quickly, and you see at once how far
+    each one is.
+  cards:
+    - icon: grid
+      title: Roadmap table
+      text: Every project in one table, year by year.
+    - icon: search
+      title: Filters
+      text: Narrow the table down to the projects you need.
+    - icon: gauge
+      title: Progress
+      text: Progress bars and summary figures for the whole plan.
+
+testing-roadmap.html:
+  shot: assets/img/apps/testing-roadmap.webp
+  shotAlt: "The Testing Roadmap dashboard: totals, task distribution, overall progress and weekly workload."
+  shotNote: "Team members’ names are blurred."
+  <<: *roadmap
+  title: Testing Roadmap
+  lead: >-
+    The Testing Unit works on the exams of the programme. This roadmap shows its initiatives for 2025–2026 in
+    one live view: what is planned, in progress, paused and done. The unit can see early when a week becomes
+    too full.
+
+# Features only. Never put teachers' names, their hours or real timetables from the app here. Pictures: names covered.
+teacher-scheduler.html:
+  shot: assets/img/apps/teacher-scheduler-rules.webp
+  shotAlt: "The Rules page of Teacher Scheduler: nine steps on the left, the rules with charts in the middle, and the conflicts on the right. Names are hidden."
+  shotNote: The Rules page of the app. Names are hidden.
+  eyebrow: Projects · Timetables
+  title: Teacher Scheduler
+  lead: >-
+    Making a timetable by hand takes a long time, because one change can cause a new problem in another class.
+    Here you add your week, classes, teachers and rules. The app suggests a timetable and shows every conflict
+    at once, and nothing is final until you confirm it.
+  facts: [Sign-in required, Separate space for each university, No student data]
+  cardsKicker: What it does
+  cardsTitle: The hard part, done with you
+  cards:
+    - icon: calendar
+      title: Suggests the week
+      text: Teachers for every class and a full timetable that follows your own rules.
+    - icon: shield
+      title: Shows every conflict
+      text: Double bookings, missing hours and long gaps appear as soon as something changes.
+    - icon: users
+      title: Finds a substitute
+      text: When a teacher is away, it suggests a colleague for each lesson and says why.
+  howTitle: The app suggests, you decide
+  howLead: A guided setup with Next and Back. Each step is checked before you go on.
+  steps:
+    - title: Set up the week
+      text: Add days, lesson times, classes and rooms, or import your lists from Excel or Word.
+    - title: Add teachers and rules
+      text: Enter weekly hours and availability, then choose which rules are a must and which are a wish.
+    - title: Check and change
+      text: Move lessons by click or drag. The app shows where a lesson fits and what it changes.
+    - title: Confirm and export
+      text: Confirm the timetable and download it for Word, PDF or a calendar.
+  extras:
+    - icon: loop
+      title: Work together
+      text: Several admins can work at the same time. Changes are saved by themselves, with a history.
+    - icon: globe
+      title: Open to other universities
+      text: A new university can ask for an account. Each one sees only its own timetables.
+  access: >-
+    The app opens only with a confirmed e-mail, and an invitation from your university or an approved
+    request.

@@ -1,0 +1,145 @@
+---
+layout: layouts/base.njk
+permalink: ai-lesson-plans.html
+bodyClass: dark-top
+account: true
+scripts: [lessons]
+---
+{% from "partials/icons.njk" import icon %}
+{%- set lp = text.lessonPlans -%}
+{% from "partials/lesson-plan.njk" import lessonPlan with context %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("layers") }}</div>
+    <p class="eyebrow">AI Open Classes · Language learning, reimagined</p>
+    <h1>AI-Powered Language Lessons</h1>
+    <p class="lead">{{ lp.intro }}</p>
+    <div class="tags" style="margin-top:24px">
+      <span class="tag tag-live">Many lesson plans</span>
+      <span class="tag tag-ink">Curated by ELT Future</span>
+    </div>
+  </div>
+</section>
+
+{%- set pl = text.planner %}
+<section class="section section-ink planner" id="lesson-planner" aria-labelledby="planner-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{{ pl.kicker }}</p>
+      <h2 id="planner-title" class="mf-statement" style="color:#fff">{{ pl.title }}</h2>
+      <p class="lead">{{ pl.lead }}</p>
+      <div class="tags" style="margin:20px 0 28px">{% for f in pl.features %}<span class="tag tag-ink">{{ f }}</span>{% endfor %}</div>
+      <div class="btn-row when-out"><a class="btn btn-cyan btn-lg" href="#sign-in">{{ icon("lock", "ico ico-sm") }} Sign in to download the planner</a></div>
+      {%- if site.account.open and site.account.firebase %}
+      <div class="when-in" data-ac-file-box>
+        <div class="btn-row">
+          <button type="button" class="btn btn-cyan btn-lg" data-ac-file="lesson-planner">{{ icon("download", "ico ico-sm") }} Download the planner</button>
+          <a class="btn btn-ghost btn-lg" href="https://claude.ai/new" target="_blank" rel="noopener">{{ icon("spark", "ico ico-sm") }} Open Claude</a>
+        </div>
+        <p class="planner-msg" data-ac-file-msg role="status"></p>
+        <ol class="planner-how">
+          {%- for h in pl.how %}<li>{{ h }}</li>{% endfor %}
+        </ol>
+        <p class="planner-note">You need a Claude account. If you get the plan as text instead of a Word file, turn on code execution and file creation in Claude’s settings.</p>
+      </div>
+      {%- endif %}
+    </div>
+    <ol class="planner-steps">
+      {%- for st in pl.steps %}
+      <li><span class="mf-num">{{ "0" ~ loop.index }}</span><div><h3>{{ st.title }}</h3><p>{{ st.text }}</p></div></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{%- if tested and tested.length %}
+<section class="section" id="tested" aria-labelledby="tested-title">
+  <div class="wrap" data-lessons>
+    <div class="section-head">
+      <p class="eyebrow"><span class="when-out">Free after signing in</span><span class="when-in">Free for every teacher</span></p>
+      <h2 class="h-section" id="tested-title">Tested lesson <em>plans</em></h2>
+      <span class="tag lp-state is-tested">Tested in class</span>
+      <p class="lp-new">Our teachers have already used these plans in class.</p>
+    </div>
+    <div class="btn-row when-out"><a class="btn btn-ink" href="#sign-in">{{ icon("lock", "ico ico-sm") }} Sign in to open the {{ tested.length }} tested plans</a></div>
+    <div class="lp-list">
+      {%- for l in tested %}{{ lessonPlan(l) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- else %}
+<section class="section-tight" id="drive">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">For our own team</p>
+      <h2 class="h-section">More plans in Google Drive</h2>
+      <span class="tag lp-state is-tested">Tested in class</span> <span class="lock">{{ icon("lock") }} Team only</span>
+      <p class="lp-new">Teachers have already used these plans in class. The folders are only for our own team.</p>
+    </div>
+    <div class="grid grid-4">
+      {%- for c in lp.categories %}
+      <a class="card skill" href="{{ c.href }}" target="_blank" rel="noopener" data-dialog="no-access">
+        <div class="card-ico">{{ icon(c.icon) }}</div>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.description }}</p>
+        <span class="arrow-link">{{ icon("lock") }} Team only</span>
+      </a>
+      {%- endfor %}
+      <a class="card skill skill-planner" href="#lesson-planner">
+        <div class="card-ico">{{ icon("spark") }}</div>
+        <h3>Plan a new lesson</h3>
+        <p>Use the ELT Future Lesson Planner to write a full lesson plan with AI.</p>
+        <span class="arrow-link when-out">{{ icon("lock") }} Sign in first</span><span class="arrow-link when-in">Open planner {{ icon("arrow") }}</span>
+      </a>
+    </div>
+    <div class="notice mt-l">
+      {{ icon("folder") }}
+      <div><h3>Google Drive folders</h3><p>{{ lp.note }}</p></div>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section" id="plans" aria-labelledby="plans-title">
+  <div class="wrap" data-lessons>
+    <div class="section-head">
+      <p class="eyebrow"><span class="when-out">Free after signing in</span><span class="when-in">Free for every teacher</span></p>
+      <h2 class="h-section" id="plans-title">New lesson <em>plans</em></h2>
+      <span class="tag lp-state">Not tested in class yet</span>
+      <p class="lp-new">These plans are new. The prompts were tried with AI in December 2026, but no class has used the lessons yet. If you teach one, please <a href="index.html#contact">tell us how it went</a>.</p>
+    </div>
+    <p class="ex-label when-out">One plan you can open now</p>
+    <form class="lp-filter" data-lp-filter data-ac-locked>
+      <label>Level<select name="level"><option value="">Any level</option>{% for v in ["A1", "A2", "B1", "B2", "C1"] %}<option>{{ v }}</option>{% endfor %}</select></label>
+      <label>Skill<select name="skill"><option value="">Any skill</option>{% for c in lp.categories %}<option>{{ c.title }}</option>{% endfor %}</select></label>
+      <label>Time<select name="time"><option value="">Any time</option><option value="0-30">Up to 30 minutes</option><option value="31-45">40 to 45 minutes</option><option value="46-90">60 minutes</option></select></label>
+      <p class="lp-count" role="status" aria-live="polite"><span data-lp-count>All lesson plans</span> <button type="reset" class="linkish" data-lp-clear hidden>Show all</button></p>
+    </form>
+    <div class="lp-list">
+      {%- for l in lessons %}{{ lessonPlan(l) }}{% endfor %}
+      <p class="empty" data-lp-empty hidden>No plan fits all three yet. Change one choice, or let the planner below write one for you.</p>
+    </div>
+    <div class="gate-spot" id="sign-in" data-ac-gate>
+      {%- set gateLevel = "h3" %}{% set gateTitle = "Sign in to open many lesson plans" %}{% set gateText = "They are free, for levels A1 to C1. You also get the PDF with ten activities and the lesson planner on this page, and you can save the plans you like." %}
+      {% include "partials/sign-in-first.njk" %}
+    </div>
+    {%- if site.account.open and site.account.firebase %}
+    <div class="banner pack-banner" id="free-pdf" data-ac-file-box>
+      <div>
+        <small>Free PDF</small>
+        <h2>{{ pack.title }}</h2>
+        <p>Short activities of 5 to 15 minutes, each with a prompt to copy. Not tested in class yet.</p>
+        <p class="pack-msg" data-ac-file-msg role="status"></p>
+      </div>
+      <a class="btn btn-cyan when-out" href="#sign-in">{{ icon("lock", "ico ico-sm") }} Sign in to get it</a>
+      <button class="btn btn-cyan when-in" type="button" data-ac-file="pack">{{ icon("download", "ico ico-sm") }} Get the PDF</button>
+    </div>
+    {%- endif %}
+    {% include "partials/credit.njk" %}
+  </div>
+</section>
+
+{%- if not (tested and tested.length) %}
+{%- set pvOpen = true %}{% set pvWhat = "folder" %}{% set pvText = "Only our own team can open it, with a university Google account." %}
+{% include "partials/private-popup.njk" %}
+{%- endif %}

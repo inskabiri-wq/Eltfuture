@@ -1,0 +1,14 @@
+{#- The month calendar of workshops: used on the home page and on workshops.html. calHead = heading tag. -#}
+{%- from "partials/icons.njk" import icon %}
+    <div class="ws-cal" data-ws-cal hidden>
+      <div class="ws-cal-head">
+        <button type="button" class="ws-nav" data-ws-prev aria-label="Previous month">{{ icon("chev") }}</button>
+        <{{ calHead }} class="ws-month-name" data-ws-month aria-live="polite"></{{ calHead }}>
+        <button type="button" class="ws-nav ws-nav-next" data-ws-next aria-label="Next month">{{ icon("chev") }}</button>
+      </div>
+      <div class="ws-week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="ws-days" data-ws-days></div>
+      <p class="ws-key"><span><i class="is-next"></i>Coming up</span><span><i></i>Past</span></p>
+      <div class="ws-months" data-ws-months role="group" aria-label="Months with upcoming workshops"></div>
+    </div>
+    <script type="application/json" data-ws-data>{{ workshops | calendarData | json | safe }}</script>

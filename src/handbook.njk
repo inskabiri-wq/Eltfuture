@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+permalink: handbook.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+{% from "partials/photo.njk" import photo %}
+<section class="page-hero has-crumbs">
+  <div class="wrap split">
+    <div>
+      <div class="page-hero-icon">{{ icon("shield") }}</div>
+      <p class="eyebrow">Resources · AI literacy</p>
+      <h1>UNESCO AI frameworks</h1>
+      <p class="lead">What teachers and students should know about AI, and be able to do. Both frameworks are free to read on the UNESCO website.</p>
+    </div>
+    <figure class="hero-photo">{{ photo(photos["laptop-table"], "A laptop showing a document, with a notepad and a pen on a wooden table", "(min-width: 900px) 46vw, 100vw", true) }}</figure>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="files">
+      {%- for h in text.handbooks %}
+      <a class="file-row" href="{{ h.href }}" target="_blank" rel="noopener">
+        <span class="badge badge-{{ h.type | lower }}">{{ h.type }}</span>
+        <span><h3>{{ h.title }}</h3><p>{{ h.by }} · for {{ h.audience | lower }} · {{ h.href | host }}</p></span>
+        <span class="go">{{ icon("external") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

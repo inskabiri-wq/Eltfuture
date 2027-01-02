@@ -1,0 +1,173 @@
+# Useful Websites (rendered by src/useful-websites.njk). Until December 2026 this page was called MDU (mdu.html).
+# "example: true": everybody can open it. The others need signing in.
+title: Useful Websites
+intro: Games, AI tools, listening and reading, vocabulary, lesson plans and publisher platforms, all chosen for language teachers.
+
+categories:
+  - id: interactive
+    short: Games
+    title: Interactive Learning & Games
+    icon: puzzle
+    summary: Games, quizzes and classroom activities that get every student taking part.
+    items:
+      - name: Wordwall
+        example: true
+        url: https://www.wordwall.net
+        tags: [Interactive]
+        description: Create interactive games, quizzes and activities for classroom use. Perfect for engaging students with customisable content.
+      - name: Wayground
+        url: https://wayground.com/
+        tags: [Quiz Platform]
+        description: Interactive quiz platform (formerly Quizizz) for engaging student assessments and real-time feedback.
+      - name: Gimkit
+        url: https://www.gimkit.com
+        tags: [Live Gaming]
+        description: Live learning game platform with student-created content and competitive gameplay elements.
+      - name: Teach This
+        url: https://www.teach-this.com
+        tags: [ESL Resources]
+        description: Comprehensive ESL worksheets, activities and teaching resources for English language instruction.
+      - name: Blooket
+        url: https://www.blooket.com/
+        tags: [Gamified]
+        description: Engaging game-based learning platform where students compete in various game modes while reviewing content.
+      - name: Kahoot!
+        url: https://kahoot.com/schools/
+        tags: [Live Quiz]
+        description: Live quizzes for the whole class. Teachers can start with a free plan.
+      - name: Baamboozle
+        url: https://www.baamboozle.com
+        tags: [Team Game]
+        description: Team games on one shared screen. Students do not need their own devices.
+      - name: Genially
+        url: https://genially.com
+        tags: [Interactive]
+        description: Make interactive presentations, games and quizzes from templates. It has a free plan for teachers.
+      - name: Mentimeter
+        url: https://www.mentimeter.com
+        tags: [Live Polls]
+        description: Live polls, word clouds and quizzes. Students answer from their phones.
+
+  - id: ai-tools
+    short: AI tools
+    title: AI Tools for Teachers
+    icon: spark
+    summary: AI tools that help you prepare texts, exercises and lessons. Never put students' names or data in them.
+    items:
+      - name: Twee
+        url: https://twee.com
+        tags: [English Teachers]
+        description: Makes texts, dialogues, questions and gap-fill exercises for language lessons, from A1 to C2.
+      - name: MagicSchool
+        url: https://www.magicschool.ai
+        tags: [AI Assistant]
+        description: Many AI tools for planning lessons, making tests and giving feedback. It has a free plan for teachers.
+      - name: Gemini Notebook
+        url: https://notebooklm.google
+        tags: [Google]
+        description: Google's study tool, formerly NotebookLM. Add your own texts, ask questions about them and turn them into audio.
+      - name: Brisk Teaching
+        url: https://www.briskteaching.com
+        tags: [AI Assistant]
+        description: Changes the level of a text and helps with quizzes and feedback.
+
+  - id: listening-reading
+    short: Listening & reading
+    title: Listening & Reading
+    icon: headphones
+    summary: Free practice with recordings, videos and news in easier English.
+    items:
+      - name: LearnEnglish
+        url: https://learnenglish.britishcouncil.org
+        tags: [British Council]
+        description: Free listening, reading, grammar and vocabulary practice by level. Students do not need an account.
+      - name: Breaking News English
+        url: https://breakingnewsenglish.com
+        tags: [News]
+        description: Free news lessons at seven levels, with two new lessons every week.
+      - name: Randall's ESL Cyber Listening Lab
+        url: https://www.esl-lab.com
+        tags: [Listening]
+        description: Free listening quizzes at different levels, with transcripts and activities before and after listening.
+      - name: TED-Ed
+        url: https://ed.ted.com
+        tags: [Video]
+        description: Short educational videos with questions. You can also build a lesson around a YouTube video.
+
+  - id: words-writing
+    short: Words & writing
+    title: Vocabulary, Pronunciation & Writing
+    icon: pen
+    summary: See and hear how words are really used, and practise writing.
+    items:
+      - name: YouGlish
+        url: https://youglish.com
+        tags: [Pronunciation]
+        description: Search for a word and hear real people say it in video clips.
+      - name: SKELL
+        url: https://skell.sketchengine.eu
+        tags: [Collocations]
+        description: Example sentences, collocations and similar words from real texts. Free to use.
+      - name: Academic Phrasebank
+        url: https://www.phrasebank.manchester.ac.uk
+        tags: [Academic Writing]
+        description: Ready phrases for academic writing, from the University of Manchester. Very useful for EAP classes.
+      - name: Write & Improve
+        url: https://writeandimprove.com
+        tags: [Cambridge]
+        description: Students write a text and get feedback and a CEFR level in seconds. Free practice tasks at every level.
+
+  - id: lesson-ideas
+    short: Lesson plans
+    title: Lesson Plans & Ideas
+    icon: clipboard
+    summary: Ready lesson plans, worksheets and articles for English teachers.
+    items:
+      - name: TeachingEnglish
+        url: https://www.teachingenglish.org.uk
+        tags: [British Council]
+        description: Free lesson plans by level, courses, webinars and articles for English teachers.
+      - name: ESL Brains
+        url: https://eslbrains.com
+        tags: [Video Lessons]
+        description: Video lessons for adult learners. Some lesson plans are free, the others need a subscription.
+      - name: Onestopenglish
+        url: https://www.onestopenglish.com
+        tags: [Macmillan]
+        description: Lesson plans, worksheets, audio and video from Macmillan Education.
+
+  - id: publishers
+    short: Publishers
+    title: Publisher Platforms
+    icon: book
+    summary: Digital coursebooks and learning resources from the major ELT publishers.
+    items:
+      - name: Cambridge One
+        example: true
+        url: https://www.cambridgeone.org/login
+        tags: [Publisher]
+        description: Cambridge University Press digital learning platform with comprehensive coursebooks and resources.
+      - name: Macmillan Education
+        url: https://www.macmillaneducationeverywhere.com/
+        tags: [Digital Books]
+        description: Macmillan's comprehensive digital textbooks and interactive resources platform.
+      - name: Oxford Bookshelf
+        url: https://www.oxfordlearnersbookshelf.com/
+        tags: [Oxford Press]
+        description: Oxford University Press digital textbooks and comprehensive learning resources.
+      - name: National Geographic
+        url: https://learn.eltngl.com/
+        tags: [Content Rich]
+        description: National Geographic Learning's digital resources with authentic content and coursebooks.
+
+  - id: institutional
+    short: Institution
+    title: Institutional Platform
+    icon: clipboard
+    summary: Platforms licensed by the institution for placement and exams.
+    items:
+      - name: EFS+
+        url: https://learn.elltechnologies.com/login
+        private: true # shows the pop-up "This website is private" first
+        tags: [Institutional]
+        description: EFS+ placement and exam platform access for institutional use.

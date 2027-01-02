@@ -1,0 +1,24 @@
+{# Weekly email sign-up. Shows only when site.newsletter.url is set (the Substack address, no "/" at the end).
+   The form opens Substack's own page with the address filled in; the reader finishes there. Nothing is sent to this website. #}
+{% from "partials/icons.njk" import icon %}
+{%- if site.newsletter.url %}
+<section class="section-tight sub-band{% if subSlim %} sub-slim{% endif %}" id="subscribe" aria-labelledby="sub-title">
+  <div class="wrap sub-grid">
+    <div class="sub-text">
+      {%- if not subSlim %}
+      <p class="eyebrow">Weekly email</p>
+      {%- endif %}
+      <h2 id="sub-title" class="h-section">AI for teachers, <em>every week</em></h2>
+      <p>{% if subSlim %}AI news, lesson plans, courses and workshops in one short email.{% else %}One short email with the AI news that matters, new lesson plans, free courses and coming workshops.{% endif %}</p>
+    </div>
+    <form class="sub-form" action="{{ site.newsletter.url }}/subscribe" method="get" target="_blank" rel="noopener">
+      <label class="sr-only" for="sub-email">Your email</label>
+      <div class="sub-row">
+        <input id="sub-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="Your email" required>
+        <button class="btn btn-cyan" type="submit">Subscribe</button>
+      </div>
+      <p class="sub-note">Free. Unsubscribe at any time. You finish signing up on Substack. <a href="privacy.html#weekly-email">Privacy</a></p>
+    </form>
+  </div>
+</section>
+{%- endif %}

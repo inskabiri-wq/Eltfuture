@@ -1,0 +1,132 @@
+# AI Lesson Plans page: the plans teachers have already used in class ("Tested lesson plans", ai-lesson-plans.html).
+# Same fields as lessons.yml. While this list is empty, the page shows the team's Google Drive folders instead.
+# Rewritten from our teachers' plans: no student names, no coursebook names or pages, no quoted clips or websites.
+# skill: Reading, Listening, Writing, Speaking, Vocabulary, Grammar, Pronunciation
+# level: A1, A2, B1, B2, C1     minutes: total time     steps: [minutes, what happens]
+- id: build-a-topic-sentence
+  title: Build a topic sentence
+  skill: Writing
+  level: B1
+  minutes: 40
+  aim: Students write clear cause-and-effect topic sentences for the body paragraphs of an essay.
+  need: Slides with two short paragraphs that have no topic sentence, a picture of a train, sentence templates and one jumbled topic sentence; devices with AI
+  prompt: |-
+    I am a B1 English learner writing a cause-and-effect essay. Here are the four parts of my topic sentence:
+    Topic: [your topic]
+    Cause or effect: [cause / effect]
+    Focus: [your main point]
+    Transition: [for example: One major effect of / Another important reason for]
+    Help me combine them into one clear topic sentence. Then tell me in one short line why it works. Do not write the rest of the paragraph.
+  steps:
+    - [5, "Show two short paragraphs with no topic sentence, for example about social media and about breakfast. Ask: What is each one about? Is it about causes or effects? What is missing? Then show three possible first sentences. Which one is strongest, and why?"]
+    - [5, "Show a train: the engine is the topic sentence and the cars are the supporting sentences. Ask: Where does the topic sentence go? What does it do? Check: Does it show the whole essay or only this paragraph? (Only this paragraph)"]
+    - [5, "Show two topic sentences with their parts in colour: transition, focus, and cause or effect. Students name each part."]
+    - [5, "Build one sentence together in four steps: topic, cause or effect, focus, transition. Then students choose a topic, build their own sentence and use the prompt to improve it."]
+    - [5, "Students complete three topic sentences with templates such as One major cause of ___ is ___. They check each one with AI while you help with the templates."]
+    - [5, "Students label the parts of one more sentence, then put the words of a jumbled topic sentence in order. Go through the answers and why the order works."]
+    - [10, "Students choose an essay topic and write three topic sentences, one for each body paragraph. They ask AI for feedback, improve the sentences and keep them for the next lesson."]
+  check: AI often rewrites the whole sentence. Ask students to keep their own words and take only one or two of its suggestions.
+
+- id: what-would-you-do
+  title: What would you do?
+  skill: Grammar
+  level: B1
+  minutes: 45
+  aim: Students understand the second conditional and use it to talk about imaginary situations and small moral dilemmas.
+  need: A short video clip in which someone gets money that is not theirs, slides, one question card per student, a gap-fill, and devices for an online quiz (optional)
+  prompt: |-
+    Make materials for a 45-minute B1 English lesson on the second conditional (If + past simple, would + verb), in the context of honesty and money.
+    1. Twelve question cards for a mingle, for example: What would you do if you found a wallet in the street?
+    2. A gap-fill with 8 sentences and an answer key.
+    3. Six quiz questions with four options each and one correct answer, for an online quiz.
+    Use short sentences and everyday words.
+  steps:
+    - [5, "Say: Imagine you found some money on the street today. What would you do? Students share ideas in pairs, then with the class. Ask: Would you keep it, save it or try to find the owner?"]
+    - [10, "Students watch a short clip about someone who gets money that is not theirs. First time: How does the person feel? What do they decide? Second time: Why do they think keeping it would be wrong? Check the answers together."]
+    - [4, "Write two second conditional sentences about the clip on the board. Ask: What tense comes after if? Which word comes in the second part? Is this real or imaginary? (Imaginary)"]
+    - [8, "Clarify: If + past simple, would + verb, for imaginary situations now or in the future. Check: Is the person really keeping the money? (No) Drill the contraction I'd."]
+    - [8, "Students do the gap-fill, then the quiz. Go through the questions many students got wrong."]
+    - [10, "Mingle: each student gets a question card, asks a partner and answers their question. Then they swap cards and find a new partner. ICQs: One partner or many? (Many) What do you do after you answer? (Swap cards) Note errors and correct them on the board at the end."]
+  check: Watch the whole clip before class and make sure it suits your students. Check the AI gap-fill and quiz answers. Every item must need the second conditional, not the first.
+
+- id: the-last-sentence
+  title: The last sentence
+  skill: Writing
+  level: A2
+  minutes: 40
+  aim: Students write a good last sentence for a paragraph that describes a place.
+  need: A model paragraph about a city without its last sentence, six jumbled last sentences, devices with AI
+  prompt: |-
+    Write 6 different templates for the last sentence of a paragraph about a place (a city, a town or a holiday place) for A2 to B1 English learners.
+    Use a fill-in-the-blank form, for example: ___ is a place I will never forget because ___.
+    Use easy words and short sentences.
+  steps:
+    - [5, "Write on the board: Where do you feel most relaxed? Students say a place in a few words. ICQ: Are we writing yet? (No)"]
+    - [10, "Show a short paragraph about a city with no last sentence. Students read it. Ask: Is this paragraph finished? What is missing? Check: Does it have a topic sentence? Does it say what the city is like? Does it have a final sentence?"]
+    - [10, "Show what a good last sentence can do: give a final opinion, say how the place makes you feel, or say why you love it. Give two short examples. Then pairs put the words of six jumbled last sentences in order."]
+    - [7, "Students ask AI for five simple last sentences for a paragraph about a place, and say which one they like most and why. Then each student chooses a template from the prompt and completes it for their own place."]
+    - [8, "Students write a last sentence for a paragraph about a place they know. They ask AI: I wrote the last sentence of a paragraph about a place. Check only this sentence and give me short feedback on the task, grammar, word choice and organisation. Pairs compare the feedback."]
+  check: Write the model paragraph yourself, or check the AI version. It needs a clear topic sentence and no last sentence.
+
+- id: learn-from-the-test
+  title: Learn from the test
+  skill: Reading
+  level: B1
+  minutes: 60
+  aim: Students take a reading test, look at the class results with the help of AI, try the hardest questions again and summarise a text in their own words.
+  need: A reading test (on paper or an online form) with an answer key, devices with AI, a short summary of a text on the same topic
+  prompt: |-
+    Here are the answer key and my class's answers to a reading test. There are no names. Give me:
+    1. the class average;
+    2. the three hardest questions and the most common wrong answers;
+    3. the likely reason for each common mistake (vocabulary, detail, inference or time);
+    4. three strategies for the class, and one hint for each hard question that does not give the answer away.
+    Answer key: [paste]
+    Answers: [paste]
+  steps:
+    - [5, "Say: Today you take a reading test, and then we use AI to see what the whole class finds difficult. Ask: What is hard for you in reading tests? Pairs share, then the class."]
+    - [20, "Students do the test. As they finish, take out all names and paste the answers and the key into the prompt."]
+    - [15, "Show the AI results: the class average, the hardest questions and the common mistakes. Groups talk: Did you expect this? Which questions were hardest for you? They try the hardest questions again with the AI hints, and pairs compare their first and second answers."]
+    - [15, "Give a short summary of a text on the same topic. Students rewrite it in their own words with at least three new words from the test. They check their writing with an AI tool, then swap with a partner and give feedback."]
+    - [5, "Volunteers read their summaries to the class. Ask: What will you do differently in your next reading test?"]
+  check: Never paste student names or numbers into AI. Check the AI's average and its list of hard questions against your own marking before you show them.
+
+- id: words-that-link
+  title: Words that link
+  skill: Writing
+  level: B1
+  minutes: 45
+  aim: Students use linking words to make their opinion essays flow, with feedback from AI.
+  need: A jumbled opinion essay, one paragraph with and without linking words, a six-sentence gap-fill, devices with AI, a shared online board such as Padlet
+  prompt: |-
+    Write materials for a 45-minute B1 writing lesson on linking words in opinion essays.
+    1. A short opinion essay (about 180 words) on "Should public transport be free for everyone?" with an introduction, two body paragraphs and a conclusion. Use at least 8 linking words.
+    2. The same essay with the linking words taken out and the sentences of each paragraph mixed up.
+    3. One paragraph in two versions: without linking words and with them.
+    4. Six gap-fill sentences for these linking words: moreover, however, therefore, for example, in conclusion, on the other hand. Add an answer key.
+  steps:
+    - [5, "Pairs get a jumbled opinion essay with no linking words. They put the sentences of each paragraph in order, then the paragraphs. Ask: What was difficult? Did the sentences flow? What was missing?"]
+    - [8, "Show five groups of linking words: addition (moreover, in addition), contrast (however, on the other hand), cause and effect (therefore, as a result), examples (for example, such as) and conclusion (to sum up, in conclusion). Show one paragraph without and with linking words. Ask: How is the second one different?"]
+    - [7, "Students ask AI: Give me three example sentences with linking words: one for contrast, one for cause and effect and one for addition. Pairs check the sentences. Ask: Are they good examples? Would you change anything?"]
+    - [18, "Students do the gap-fill, then add linking words to the jumbled essay from the start. Then each student chooses a topic (for example a four-day school week, free public transport or video games for students) and writes a short opinion essay with at least 8 linking words."]
+    - [7, "Students ask AI: Check my essay for linking words, grammar and vocabulary. Give feedback like a teacher, but do not rewrite my essay. Pairs share the feedback and the changes they made. Students post their final essays on the shared board and read two classmates' essays."]
+  check: Check that the AI essay uses every linking word correctly, especially however and therefore. The writing stage is short, so students can finish their essays at home.
+
+- id: hook-the-reader
+  title: Hook the reader
+  skill: Writing
+  level: B1
+  minutes: 45
+  aim: Students write an interesting first sentence (a hook) for an opinion paragraph, with AI as a helper.
+  need: Slides with a picture of a fishing hook, example hooks and a list of hook types; devices with AI; a shared online board such as Padlet; a list of opinion topics
+  prompt: |-
+    Write 5 hooks (first sentences) for an opinion paragraph on [your topic] for B1 English learners: a question, a strong statement, a surprising fact, a short imaginary scene and a quotation.
+    Keep each hook to one sentence with simple words. Do not give the writer's opinion.
+    Mark every fact, number or quotation that I must check, because it may not be true.
+  steps:
+    - [5, "Show a picture of a fishing hook. Ask: What is a hook for? (To catch fish) In writing, what does a hook catch? (The reader's attention) Pairs talk for a minute about a text they wanted to keep reading after the first line."]
+    - [10, "Explain: a hook is the first sentence or two, and it makes the reader want to keep reading. Show a weak opening and a strong one on the same topic. Which one is more interesting, and why? Then show three AI-made hooks on one topic (a question, a fact, an imaginary scene) and ask why each one works."]
+    - [10, "Show the hook types with useful starters: questions (Have you ever...? What would happen if...?), facts (Studies show that...), scenes (Imagine...), strong statements and quotations. Read out a few hooks; students say the type. Remind them: the hook leads to their opinion but does not give it."]
+    - [12, "Students choose a topic and use the prompt. They read the AI hooks, choose the best one, say why, and rewrite it in their own words. If a hook is too hard, they ask AI to make it simpler. They post their hook on the shared board."]
+    - [8, "Show two or three common problems from the board: a hook that is too plain, a grammar mistake, a hook that gives the opinion. The class fixes them. Praise strong hooks, then students improve their own."]
+  check: AI often invents numbers and quotations. Check every fact in your examples, and teach students to check or remove any fact the AI gives them.

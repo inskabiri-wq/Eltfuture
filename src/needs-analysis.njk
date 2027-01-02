@@ -1,0 +1,50 @@
+---
+layout: layouts/base.njk
+permalink: needs-analysis.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+{%- set na = text.needsAnalysis -%}
+{%- macro openButton(cls) -%}
+  <button class="btn {{ cls }} btn-lg" type="button" data-dialog="no-access">{{ icon("lock", "ico ico-sm") }} Open the results</button>
+{%- endmacro %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("clipboard") }}</div>
+    <p class="eyebrow">Projects · Survey</p>
+    <h1>{{ na.title }}</h1>
+    <p class="lead">{{ na.lead }}</p>
+    <div class="btn-row">
+      {{ openButton("btn-cyan") }}
+    </div>
+    <div class="tags" style="margin-top:24px">{% for f in na.facts %}<span class="tag tag-ink">{{ f }}</span>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What it covers</p>
+      <h2 class="h-section">From answers to next steps</h2>
+    </div>
+    <div class="grid grid-3">
+      {%- for k in na.parts %}
+      <div class="card skill">
+        <div class="card-ico">{{ icon(k.icon) }}</div>
+        <h3>{{ k.title }}</h3>
+        <p>{{ k.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="notice mt-l">
+      {{ icon("lock") }}
+      <div><h3>Private access</h3><p>{{ na.access }}</p></div>
+    </div>
+    <div class="btn-row" style="margin-top:28px">
+      {{ openButton("btn-ink") }}
+    </div>
+  </div>
+</section>
+
+{%- set pvTitle = "These results are private" %}{% set pvText = "You don’t have permission to open them." %}
+{% include "partials/private-popup.njk" %}

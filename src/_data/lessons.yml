@@ -1,0 +1,399 @@
+# AI Lesson Plans page: the plans teachers can read, filter and copy (ai-lesson-plans.html).
+# skill: Reading, Listening, Writing, Speaking, Vocabulary, Grammar, Pronunciation
+# level: A1, A2, B1, B2, C1     minutes: total time     steps: [minutes, what happens]
+- id: two-versions-one-story
+  example: true # everybody can open this one; the others need signing in
+  title: Two versions, one story
+  skill: Reading
+  level: A2
+  minutes: 40
+  aim: Students read for detail and retell what they read to a partner.
+  aims:
+    main: "To develop learners' ability to read a short story for specific detail, through a jigsaw reading about a lost phone that finds its way home."
+    sub: ["To give learners speaking practice in retelling a short story in the past simple, from notes and without the text."]
+  need: Two versions of one short story made with the AI prompt (half a class set of each), the four detail questions on the board, and an answer key for both versions
+  prompt: |-
+    Write a realistic story of about 150 words for A2 English learners about a lost phone that finds its way home.
+    Then write a second version with the same story but five different details (place, time, colour, person, ending).
+    Use only common words and the past simple. List the five differences at the end for the teacher.
+  steps:
+    - [4, "Lead-in", "Write today's goal on the board. Ask: 'Have you ever lost something important? What happened?' Give a short example first. Pairs talk for two minutes, then two or three students tell the class."]
+    - [4, "Before reading", "Teach up to three words the students need for the story, each with a picture or mime and one check question. Write the title on the board. Pairs guess how the phone gets home."]
+    - [4, "Reading for the main idea", "Half the class gets version A and half gets version B. Students read quickly to check their guess. ICQ: 'Do you read every word? (No)' They check with a partner who has the same version. Do not share answers with the class yet."]
+    - [10, "Reading for detail", "Students read again and answer: Who? Where? When? What happened at the end? Pairs with the same version compare and show where each answer is. Then they write the story in eight key words or fewer for the retelling."]
+    - [12, "Retell and find the differences", "Make new pairs with one A and one B. Texts go face down. ICQ: 'Can you show your story? (No)' Each student retells their version from their notes while the partner listens for differences. Pairs find the five differences. Note mistakes, but do not interrupt."]
+    - [6, "Feedback and error correction", "Pairs swap texts and check their list. Write the five differences on the board. Students tell their partner which ending they like more and why. Write three or four mistakes you heard on the board; pairs correct them. Look back at today's goal."]
+  problems:
+    - ["Some words in the AI story are above A2 level.", "Read both versions before class. Change the difficult words or teach up to three of them before reading."]
+    - ["Students show their text or read it aloud instead of retelling.", "Texts go face down and students keep only their key words. Ask: 'Can you show your story? (No)'"]
+    - ["Students make past simple mistakes when they retell, for example 'He find the phone'.", "Do not stop the retelling. Note the mistakes and correct them together at the end."]
+  check: Read both versions before class and make sure the five differences are clear and the words are at A2 level.
+- id: spot-the-mistake
+  title: Spot the mistake
+  skill: Reading
+  level: B2
+  minutes: 45
+  aim: Students read critically and check facts with a second source.
+  aims:
+    main: "To develop learners' ability to read critically for detail, spotting facts that may be false and checking them in a reliable second source."
+    sub: ["To give learners speaking practice in discussing how far they can trust online and AI-written texts.", "To build the habit of writing down the source of every fact they check."]
+  need: One article with four planted mistakes made with the AI prompt (one copy each), a checking grid for each pair (fact, source, correct fact), one phone or computer per pair, and a printed page from a reliable source in case the internet fails
+  prompt: |-
+    Write a 250-word article for B2 English learners about how the city of [your city] has changed in the last 100 years.
+    Put in four factual mistakes that a careful reader could find by checking another source. Make the mistakes sound natural.
+    After the article, list the four mistakes and the correct facts for the teacher.
+  steps:
+    - [5, "Lead-in", "Write today's goal on the board. Ask: 'How do you know if something you read online is true?' Pairs talk for two minutes. Collect their ideas on the board, for example check the author, the date or a second source."]
+    - [6, "Predict and read for the main idea", "Show the title. Pairs guess three ways the city has changed in 100 years. Students read quickly for the main idea and check their guesses. ICQ: 'Do you read every word? (No)' After the check, tell them: 'Four facts in this article are wrong.'"]
+    - [8, "Find doubtful facts", "Give clues for doubtful facts: very exact numbers, dates that do not fit, 'the first' or 'the biggest'. Students read again without phones and underline up to six facts that look wrong. Pairs agree on a short list and give a reason for each."]
+    - [10, "Check in a second source", "Pairs check their list on one phone or computer and fill in a grid: the fact, the source, the correct fact. Rules: use a reliable website, not an AI chat, and write down the source. ICQ: 'Can you ask an AI to check? (No)'"]
+    - [8, "Compare and correct", "Two pairs join and compare grids. They agree on the four mistakes and rewrite the four wrong sentences correctly. Each group gives one correction and its source to the class. Confirm the four mistakes from your checked answer list."]
+    - [5, "Discussion", "Tell the class that an AI wrote the article. Groups discuss: 'Which mistake was hardest to see? Why?' and 'What does this tell us about texts written by AI?' Two or three students share one idea each."]
+    - [3, "Feedback and error correction", "Write two or three sentences you heard in the discussion on the board; pairs correct or improve them. Look back at today's goal: each pair says which check they are most sure of and why."]
+  problems:
+    - ["Students try to check every sentence online and run out of time.", "They first choose up to six doubtful facts without phones, then check only those."]
+    - ["Students use an AI chat as their second source.", "Write the rules on the board: a reliable website, no AI chat, write down the source. Ask: 'Can you ask an AI to check? (No)'"]
+    - ["The AI text has a fifth mistake that is not on its list.", "Check every fact yourself before class. If a group finds another mistake in class, praise it and check it together."]
+  check: Check every fact yourself, also the ones AI says are correct. AI can add a fifth mistake without telling you.
+- id: noisy-cafe
+  title: The noisy café
+  skill: Listening
+  level: A2
+  minutes: 30
+  aim: Students listen for prices, food words and small changes.
+  aims:
+    main: "To develop learners' ability to listen for specific information (prices, food and drink words and changes of mind) in a café dialogue."
+    sub: ["To give learners speaking practice in ordering food and drink in a short role play.", "To help learners read the order form before they listen, so they know what to listen for."]
+  need: One café dialogue and order form made with the AI prompt (the dialogue for you to read aloud plus one copy per pair for the role play, and one order form per student), and a café menu with prices
+  prompt: |-
+    Write a dialogue of 12 lines between a customer and a waiter in a café for A2 English learners.
+    The customer changes their mind twice. Include four prices and three food or drink words.
+    Then make a short order form with empty spaces that students fill in while they listen, and give the answers.
+  steps:
+    - [4, "Lead-in", "Write today's goal on the board and show a café menu with prices. Ask: 'What do you usually order in a café? How much is it?' Pairs talk for one minute, then two or three students tell the class."]
+    - [4, "Before listening", "Say six prices with pairs like thirteen and thirty; students write them and compare. Drill the stress: thirTEEN, THIRty. Teach 'change your mind' with a mime. CCQ: 'Did I want the same thing at the end? (No)'"]
+    - [4, "Listening for the main idea", "Read the dialogue aloud once, with two different voices. Students only answer: 'How many times does the customer change their mind?' ICQ: 'Do you write the food now? (No)' Pairs compare, then check with the class."]
+    - [8, "Listening for detail", "Give out the order form. Students read it first and say what goes in each space. ICQ: 'The first order or the last order? (The last)' Read the dialogue again. Students fill in the form and compare in pairs. Read a third time with pauses if needed. Check together."]
+    - [7, "Change it and act it out", "Give each pair the dialogue. They change three things, for example a drink, a food and a price. Pairs practise, then act it out for another pair, who listen and write down the three changes. Walk around and note mistakes."]
+    - [3, "Feedback and error correction", "One pair acts out their dialogue for the class, and the class says the changes. Write two or three mistakes on the board, for example 'two sandwich'; pairs correct them. Students show thumbs up, sideways or down for today's goal."]
+  problems:
+    - ["Students mix up prices like thirteen and thirty.", "Practise six prices before listening and drill the stress. In the third reading, pause after each price."]
+    - ["Students write the first order, not the last one.", "Show how to cross out and write the new item. Ask: 'The first order or the last order? (The last)'"]
+    - ["The teacher reads too fast or the two voices sound the same.", "Practise before class. Use two clear voices or turn one way for each speaker, or record it with a colleague."]
+  check: Read the dialogue aloud once before class. If it sounds strange to say, change the line.
+- id: podcast-in-pieces
+  title: Podcast in pieces
+  skill: Listening
+  level: C1
+  minutes: 45
+  aim: Students take notes on a short talk and rebuild the speaker's argument.
+  aims:
+    main: "To develop learners' ability to take notes on a short spoken argument and rebuild its structure: the opinion, two reasons, an example and a point against."
+    sub: ["To give learners fluency practice in answering an argument in a one-minute spoken reply.", "To help learners recognise phrases that introduce a point against, such as 'That said'."]
+  need: One podcast script of about two minutes made with the AI prompt (read it aloud or record it before class), your checked outline of the argument, paper for each group and a timer
+  prompt: |-
+    Write a two-minute podcast script for C1 English learners about whether cities should ban cars from the centre.
+    One speaker, natural spoken style, with a clear opinion, two reasons, one example and one point against it.
+    Then list the main argument, the reasons, the example and the point against, for the teacher.
+  steps:
+    - [5, "Lead-in", "Write today's goal and the podcast title on the board. Pairs guess two arguments for and two against banning cars from the city centre. ICQ: 'How many arguments? (Two for, two against)' Write their guesses in two columns."]
+    - [4, "Note-taking tips", "Show short ways to take notes: symbols (→, ↑, ↓, +, −), short forms (e.g., b/c) and key words only. Say two sentences; students note each in five words or fewer. Elicit phrases that start a point against, such as 'That said'."]
+    - [7, "First listening: main points", "Read or play the script once. Students write key words only. ICQ: 'Full sentences or key words? (Key words)' They listen for the speaker's opinion and for their own guesses. Pairs compare the opinion, then check with the class. Do not check details yet."]
+    - [12, "Rebuild the argument", "In groups of three, students put their notes together and write the argument in five sentences: the opinion, two reasons, the example and the point against. Everyone gives at least one sentence. Ask groups: 'Which sentence is the speaker's view, and which is the other side?'"]
+    - [6, "Second listening: correct", "Read or play the script again. Groups tick what is right, correct what is wrong and add details. They mark any sentence that was their own idea. Show your outline of the argument so groups can compare."]
+    - [8, "One-minute reply", "Students plan a one-minute reply to the speaker for two minutes: agree or disagree, give one reason and answer the point against. In new groups of three, each student speaks for one minute while the others note one strong point. Note language for feedback."]
+    - [3, "Feedback and error correction", "One or two students share the strongest point they heard. Write two or three sentences from the replies on the board; students correct or improve them. Students say which note-taking tip helped them most."]
+  problems:
+    - ["Students write full sentences and miss the next point.", "Practise symbols and short forms before listening. Ask: 'Full sentences or key words? (Key words)'"]
+    - ["Students take the point against as another reason for the speaker's view.", "Teach phrases that start a point against before listening, and ask each group which sentence is the other side."]
+    - ["The AI script gives an invented study or number as its example.", "Check the script before class. Make sure the example is possible and the point against is a real one; rewrite them if needed."]
+  check: Make sure the point against is a real one, and that the example is possible and not an invented study or number.
+- id: fix-the-paragraph
+  title: Fix the paragraph
+  skill: Writing
+  level: B1
+  minutes: 45
+  aim: Students improve a weak paragraph with a topic sentence, linking words and examples.
+  aims:
+    main: "To help students improve a weak paragraph about city life with a clear topic sentence, linking words and one example."
+    sub: ["To read a short text carefully for how it is organised, not only for what it says.", "To give and receive useful feedback on a partner's writing with a checklist."]
+  need: One weak paragraph for each student, a four-point checklist for each pair (used twice), a phone camera and screen to show two paragraphs (optional)
+  prompt: |-
+    Write a weak paragraph of about 90 words by a B1 learner about living in a big city.
+    It should have no topic sentence, no linking words, one idea that does not belong and no example.
+    Keep the grammar mostly correct, so students work on organisation. Then give the teacher a short list of what is missing.
+  steps:
+    - [4, "Lead-in", "Write today's goal on the board. Pairs talk for one minute: Would you like to live in a big city? Why or why not? Write their good and bad points on the board as ideas for examples later. ICQ: How long? (One minute)"]
+    - [10, "Read and find the problems", "Students read the weak paragraph alone and give it a mark out of ten. Pairs compare and say why. Then give the checklist: topic sentence, linking words, one example, nothing extra. Pairs find what is missing and the idea that does not belong. ICQ: Do we look for grammar mistakes? (No)"]
+    - [5, "Topic sentences and linking words", "Show two first sentences: one main idea and one detail. CCQ: Which one tells us about the whole paragraph? Write linking words on the board in groups: adding (also, in addition), contrast (however, but), example (for example), result (so). Pairs fill three short gap sentences, then check as a class."]
+    - [4, "Plan", "Pairs write their topic sentence, choose where to put three linking words and pick one real example. ICQ: Do you write the whole paragraph now? (No, just the topic sentence and notes) Check each topic sentence before they go on."]
+    - [12, "Rewrite", "Each pair rewrites the paragraph in about 100 words. They keep the good sentences and change only what the checklist needs. One writes and one helps, then they change. Walk around, help with topic sentences first and note common mistakes. Fast pairs add a last sentence."]
+    - [6, "Peer feedback", "Show one example comment first. Pairs swap paragraphs with another pair, tick the checklist and write one good point and one idea. ICQ: How many comments? (Two) Each pair then makes one change to their own paragraph."]
+    - [4, "Feedback", "Show two paragraphs. The class chooses the best sentence from each and says why. Correct two or three common mistakes together, without names. Students show thumbs up, middle or down for today's goal. Homework: finish the paragraph."]
+  problems:
+    - ["Students write a detail as the first sentence, not the main idea.", "Show a main-idea sentence and a detail side by side. Pairs show you their topic sentence before they write the rest."]
+    - ["Students join many ideas with commas or 'and' in one long sentence.", "Write one long sentence from the class on the board. Pairs cut it into two or three sentences with a linking word."]
+    - ["Students correct grammar instead of organisation.", "Before they read, say that the grammar is mostly correct. Ask: Do we look for grammar mistakes today? (No, for what is missing)"]
+  check: Check that the paragraph has the problems you asked for. AI often writes too well, so ask again if it does.
+- id: argue-with-the-machine
+  title: Argue with the machine
+  skill: Writing
+  level: C1
+  minutes: 60
+  aim: Students write a counter-argument and answer it in an essay.
+  aims:
+    main: "To help students write a paragraph that presents the other side of an argument fairly, accepts part of it and then answers it."
+    sub: ["To read an AI text critically and check whether each claim is supported.", "To practise explaining a choice and agreeing a plan with a partner."]
+  need: One screen for the class (AI used by the teacher only), three or four safe questions, voting slips, paper or computers for writing
+  prompt: |-
+    You are a polite but strong debater. My C1 English class believes that [the class's opinion].
+    Give the three best arguments against our opinion, each in two sentences. Do not invent studies, numbers or names.
+  steps:
+    - [6, "Lead-in: choose the question", "Write today's goal on the board. Show three or four safe questions. Students vote for one on a secret paper slip. Groups of three talk about it for two minutes, then vote yes or no. Write the majority opinion on the board in one sentence. ICQ: How many votes each? (One)"]
+    - [9, "Read the AI's arguments", "Type the opinion into the prompt and read the answer before you show it. Students rank the three arguments from strongest to weakest and mark any claim with no support. Pairs compare and explain. The class chooses the strongest argument to answer. ICQ: Do you agree with them or rank them? (Rank them)"]
+    - [7, "Useful phrases", "Show the five parts of the paragraph: the other view, what is true in it, what is wrong or missing, support, back to our view. Pairs sort six phrases such as 'It could be argued that', 'Admittedly' and 'However, this overlooks'. CCQ for 'Admittedly': Has the writer changed their opinion? (No)"]
+    - [7, "Plan", "In pairs, students plan a reply to the chosen argument in notes: what to accept, what is wrong or missing, and one reason or example. No invented numbers. ICQ: Full sentences or notes? (Notes) Ask each pair: Which part do you accept? Which part do you reject, and why?"]
+    - [18, "Write", "Each student writes one paragraph of 150 to 200 words alone, with at least two of the phrases. AI tools stay closed. ICQ: How many paragraphs? (One) Walk around, help with the answer to the other side and note good sentences and common mistakes."]
+    - [9, "Peer feedback", "Pairs swap paragraphs. The partner underlines the sentence that answers the other side and writes one question the other side could still ask. ICQ: What do you underline? (The sentence that answers the other side) Writers add one sentence that answers the question."]
+    - [4, "Feedback", "Two students read their answer sentence. The class says if it would change the other side's mind. Correct three common mistakes together, without names. Students rate their paragraph from 1 to 3. Homework: use it in a full opinion essay."]
+  problems:
+    - ["The AI answer is too long or off the topic, or it invents studies or numbers.", "Read the answer before you show it. Ask again or remove the invented parts, and keep three checked arguments ready from before class."]
+    - ["Students only repeat their own opinion and do not really answer the other side.", "The plan has two boxes: What is true in their point? What is wrong or missing? Check each plan before students write."]
+    - ["Students make mistakes with 'although' and 'despite', for example 'Although it is true, but ...'.", "Write the grammar next to each phrase: although + sentence, with no 'but'; despite + noun or -ing. Use their mistakes in the final feedback."]
+  check: Choose questions that are safe to discuss in your class. Look at the AI answer before you show it.
+- id: airport-role-cards
+  title: Role cards at the airport
+  skill: Speaking
+  level: A1
+  minutes: 30
+  aim: Students ask and answer simple questions at an airport.
+  aims:
+    main: "To give students practice in asking and answering simple questions at an airport in a short role-play."
+    sub: ["To listen for numbers, times and the problem when a partner speaks.", "To learn a few airport words: bag, gate, flight, passport."]
+  need: One role card for each student (eight A/B pairs), the five questions and answers on the board, a picture of an airport
+  prompt: |-
+    Make eight pairs of role cards for A1 English learners at an airport. Card A is a traveller, card B works at the airport.
+    Each card has a name, a country, a flight number, a time and one small problem (for example: a heavy bag, a wrong gate).
+    Add five useful questions and answers in very simple English. Two of them must be "Can I help you?" and "What is the problem?"
+  steps:
+    - [3, "Lead-in", "Show a picture of an airport and ask: Where is this? Point and teach bag, gate, flight and passport. Write today's goal on the board: I can ask and answer simple questions at an airport. Whole class."]
+    - [7, "Questions and a model", "Show the five questions and answers. Students listen and repeat, first all together, then one by one. Build long questions from the end: from? you from? Where are you from? CCQ: Who says 'Can I help you?', the traveller or the worker? (The worker) Do one example with a strong student."]
+    - [3, "Get ready", "Give out the cards after the instructions. Card A is the traveller and card B works at the airport. ICQ: Do you show your card to your partner? (No) Students read their card and say their flight number and time quietly. Practise thirteen and thirty."]
+    - [6, "Role-play 1", "Pairs do the talk. B writes down A's flight number and problem. Then they swap cards and talk again. ICQ: What do you write down? (The flight number and the problem) Listen without stopping them and note mistakes and one good sentence."]
+    - [4, "Better language", "Write three mistakes you heard and one good sentence on the board, without names. Pairs correct the mistakes. Practise the correct questions together. Add one answer for the worker: No problem. Go to gate 12, please."]
+    - [5, "Role-play 2", "Students keep the card they have now. Card A students stand and move to the next pair. They do the same talk with a new partner and swap roles. ICQ: Same questions or new questions? (Same questions) Listen for the better questions."]
+    - [2, "Feedback", "Ask three students: What was the problem? How did you help? Short answers are fine. Correct one mistake and point to the goal. Students show thumbs up, middle or down."]
+  problems:
+    - ["Students make questions without 'is' or in the wrong order, for example 'What problem?' or 'Where you are from?'.", "Keep the questions on the board with the verb in colour. Practise them from the end: from? you from? are you from? Where are you from?"]
+    - ["Students mix up numbers like thirteen and thirty, or read a flight number as one big number.", "Say flight numbers one number at a time. Practise thirTEEN and THIRty. The partner writes the number down and checks it on the card."]
+    - ["Students show or read out their card, so there is nothing to find out.", "Ask: Do you show your card? (No) Show how to hold it close. The partner must write down the flight number and the problem."]
+  check: Look at the names and countries on the cards, and change anything that could make a student uncomfortable.
+- id: town-meeting
+  title: Town meeting
+  skill: Speaking
+  level: B2
+  minutes: 60
+  aim: Students give an opinion, disagree politely and reach a decision.
+  aims:
+    main: "To help students give and explain opinions, answer other speakers and reach a decision together in a town meeting role-play."
+    sub: ["To learn and practise phrases for agreeing, disagreeing politely and interrupting.", "To listen for the main points of other speakers so they can answer them."]
+  need: One role card for each student (four for each project), the ten phrases, one agenda for each meeting, two speaking slips and one voting slip for each student
+  prompt: |-
+    Prepare a role-play for 12 B2 English learners. A small town has money for only one project: a park, a library or a new road.
+    Write 12 different role cards of 40 words: who I am, what I want and one reason. Four people support each project.
+    Add ten phrases for agreeing, disagreeing politely and interrupting.
+  steps:
+    - [4, "Lead-in", "Write today's goal on the board. Pairs talk for one minute: Our town has money for one new thing. What should it be? Then present the town and the three projects: a park, a library and a new road. Only one can win."]
+    - [9, "Useful phrases", "Pairs sort the ten phrases into three groups: agree, disagree politely, interrupt. ICQ: How many groups? (Three) Show a line from rude to polite: You're wrong, I don't agree, I see what you mean, but ... CCQ for interrupting: Is the other person still speaking? (Yes) Practise polite intonation."]
+    - [7, "Prepare", "Give out the role cards after the instructions. Students with the same project meet in groups of four. They agree on two or three reasons and guess one argument against them. ICQ: Same project or different projects? (The same) Each student chooses three phrases to use."]
+    - [12, "Meeting 1 (groups of six)", "Hold two meetings of six, each with two people for each project and a chair. Rules: speak at least twice, use three phrases, decide in ten minutes. ICQ: What must you do at the end? (Decide or vote) Listen without stopping them and note good phrases and mistakes."]
+    - [6, "Better language", "Write three good phrases you heard and three sentences to correct or make more polite, without names. Pairs improve them. Practise the new versions. Each student chooses one new phrase for the next meeting."]
+    - [13, "Meeting 2 (whole town)", "The whole class holds the same meeting with a new chair. Same rules, plus the new phrase. ICQ: Same task or a new task? (The same task, with everybody) The chair gives turns to students who have not spoken twice yet."]
+    - [9, "Vote and feedback", "Students vote on secret paper slips and can change their minds. One or two say which argument changed their mind. Give feedback: three good phrases and three to correct. Students tick what they did: I gave my opinion, I disagreed politely, I helped decide."]
+  problems:
+    - ["Students disagree too directly, for example 'You are wrong', which can sound rude.", "Show the line from rude to polite. Ask: Which one is best with someone you don't know well? Make direct sentences more polite before the second meeting."]
+    - ["A few students speak a lot and quiet students speak only once.", "Give each student two paper slips. They put one on the table each time they speak. The chair asks students who still have slips."]
+    - ["Students read their role card aloud instead of arguing.", "After preparing, students turn their card over and keep three key words only. Tell them: You are acting. You don't need to believe it."]
+  check: Change the number of cards to match your class, and check that all three projects have good reasons.
+- id: words-in-my-week
+  title: Words in my week
+  skill: Vocabulary
+  level: A2
+  minutes: 30
+  aim: Students remember ten new words by using them about their own life.
+  aims:
+    main: "To help learners remember and use ten words from the last lesson by writing true sentences about their own week."
+    sub: ["To practise writing short, clear sentences about their own life.", "To practise listening for meaning: using a partner's sentence to guess a missing word."]
+  need: Your word list from the last lesson, the AI gap sentences (one copy per student) and a second set of AI gap sentences for Test 2
+  prompt: |-
+    Here are ten words my A2 English class learned: [your words].
+    Write one short gap sentence for each word about everyday life at school, at home or with friends. Use only A1 and A2 grammar.
+    Mix the order and give the answers at the end.
+  steps:
+    - [4, "Lead-in: memory test", "Write today's goal on the board. Show the ten words for one minute, then hide them. Students write all the words they remember alone, then compare in pairs and check the spelling. ICQ: \"Notebooks open or closed?\" (Closed)"]
+    - [6, "Test 1: gap sentences", "Students fill the ten AI gap sentences alone, without the word list, then check in pairs. On your own list, tick the words that cause problems. Give the answers quickly, with no explanation. ICQ: \"Can you look at the list?\" (No)"]
+    - [5, "Teach the problem words", "Teach only the 3 or 4 words with the most ticks. Show the meaning with a picture, a mime or an example, and ask two CCQs. Write each word with a partner word and mark the stress. The class repeats together, then one by one."]
+    - [4, "Test 2: beep sentences", "Read a second set of AI sentences aloud and say \"beep\" for the gap. Pairs write the word and hold it up on \"three, two, one\". Give a point only for correct spelling. ICQ: \"Do you shout the answer?\" (No, you write it)"]
+    - [7, "Freer practice: my week", "Students choose five words and write true sentences about their week. In pairs, they read a sentence with \"beep\" for the word, and the partner guesses it. Walk around and note mistakes. ICQ: \"True sentences or not true?\" (True)"]
+    - [4, "Feedback and error correction", "A few students read a sentence to the class with \"beep\", and the class guesses. Write three sentences from your notes on the board (no names); pairs correct them. Students show on their fingers how many of the words they can now use."]
+  problems:
+    - ["Learners mix up pairs of words, for example borrow and lend.", "Draw two people and an arrow. Ask: \"Who has the pen at the start?\" Write \"borrow something from someone\" and \"lend someone something\" side by side."]
+    - ["Two words fit one AI gap sentence, so the test does not show the real problems.", "Do the sentences yourself before class. If two words fit a gap, change the sentence."]
+    - ["Learners stress the wrong syllable, or spell words the way they sound.", "Mark the stress with a big dot and drill the word. Pairs check spelling against the word list, and Test 2 gives points only for correct spelling."]
+  language:
+    - ["each of your ten words", "Before class, note the meaning and two CCQs, the part of speech and one partner word, and the stressed syllable. CCQ: a yes/no question about the meaning, for example \"Is it good or bad?\""]
+    - ["borrow something from someone (example)", "take something and give it back later; verb: borrow + thing + from + person (lend = give for a short time); stress: BOR-row /ˈbɒrəʊ/. CCQ: \"I take your pen. Do I give it back later?\" (Yes)"]
+    - ["bored (example)", "how a person feels when something is not interesting (boring = the thing); adjective: feel bored, get bored; one syllable /bɔːd/, not \"bor-id\". CCQ: \"Is this how I feel, or what the film is like?\" (How I feel)"]
+  check: Make sure only one word fits each gap. If two words fit, change the sentence.
+- id: collocation-detectives
+  title: Collocation detectives
+  skill: Vocabulary
+  level: B1
+  minutes: 40
+  aim: Students learn which words go together with make, do, have and take.
+  aims:
+    main: "To help learners choose the right verb (make, do, have or take) with common nouns and use these collocations in a short email."
+    sub: ["To practise reading a short email quickly for the main idea, then carefully for language.", "To practise writing a short, informal reply email."]
+  need: The AI email (one copy per student), the AI table of 12 collocations and 4 wrong ones, and a learner's dictionary
+  prompt: |-
+    Write a 180-word email from a student to a friend about a busy week, for B1 English learners.
+    Use exactly 12 collocations with make, do, have and take (three of each). Do not mark them in the email: no bold, no lists.
+    Then list the 12 collocations in a table for the teacher, and add four wrong ones that learners often say.
+  steps:
+    - [3, "Lead-in", "Write today's goal on the board. Pairs talk for one minute about their last week. Then write \"make or do homework?\" and \"take or have a photo?\" on the board, and the class votes. Do not give the answers yet."]
+    - [6, "Test 1: sort the nouns", "Write the 12 nouns from the AI table in mixed order, and draw a table with four columns: make, do, have, take. Students put each noun in a column alone, then compare in pairs. Note which nouns cause problems. ICQ: \"How many columns?\" (Four)"]
+    - [7, "Read the email", "Students read the email quickly to answer one main-idea question. Then they read again, underline the 12 collocations (look for made, did, had and took too) and correct their table. Pairs check, then complete the board table together. ICQ: \"One word or two?\" (Two: the verb and the noun)"]
+    - [7, "Teach the problem collocations", "Focus on the nouns that caused most problems. Elicit a simple rule: make = something new at the end; do = jobs and tasks. CCQ: \"I bake a cake. At the end, is there something new?\" (Yes). Drill the chunks with the stress on the noun: take a PHOto."]
+    - [6, "Test 2: fix the mistakes", "Show the four wrong collocations. Students correct them alone, then check in pairs. Then pairs cover their tables: one says a noun, and the other says the verb and the noun (homework: do homework). Drill again any collocation that is still wrong."]
+    - [8, "Write a reply", "Students write a reply about their own last week: 60 to 80 words, at least six collocations, six minutes. Then they swap, and the partner underlines the collocations and checks the verbs. Walk around and note mistakes. ICQ: \"How many collocations?\" (At least six)"]
+    - [3, "Feedback and error correction", "Two students read a sentence from their partner's reply. Write three sentences from your notes on the board (no names); pairs correct them. Students count their correct collocations and copy the table into their notebooks."]
+  problems:
+    - ["Learners mix up make and do (*make homework, *do a mistake), often because one verb in the learners' first language covers both.", "Use two board columns and the simple rule. Ask: \"At the end, is there something new?\" Learn fixed chunks like \"make a mistake\" as whole chunks."]
+    - ["One of the AI's wrong collocations is in fact correct (take a shower, have a break).", "Check every collocation in a learner's dictionary before class. Change it, or accept both answers and say why."]
+    - ["The reply takes too long, and there is no time for feedback.", "Give a word limit, a timer and sentence starters. Students can finish the reply at home."]
+  language:
+    - ["make + noun (make a mistake, make a plan)", "often: create something new; make + a + noun, past made; stress on the noun: make a misTAKE. CCQ: \"I bake a cake. At the end, is there something new?\" (Yes)"]
+    - ["do + noun (do homework, do the shopping)", "jobs, work and tasks; do + the / my + noun, past did; homework has no \"a\" and no -s; stress: do my HOMEwork. CCQ: \"I clean the kitchen. Is it a job?\" (Yes)"]
+    - ["have + noun (have breakfast, have a party)", "eating, drinking and events; no \"a\" with meals, past had; stress: have a PARty. CCQ: \"I have breakfast at eight. Am I eating it or cooking it?\" (Eating it)"]
+    - ["take + noun (take a photo, take a bus)", "travel, photos and short rests; take + a / the + noun, past took /tʊk/; stress: take a PHOto. CCQ: \"I take a bus to school. Am I the driver?\" (No)"]
+  check: Look up any collocation you are not sure about in a learner's dictionary.
+- id: human-or-robot
+  title: Human or robot?
+  skill: Grammar
+  level: A1
+  minutes: 30
+  aim: Students use the present simple to talk about daily routines.
+  aims:
+    main: "To help learners use the present simple with he, she and it (verb + s) and questions with does to talk about daily routines."
+    sub: ["To practise reading short sentences for meaning.", "To practise asking and answering simple questions with a partner."]
+  need: "The 12 AI sentences on cards (one set per pair) or on the board, the six does-questions with answers, and two pictures: a teacher and a robot"
+  prompt: |-
+    Write 12 short sentences in the present simple for A1 English learners. Six are about the day of a teacher and six are about the day of a funny robot.
+    Both are called Alex. Start every sentence with "Alex", so the words he, she and it do not give the answer away. Example: "Alex drinks oil for breakfast."
+    Mix the order of the sentences.
+    Then write six yes/no questions with does. Give the answers.
+  steps:
+    - [3, "Lead-in", "Write today's goal on the board. Say three sentences about your day; one is not true. Pairs guess which one, then tell the class. Put up two pictures: Alex the teacher and Alex the robot. ICQ: \"How many sentences are not true?\" (One)"]
+    - [5, "Human or robot?", "Show one sentence and act like a robot as an example. Students read the 12 sentences alone and put them in two groups: human or robot. They check in pairs, then with the class. ICQ: \"How many groups?\" (Two)"]
+    - [2, "Notice the s", "Write \"I drink tea\" next to \"Alex drinks oil\". Students underline the verbs in four sentences and circle what is different. Pairs compare. Do not give the rule yet."]
+    - [6, "Clarify the rule", "Pairs answer: \"When do we add s?\" Confirm: after Alex, he, she and it. CCQ: \"Only today, or every day?\" (Every day). Show the spellings (-es, -ies, has) and the question: Does Alex drink ...? Yes, he does. No, it doesn't. Drill together, then one by one."]
+    - [4, "Does-questions", "Students write short answers to the six AI questions alone, then ask and answer them in pairs. Check with the class. ICQ: \"Do you write only 'yes'?\" (No, a short answer: Yes, it does.)"]
+    - [7, "My robot", "Students invent a robot and write four secret sentences about its day. In pairs, the partner asks does-questions to guess them (Does your robot eat paper?), then they swap. Walk around and note mistakes. ICQ: \"Do you show your partner?\" (No)"]
+    - [3, "Feedback and error correction", "Two or three students tell the class one thing their partner's robot does. Write three sentences from your notes on the board (no names); pairs correct them. Students show thumbs up, middle or down for today's goal."]
+  problems:
+    - ["Learners forget the s (*Alex drink coffee).", "Colour the s on the board. Hold up one finger as a signal: one person, add s. Correct it at the end from your notes."]
+    - ["Learners keep the s in questions (*Does Alex drinks oil?).", "Draw an arrow: the s moves from the verb to does. Ask: \"Is there an s on drink in the question?\" (No). Drill the question."]
+    - ["Learners mix up he, she and it in short answers, often because the learners' first language uses one word for all three.", "Point to the right picture, the teacher or the robot, while students answer. Drill \"Yes, he does\" and \"No, it doesn't\"."]
+  language:
+    - ["Alex / he / she / it + verb + s (Alex gets up at six.)", "a routine that happens every day; add -s, or -es after ch, sh, s, x and o (watches, goes), y to -ies (studies), have to has; the s sounds /s/, /z/ or /ɪz/ (watches has two syllables). CCQ: \"Only today, or every day?\" (Every day)"]
+    - ["Does Alex ...? Yes, he does. / No, it doesn't.", "asks if something is part of a routine; Does + Alex + verb with no s; weak does /dəz/ in the question, strong /dʌz/ in the answer. CCQ: \"Do I want a yes/no answer or a time?\" (Yes/no)"]
+  check: Check that all sentences are in the present simple and that the verbs are easy.
+- id: which-came-first
+  title: Which came first?
+  skill: Grammar
+  level: B1
+  minutes: 45
+  aim: Students use the past simple and the past perfect to show the order of events.
+  aims:
+    main: "To clarify and practise the past perfect, in contrast with the past simple, to show the order of events in a short mystery story."
+    sub: ["To help students follow the order of a story by using linking words and pronouns as clues.", "To give students practice in writing a short story ending together."]
+  need: One short mystery, cut into sentence strips (one set for each group of four), and one full copy to show
+  prompt: |-
+    Write a short mystery of ten sentences for B1 English learners about an empty classroom and a missing cake.
+    Use the past perfect four times and the past simple in the other sentences.
+    Then give the events in the order they really happened, for the teacher.
+  steps:
+    - [4, "Lead-in", "Write the goal on the board. Then write: 'When I arrived, the bus left.' and 'When I arrived, the bus had left.' Pairs decide: in which sentence did I see the bus? Do not explain yet. Draw an empty classroom and an empty cake plate and ask: 'What happened?'"]
+    - [7, "Story order", "Groups of four get the ten sentence strips. Each student holds two or three strips and reads them aloud. Only the holder can move a strip. Groups put the story in order. ICQ: 'Can one person move all the strips?' (No.) Show the full story. Ask: 'Who took the cake? Which words helped you?'"]
+    - [7, "Real order", "Groups write the events on a timeline in the order they really happened. ICQ: 'Is this the order of the story?' (No, the order things happened.) Groups compare the two lists and circle the events that the story tells late. Check with the answer key."]
+    - [9, "Clarify the past perfect", "Pairs underline the four verbs with 'had' and say which event came first. Check with a timeline and CCQs, e.g. 'Which happened first: the teacher came back, or someone ate the cake?' Go back to the bus sentences. Write had + past participle, 'd and hadn't on the board. Drill: 'they'd eaten the cake'."]
+    - [5, "Controlled practice", "Students join three pairs of events with 'when', e.g. 'I got to class. / The lesson started (first).' becomes 'When I got to class, the lesson had started.' They work alone, then check in pairs. For each answer, ask the class: 'Which happened first?'"]
+    - [8, "A new ending", "Pairs write a new ending of four or five sentences with at least two past perfect verbs. ICQ: 'How many past perfect verbs?' (At least two.) Pairs swap endings with another pair, who say which event happened first. Walk around and note mistakes."]
+    - [5, "Feedback and correction", "One or two pairs read their ending aloud. Write three or four sentences from your notes on the board, some right and some wrong, with no names. Pairs correct them. Then point to the goal: two or three students read a sentence from their ending, and the class says which event happened first."]
+  problems:
+    - ["Students use the past perfect for anything long ago, e.g. 'When I was a child, I had lived in a village' (the past simple is right here).", "Draw a timeline with two past events. Ask: 'Is there a second, later past event here?' If not, the past simple is enough."]
+    - ["The AI story uses the past perfect where the past simple is better, so the rule is not clear.", "Before class, ask of each past perfect verb: 'Is the order unclear without it?' Change the story until all four are really needed, and check the AI's answer key."]
+    - ["Students do not hear the short form 'd, so 'they'd eaten' sounds like 'they eaten'.", "Say pairs like 'They ate. / They'd eaten.' Students show one or two fingers. Then drill the sentence from the end."]
+  language:
+    - ["past perfect (had + past participle)", "Shows the earlier of two past events: 'When the teacher came back, someone had eaten the cake.' Form: had / 'd / hadn't + past participle; 'd sounds like /d/, and had is often weak /həd/. CCQ: 'Did the teacher see the cake?' (No.)"]
+    - ["past simple or past perfect after 'when'", "'When I arrived, the bus left' = I saw it go; 'When I arrived, the bus had left' = it went before I came. Form: when + past simple, then past simple or past perfect. CCQ: 'In the second sentence, did I see the bus?' (No.)"]
+    - ["before / after + past simple", "'Before' and 'after' already show the order, so the past simple is enough: 'After she left, I tidied the room.' 'After' is often said /ˈɑːftə/. CCQ: 'Which word tells us the order?' (After.)"]
+  check: Make sure each past perfect verb is really needed. AI sometimes uses it where the past simple is better.
+- id: minimal-pair-bingo
+  title: Minimal pair bingo
+  skill: Pronunciation
+  level: A2
+  minutes: 20
+  aim: Students hear and say two sounds that they often mix up.
+  aims:
+    main: "To help students hear and say the difference between two sounds they often mix up (here the short /ɪ/ and the long /iː/, as in ship and sheep)."
+    sub: ["To give students practice in asking someone to repeat, e.g. 'Sorry, can you say that again?'"]
+  need: One bingo card for each student (six different cards) and the 12 word pairs on the board
+  prompt: |-
+    My students speak [first language] and often mix up two English sounds: [for example, ship and sheep].
+    Give me 12 minimal pairs with these sounds, using words an A2 learner may know.
+    Then make six different bingo cards of nine words each from these pairs.
+  steps:
+    - [2, "Lead-in", "Write the goal on the board. Draw a ship and a sheep. Say 'ship' and 'sheep' several times in any order. Students point to the right picture. ICQ: 'Do you say the word or point?' (Point.)"]
+    - [3, "The two sounds", "Show the two sounds: the long /iː/ with a smile and hands pulled apart, the short /ɪ/ with a relaxed mouth and a short 'chop'. Write the usual spellings (i; ee, ea). CCQ: 'Long sound or short sound?' Drill three pairs with the whole class, then with single students."]
+    - [3, "Fingers", "Say ten words from the pairs, one at a time, twice each. Students show one finger for the short sound and two for the long sound, close to their chest so they cannot copy. Say the difficult pairs again."]
+    - [6, "Bingo", "Play a short demo on the board, then give out the cards. ICQ: 'How many words in a line?' (Three.) Say words in any order until someone has three in a line and reads them back. In the second game, the winner reads the words. Others can ask: 'Sorry, can you say that again?'"]
+    - [3, "Say and point", "Write the 12 pairs on the board. In pairs, one student says a word and the other points to the word they hear. After six words, they change roles. ICQ: 'What does B do?' (Points.) Walk around and note the words that partners cannot understand."]
+    - [3, "Feedback and correction", "Write two or three words that caused problems on the board, with no names. Students say them with the gestures, first all together, then one by one. Then point to the goal: say four new words from the pairs, and students show fingers."]
+  problems:
+    - ["Students say both words the same, with one vowel somewhere between the two.", "Make the difference big: smile and pull your hands apart for the long sound, relax your mouth for the short sound. Students copy the gestures while they speak."]
+    - ["Some AI pairs are only different in some accents, or use words that A2 students do not know.", "Say every pair aloud before class. Replace any pair you cannot hear clearly in your own accent, or that is too difficult."]
+    - ["Students do not know the bingo rules and call 'Bingo!' too early.", "Play one short game on the board first and ask ICQs. The winner reads the line back; if a word is wrong, the game goes on."]
+  language:
+    - ["/iː/ (long), as in sheep, leave, eat", "Tongue high, lips spread like a smile, a long sound; usual spellings ee and ea. It changes the word: a sheep is an animal, a ship is a boat. CCQ: (say /ʃiːp/) 'An animal or a boat?' (An animal.)"]
+    - ["/ɪ/ (short), as in ship, live, it", "Mouth relaxed, a short sound; usual spelling i. It changes the word: live and leave are different words. CCQ: (say /lɪv/) 'Is it about your home or about going out?' (Your home.)"]
+  check: Say each pair aloud before class. Some pairs are only different in some accents.
+- id: same-words-new-meaning
+  title: Same words, new meaning
+  skill: Pronunciation
+  level: B2
+  minutes: 30
+  aim: Students change the meaning of a sentence by moving the stress.
+  aims:
+    main: "To help students hear and use sentence stress to change what a sentence means."
+    sub: ["To give students fluency practice in quick, natural spoken exchanges.", "To help students check their own speech by recording themselves and listening back."]
+  need: One worksheet for each pair, and phones to record (one for each pair is enough)
+  prompt: |-
+    Give me four English sentences for B2 learners whose meaning changes when a different word is stressed, like "I didn't say she took it."
+    For each sentence, show three ways to stress it in CAPITAL letters and explain each meaning in one short line.
+    Then make a worksheet for students: the stressed sentences on the left and the meanings on the right in a mixed order.
+  steps:
+    - [3, "Lead-in", "Write the goal on the board. Say 'I didn't eat your sandwich' three times, each time stressing a different word: YOUR, EAT, DIDN'T. After each one, pairs say what you mean. ICQ: 'Do you repeat it or say the meaning?' (Say the meaning.)"]
+    - [5, "How stress works", "Write the three versions with the stressed word in capitals. Students say the hidden 'but ...' for each, e.g. 'I didn't eat YOUR sandwich, but I ate someone else's.' Show that the stressed word is louder, longer and higher, and the words after it stay quiet. Students hum the pattern, then say it together."]
+    - [9, "Match and say", "Give each pair a worksheet. First say four versions aloud; students point to the meaning. Then pairs match the rest: A reads a sentence aloud, B points to the meaning, then they swap. ICQ: 'Silently or aloud?' (Aloud.) Check by saying each version. Pairs practise all twelve."]
+    - [7, "Stress and respond", "Show an example: A says 'I didn't eat YOUR sandwich.' B answers 'So whose sandwich did you eat?' Pairs do the same with the worksheet sentences, with the meanings covered. If the answer does not fit, A says it again more clearly. After three minutes, students change partners."]
+    - [3, "Feedback and correction", "Write three or four exchanges from your notes on the board, with no names and no stress marked. Pairs decide where the stress must go so that the answer fits, then say them. Drill one or two and point back to the goal."]
+    - [3, "Record and listen", "Each student records one sentence on a phone and listens: is one word clearly stronger? Their partner listens and says the meaning. If the meaning is wrong, the student records it again. Recordings stay on the student's own phone."]
+  problems:
+    - ["Students stress the last word every time, so the meaning does not change.", "Keep the words the same and move only the stress. Hum the pattern and tap it on the desk; students hum first, then say the words."]
+    - ["Students make every word loud, so no word stands out.", "Whisper all the words except the stressed one, then say the sentence normally. Students copy you."]
+    - ["Some AI versions have no clear difference in meaning, and a stressed 'I' always looks the same because it is a capital letter.", "Read every version aloud before class and leave out any sentence with no clear difference. Underline 'I' when it has the stress."]
+  language:
+    - ["contrastive stress", "The stressed word shows a contrast, 'this, not something else': 'I didn't eat YOUR sandwich' means I ate someone else's. The stressed word is louder, longer and higher; the words after it stay low. CCQ: 'Did I eat a sandwich?' (Yes, probably, but not yours.)"]
+    - ["strong forms of small words", "Small words are usually weak, but they become strong when they carry the stress: your /jə/ becomes YOUR /jɔː/, her /ə/ becomes HER /hɜː/. CCQ: 'In Give it to HER, not to him, is her short or long?' (Long.)"]
+  check: Read all versions aloud. If you cannot hear a difference in meaning, leave that sentence out. "I" is always a capital letter, so underline it when it has the stress.

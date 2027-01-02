@@ -1,0 +1,399 @@
+# Short course: "landing" is short-course.html (what the course is); the rest is short-course-start.html:
+# the pop-up, six modules with a quiz each, then a final test.
+# Law checked in the consolidated EU AI Act (27 July 2026) on 27 December 2026. Check again when "checked" is older than six months.
+# Quiz: "answer" is the number of the right option (first = 1). The page mixes the options by itself.
+id: teachers
+file: short-course.html
+start: short-course-start.html
+storage: prepai-course # progress in the visitor's browser
+icon: brain
+title: AI for Language Teachers
+lead: A free course in six modules of about 10 to 15 minutes. Learn what AI does well, what the EU AI Act says and how to use AI safely in class.
+checked: 27 December 2026
+study_time: About one hour # on the certificate
+card:
+  text: "What AI does well, what the EU AI Act says and how to keep student data safe. With a prompt in five parts and six activities for your class."
+landing:
+  lead: "A free online course for language teachers. See what AI can do for your class, what it cannot do, and what the law says. Then take the test and get a certificate."
+  facts: ["Six modules", "10 to 15 minutes each", "Final test", "Certificate"]
+  button: Take the course and the test
+  good:
+    title: What it is good for
+    points:
+      - "**Starting with AI**, or putting in order what you already know."
+      - "**Saving time.** You get prompts to copy and six activities for your class."
+      - "**Knowing the rules.** The EU AI Act and student data, in simple words."
+      - "**Talking with your students** about honest use of AI."
+  bad:
+    title: What it is not good for
+    points:
+      - "**An official certificate.** Ours is for you. It has no legal value."
+      - "**Legal advice.** For a real decision, ask your school or a lawyer."
+      - "**Learning one tool in detail.** The course is about your teaching, not about one program."
+      - "**Replacing your coursebook.** AI comes after the book, for extra practice."
+  facts_title: Three facts worth knowing
+  surprises:
+    - big: "61%"
+      text: "That is how often, on average, seven AI detectors wrongly said \"AI wrote this\" about essays by learners of English."
+      from: "A study of 91 essays, 2023"
+      module: writing
+    - big: "13"
+      text: "This is the age limit that UNESCO's guidance sets for using AI tools in the classroom."
+      from: "UNESCO, 2023"
+      module: safety
+    - big: "2025"
+      text: "Since February 2025, the EU bans AI that reads students' feelings from their faces or voices at school, except for medical or safety reasons."
+      from: "EU AI Act, Article 5"
+      module: rules
+  after_title: What you can do after it
+  # one line for each module, in the same order
+  after:
+    - "Decide when AI helps your lesson and when it does not."
+    - "Tell which uses are fine, which have strict duties and which are banned."
+    - "Check a prompt before you send it, so nobody can recognise a student."
+    - "Get a useful first answer, and make it better with one clear request."
+    - "Use AI on your own screen while students need no phones and no accounts."
+    - "Give writing tasks that show what your students really think."
+  how_title: How it works
+  how:
+    - { title: Read the note, text: "A short message tells you what the course and the certificate are, and what they are not." }
+    - { title: Do six modules, text: "Each one has something to read, something to try and a few questions. Stop when you like: your account remembers where you were." }
+    - { title: Take the final test, text: "Ten situations from school life. With two mistakes or fewer, you pass and can print your certificate." }
+
+# The pop-up that opens before the course starts. "meaning" is also on the certificate check page.
+notice:
+  title: Before you start
+  points:
+    - "**Self-study.** This is a free online course with an online test. You do it alone, and nobody checks who takes the test."
+    - "**EU AI Act.** The course is based on the EU AI Act, as the law was on 27 July 2026. It is general information, not legal advice."
+    - "**No legal value.** The test and the certificate are not official and not accredited. They do not prove that you or your school follow the law."
+    - "**Your data.** Your account keeps the modules you finished and your test result, not your answers. You can delete it at any time."
+  button: I understand, start
+  back: Go back
+  meaning: "The certificate shows that somebody finished a free online course on this website and passed its test. It is self-study: nobody checks who takes the test. The certificate is not official and not accredited, and it has no legal value. It does not prove that a person or a school follows the EU AI Act or any other law."
+
+modules:
+  - id: basics
+    title: What AI does well and badly
+    blocks:
+      - p: "Tools such as ChatGPT, Claude and Gemini write by predicting which words come next. They learned this from a very large amount of text. They do not know your class, and they do not know if a sentence is true."
+      - h: Two good jobs
+      - p: "AI is good at two things for language teachers. It makes something new very fast: a text, ten questions, a role card, a small game. And it gives students something to think about: a list to improve, an opinion to argue with, a mistake to find."
+      - h: Three weak points
+      - list:
+          - "**It invents.** Quotes, book titles, numbers and links can look perfect and be false."
+          - "**It changes.** Ask the same thing twice and you get two different answers."
+          - "**It repeats old habits.** The same names, the same countries, the same kind of family. Look for who is missing."
+      - h: The book stays, and students think first
+      - p: "Do the page in your coursebook first. Use AI for the extra practice after it. In every task, students try alone or in pairs before they see an AI answer."
+      - p: "Early research suggests this order matters. In a small MIT study with 54 people, those who wrote essays with ChatGPT showed the weakest brain connectivity and felt the least that the text was theirs. The study is a preprint, so take it as a warning, not as proof."
+    try:
+      text: "Ask an AI tool about something you know very well, for example your own town, and find a mistake."
+      label: Copy the prompt
+      copy: "Tell me ten facts about [your town]. For each one, say how sure you are and how I can check it."
+    quiz:
+      - q: "AI gives you a perfect quote from a famous writer for your lesson. What do you do first?"
+        options: ["Check it in a reliable source.", "Use it now, because the tool sounds very sure about it.", "Ask the tool if it is real.", "Change two or three words so that the quote is new."]
+        answer: 1
+        why: "AI tools can invent quotes. Asking the same tool again is not a check."
+      - q: "Which task keeps the thinking with the student?"
+        options: ["AI writes an answer and students copy the good parts into their notebooks.", "Students read an AI answer first, then write the same thing in their own words.", "Students write three ideas, then compare them with an AI list.", "AI writes the ideas and students translate them."]
+        answer: 3
+        why: "Student effort first, AI second. The AI list is then something to judge, not something to copy."
+      - q: "What is the best place for AI next to your coursebook?"
+        options: ["It takes the place of the coursebook in most lessons.", "It gives extra practice after the page in the book.", "It explains the grammar so that you do not have to.", "It is only for the students who finish early."]
+        answer: 2
+        why: "The book gives the plan of the course. AI adds something new to it."
+
+  - id: rules
+    title: What the EU AI Act says
+    blocks:
+      - p: "The EU AI Act is the European law about artificial intelligence. It does not say that a tool is good or bad. It looks at what you use it for. The same chatbot can be fine for a warm-up and a problem for an exam."
+      - h: You, your school and the law
+      - p: "The Act calls the company that makes a tool the **provider**. A school, or a teacher who works alone, that uses the tool for work is the **deployer**. Since February 2025, deployers must take steps to help their staff understand AI. This is called AI literacy (Article 4). The law does not ask for a certificate or a fixed level."
+      - h: "Look at the use, not at the tool"
+      - table:
+          head: ["What you want to do", "What the Act says"]
+          rows:
+            - ["Read students' feelings from their faces or voices", "Banned", "In schools this has been banned since February 2025. The only exceptions are medical and safety reasons (Article 5)."]
+            - ["Give marks that count, or feedback that decides a mark", "High risk", "Strict duties for the school and for the maker of the tool (Annex III, 3b)."]
+            - ["Put students in levels with an AI placement test", "High risk", "The same strict duties (Annex III, 3c)."]
+            - ["Watch students during a test to find cheating", "High risk", "The same strict duties (Annex III, 3d)."]
+            - ["Decide who gets a place at a school", "High risk", "The same strict duties (Annex III, 3a)."]
+            - ["Show an AI picture, voice or video that looks like a real person, place or event", "Tell people", "Say clearly that AI made it (Article 50)."]
+            - ["Make texts, games and worksheets, or practice that does not count for a mark", "Not on the high-risk list", "Check the result and protect student data."]
+      - h: High risk does not mean banned
+      - p: "It means that a school needs more than a good idea. A trained person must watch over the tool and be able to say no to it. The school must follow the maker's instructions and tell students that AI helps to decide. For these uses in education, the duties start on 2 December 2027. It is wise to work this way now."
+      - p: "Do not turn an ordinary chatbot into an examiner. If a school uses a general tool for a high-risk job, it can take on the duties of the company that makes such tools (Article 25)."
+      - h: Say when AI made it
+      - p: "The Act does not ask you to label every worksheet. Tell your students anyway. It takes five seconds and shows them what honest use looks like. Apps that make intimate pictures of a real person without consent are banned too, since 2 December 2026. This matters in every school."
+      - h: Outside the EU
+      - p: "The Act can also reach people outside the EU when the result is used in the EU, for example when you teach learners who live there. In other countries, follow your own law and your school's rules. Treating the Act as your standard is a safe habit everywhere."
+    try:
+      text: "Write down every AI tool you used this month and answer five questions for each one. Keep the note. Your school can use it as a record."
+      label: Copy the note
+      copy: "AI use note\nTool:\nWhat I use it for:\nDoes it touch marks, levels, tests or places at school? (yes / no)\nDoes it need student data? (yes / no, which)\nWho checks the result before students see it:"
+    quiz:
+      - q: "Your school wants a tool that reads students' feelings from their faces to see who is bored. What does the Act say?"
+        options: ["It is fine if the students and their parents sign a paper.", "It is banned, except for medical or safety reasons.", "It is allowed if the school deletes the pictures every day.", "It is high risk, so a trained person must watch it."]
+        answer: 2
+        why: "Article 5 bans it in education, and consent does not change that."
+      - q: "An AI tool gives feedback on speaking practice. When does it become high risk?"
+        options: ["When students use it at home.", "When it has a human voice.", "When more than thirty students use it in one week.", "When its results help to decide a mark."]
+        answer: 4
+        why: "Practice that does not count for a mark is not on the list. Results that decide a mark are."
+      - q: "Does Article 4 on AI literacy ask teachers for a certificate?"
+        options: ["No. Schools must help staff learn, but no certificate is needed.", "Yes. Every teacher who uses AI at work needs a new certificate each year.", "Yes, but only teachers who work in universities need one.", "No. The Act says nothing about training."]
+        answer: 1
+        why: "The European Commission says it directly: there is no need for a certificate. A school can keep its own record of training."
+
+  - id: safety
+    title: Keep students and their data safe
+    blocks:
+      - p: "What you type into an AI tool usually goes to a company. So the first rule is simple: if a sentence can lead someone to a real student, it does not go in."
+      - h: Leave this out of every prompt
+      - list:
+          - "Names, email addresses, phone numbers, student numbers"
+          - "Photos, voices and videos of students"
+          - "Marks, reports, health or family information"
+          - "Student work with a name on it"
+      - p: "In the EU this is protected by the GDPR, in Türkiye by KVKK. The Turkish data authority gives the same advice in its guide on generative AI: leave out names, addresses and ID details, be extra careful with health information, and describe things in a general way."
+      - h: Five questions before you choose a tool
+      - list:
+          - "Is what I type used to train the AI?"
+          - "Where is it kept, and when is it deleted?"
+          - "From what age can people use it?"
+          - "Can my class use the result without accounts?"
+          - "Is there a person I can write to when something goes wrong?"
+      - p: "Good companies answer these on their website. One example: [hidden] writes that conversations with its AI coach are deleted after each session and that the AI works next to human coaches, not in their place. (The author of this course works with this company.)"
+      - p: "Do the same check when a tool asks to connect to your mail or your files. Read what it wants before you click Allow. Never connect a mailbox full of student messages."
+      - h: Children and adults
+      - list:
+          - "**Children.** You drive, the class steers. AI runs only on your screen, for five to ten minutes, with no accounts. UNESCO's guidance sets an age limit of 13 for AI tools in the classroom."
+          - "**Teenagers and adults.** Open use, not hidden use. Agree when AI is allowed, and ask students to say when they used it and what for."
+      - p: "Respect books too. Do not paste pages from a coursebook into an AI tool. They belong to the publisher."
+    try:
+      text: "Take a prompt you used before and remove every detail about a real person. This one asks for help and gives nobody away."
+      label: Copy the prompt
+      copy: "I teach 18 adults at B1. Some of them are shy about speaking in front of the group. Suggest five pair tasks that give them time to prepare first. Do not ask me for names or personal details."
+    quiz:
+      - q: "Which sentence is safe to type into an AI tool?"
+        options: ["Elif K. from class 9B got 42 in the exam. What should I do with her?", "This is Can's essay. Please correct it.", "One of my students has a health problem. Her name is Derya. What can I say?", "My B1 learners mix up the past tenses. Suggest three tasks."]
+        answer: 4
+        why: "It describes a problem and nobody can be found from it."
+      - q: "You want to use an AI game with a class of eight-year-olds. What is the safe way?"
+        options: ["Each child opens an account with a parent's email address.", "The game runs on your screen and children call out.", "Children play it at home first, and you talk about it in class.", "Children type their names so that the game can greet them."]
+        answer: 2
+        why: "One screen, one adult, no accounts and no names."
+      - q: "A new AI tool asks to read your whole school mailbox. What do you do?"
+        options: ["Allow it for one week, then delete the tool from your computer.", "Allow it, because it saves time and many colleagues use it.", "Say no, and ask your school for a safe way.", "Allow it, but only for messages from students, not from parents."]
+        answer: 3
+        why: "Your mailbox is full of student data. Once it is shared, you cannot take it back."
+
+  - id: prompts
+    title: Write a prompt in five parts
+    blocks:
+      - p: "Many weak answers come from a prompt that is too short. Give the tool five things, and the first answer is much easier to work with."
+      - table:
+          head: ["Part", "Example"]
+          rows:
+            - ["Role", "", "You are an English teacher."]
+            - ["Level and age", "", "My class is A2, adults."]
+            - ["Task", "", "Write 10 short answers a person might give about weekends."]
+            - ["Format", "", "A numbered list first, then one possible question for each answer."]
+            - ["Limits", "", "2 to 6 words for each answer. Everyday words only."]
+      - h: One more message
+      - p: "The first answer is a draft. Say exactly what to change: \"Keep the story, but use only A2 words and sentences of at most ten words.\" This works better than \"Make it easier\"."
+      - h: Check before class
+      - list:
+          - "**Is it true?** Check facts, dates, names and links in another place."
+          - "**Is it the right level?** Look for the three hardest words."
+          - "**Is there only one right answer?** Do the exercise yourself, without the key."
+          - "**Is it fair to everybody in my class?** Look at names, jobs, families and countries."
+      - p: "AI can help you look for weak points. It cannot take the responsibility. That stays with you."
+    try:
+      text: "Fill in the five parts for your next lesson. Then send one more message with one exact change."
+      label: Copy the prompt
+      copy: "You are an English teacher. My class is [level], [age]. Write [what you need] about [topic]. Format: [list, table, dialogue or game]. Limits: [how many items], [how long], no real people, no text from a book. Give the answers at the end."
+    quiz:
+      - q: "Which part is missing? \"You are an English teacher. My class is B1, teenagers. Write a dialogue in a shop as a table with two columns.\""
+        options: ["The role", "The limits", "The level", "The format"]
+        answer: 2
+        why: "Nothing says how long the dialogue is or what to leave out."
+      - q: "The text is good but too difficult. What is the best next message?"
+        options: ["Make it easier, please.", "Try again and give me a better text this time.", "This is too hard. Write a completely new text about another topic.", "Same story, A2 words, at most ten words in a sentence."]
+        answer: 4
+        why: "An exact change gives you the same text at the right level."
+      - q: "The AI says that its exercise has no mistakes. Can you use it now?"
+        options: ["Not yet. Do the exercise yourself first.", "Yes. It has checked itself.", "Yes, if it is only for homework and not for a test.", "Only if a second AI tool also says that it is correct."]
+        answer: 1
+        why: "If you can answer every question in only one way, it is ready."
+
+  - id: activities
+    title: Six activities for your class
+    blocks:
+      - p: "All six follow the same path: type one prompt, check the result, show it on your screen. Students work without phones and without accounts. For the next class, change one line and use it again."
+      - p: "The last two need an AI tool that can build a small web page, such as Claude, ChatGPT or Gemini."
+      - activities:
+          - title: What was the question?
+            meta: "A2, adults and teenagers · 15 minutes · questions"
+            prompt: "You are an English teacher. Write 10 short answers that a person might give about [weekends]. Level: A2, adults. Each answer has 2 to 6 words. First give the 10 answers as a numbered list. After the list, give one possible question for each answer. Use everyday words only."
+            class: "Show only the answers. Pairs write a question for each one. Compare: more than one question can be right, so the class decides. Then students ask each other the best five questions."
+          - title: Which flat?
+            meta: "B1, adults · 20 minutes · speaking"
+            prompt: "You are an English teacher. Write three adverts for flats to rent in an invented town, for B1 adults. Each advert has about 50 words, two good points and two problems. Do not make one flat clearly the best. Then write four role cards for people who will share the flat. Each card has one need, in at most 15 words. No real place names."
+            class: "Groups of four take one role card each. They have eight minutes to agree on one flat. Each group says what they chose and what they gave up."
+          - title: Something is missing
+            meta: "A2 to B1, adults · 20 minutes · reading and writing"
+            prompt: "You are an English teacher. Write three short emails from one colleague to another, for A2 to B1 adults. Each email has 40 to 50 words. In each email, leave out two important pieces of information, such as the time or the place. Do not say in the email that something is missing. After the three emails, list what is missing, for the teacher only. Use invented first names."
+            class: "Pairs find what is missing. They write a short, polite reply that asks for it. Another pair reads the reply and answers it. Students may find more than your list says, so accept every good question."
+          - title: Our list, the AI's list
+            meta: "B1, teenagers · 20 minutes · speaking and thinking"
+            prompt: "You are an English teacher. Give five tips for [learning new words], for B1 teenagers. One sentence for each tip, at most 15 words. Put them in order of importance, but do not explain the order. No introduction and no summary."
+            class: "Students first write three tips alone. Then show the AI's list. Groups delete one tip, add one of their own and change the order. They explain why. On the final list they mark which ideas came from AI."
+          - title: Build a monster
+            meta: "A1, ages 6 to 9 · 10 minutes · your screen only"
+            prompt: "Build a one-page game for my classroom screen, for A1 children aged 6 to 9. Show a friendly monster made of simple shapes. Big buttons change its colour and the number of eyes, arms and legs, from 1 to 5. A \"New monster\" button makes a random one. Under the monster, show the sentence frame \"It has got ___ ___.\" and do not fill it in. No sound, no login, no pictures from the internet."
+            class: "Children say the sentence and you click. Then you make a new monster and the class describes it. At the end, each child draws a monster and tells a friend about it."
+          - title: Pick a card
+            meta: "B1 and higher, adults · 15 minutes · speaking"
+            prompt: "Build a one-page speaking tool for B1+ adults. It has 12 topic cards about work and daily life. A button shows one card at random and does not repeat a card until all 12 are used. Each card has a topic question. A 60-second timer starts with a button. When the time ends, show two follow-up questions for the listener to ask. Large text for a classroom screen. No login."
+            class: "One student speaks for a minute and the partner listens. The listener asks the two questions, then one of their own. Change roles with a new card."
+      - h: Did it work?
+      - p: "Try one activity in one lesson and answer four questions the same day. Did students speak or write more than usual? Did they think before they saw the AI answer? What did I have to correct? Would I use it again? Keep only what passes."
+    try:
+      text: "Choose one activity, change the topic to the one you teach this week and check the result with the four questions from module 4."
+      label: Copy the note
+      copy: "Activity:\nClass and level:\nDid students speak or write more than usual?\nDid they think before they saw the AI answer?\nWhat did I have to correct?\nWould I use it again?"
+    quiz:
+      - q: "In \"Our list, the AI's list\", why do students write their own tips first?"
+        options: ["So that they think before they see the AI's ideas.", "So that the AI can read their tips and make its own list better.", "So that they practise writing by hand at least once in the lesson.", "So that they are busy for some time."]
+        answer: 1
+        why: "Now they have something to compare, and the AI's list is not simply the answer."
+      - q: "You click three eyes, but the monster still has two. What do you do?"
+        options: ["Use it anyway. Children of this age will not see it.", "Ask the children to count only the arms and the legs.", "Send one exact message, then test it again before class.", "Stop using AI games and go back to paper for this unit."]
+        answer: 3
+        why: "Always play a game yourself before class. One exact message is often enough to repair it."
+      - q: "What do your students need for these six activities?"
+        options: ["An account with an AI tool, opened by the school", "A phone or a tablet for each student in the class", "A school email address and a strong password", "Only your screen or a paper copy"]
+        answer: 4
+        why: "You use the tool. Students use the language."
+
+  - id: writing
+    title: Student writing with the DELTA Draft
+    blocks:
+      - p: "Some students follow AI like a driver who follows the GPS into a lake. The text is fluent, but nobody was thinking. The answer is not a better detector. It is a task in which the thinking has to be visible."
+      - h: The five things students hand in
+      - table:
+          head: ["Step", "What the student gives you"]
+          rows:
+            - ["Draft 1", "", "Their own first try, without AI."]
+            - ["AI log", "", "What they asked and what the AI answered."]
+            - ["Draft 2", "", "The new text, with notes: what they kept, what they changed and why."]
+            - ["Reflection", "", "Two or three sentences: \"AI suggested this. I kept, changed or rejected it, because…\""]
+            - ["Final text", "", "The version they can explain and stand behind."]
+      - p: "The name comes from the Cambridge DELTA, where teachers write down what they planned, what they did, what changed and why. For a short homework, Draft 1 and two sentences of reflection are enough. At A2, students can write the reflection in very simple English or in their own language."
+      - h: What you do
+      - list:
+          - "**Before.** Say what AI may do in this task and what it may not. Show one good example."
+          - "**During.** Ask students to explain their choices. Not \"write my essay\" but \"challenge this argument\"."
+          - "**After.** Look at the way to the text, not only at the text. You give the mark, not the AI."
+      - h: When you are not sure
+      - p: "Programs that say they can find AI writing make mistakes. In a 2023 study, seven of them read 91 essays by learners of English and wrongly called 61% of them AI, on average. So a result from a detector is not proof. Start with a talk, and use your school's normal rules only after it."
+      - list:
+          - "\"Walk me through your Draft 1. What is yours?\""
+          - "\"What did you keep from the AI, and why?\""
+          - "\"Which argument here is yours?\""
+      - p: "Logs and drafts are student data. Keep them on your school's platform and do not paste them into an AI tool."
+    try:
+      text: "Take your next writing task and let AI rewrite the instructions. Then read them as a student."
+      label: Copy the prompt
+      copy: "Here is a writing task: \"[your task]\" Rewrite the instructions for my [level] students so that they: write their first draft without AI, then ask AI to challenge one idea, then note what they kept, changed or rejected and why. Use simple English, at most 80 words, as numbered steps."
+    quiz:
+      - q: "A detector says that an essay is 90% AI. What is a fair first step?"
+        options: ["Give a zero for the essay.", "Ask the student to walk you through Draft 1.", "Run three more detectors and take the average result.", "Write to the parents before you talk to the student."]
+        answer: 2
+        why: "Detectors make mistakes, also with learners of English. A talk shows who owns the ideas."
+      - q: "Which instruction makes the thinking visible?"
+        options: ["Do not use AI for this homework. Texts written with AI will get a zero.", "Use AI carefully and remember that you are responsible for your text.", "Write your opening first. Then ask AI to challenge one claim.", "Write an essay, check it with AI and hand in the best version you have."]
+        answer: 3
+        why: "The student knows what to do first, how AI may help and what to show you."
+      - q: "What do you do with the students' AI logs?"
+        options: ["Keep them on the school's platform.", "Post the best ones online so that other teachers can learn.", "Paste them into a chatbot and let it suggest the marks.", "Send them to a friend."]
+        answer: 1
+        why: "Logs are student data. And marks that count are your job, not the chatbot's."
+
+final:
+  title: Final test
+  intro: "Ten situations from real school life. You pass with two mistakes or fewer. If it does not work the first time, read the modules again and try again when you like."
+  questions:
+    - q: "A colleague puts 40 exam essays into a chatbot and copies the marks into the school system. What is the problem?"
+      options: ["There is no problem if the colleague reads the marks again later.", "It is a high-risk use, and student work went to a company.", "A chatbot is too slow for 40 essays.", "The colleague should use a paid tool, because paid tools are safe."]
+      answer: 2
+      why: "Two problems in one: the high-risk list of the EU AI Act, and student data."
+    - q: "You made a realistic AI video of a famous singer who speaks to your class. What do you say?"
+      options: ["Nothing before the end, because it would spoil the fun for the class.", "That it is an old recording.", "That it is only for this lesson and nobody may share it.", "That AI made it, and you say so before you play it."]
+      answer: 4
+      why: "Article 50: a picture, voice or video that looks like a real person must be shown as AI-made."
+    - q: "Your director says: \"We are safe with the EU AI Act, because every teacher has a certificate.\" What is true?"
+      options: ["Not true. The Act asks a school to support its staff, not for papers.", "True. The Act asks for nothing else.", "True, but only if the certificates come from a university in the EU.", "Not true. The Act is only for companies that make AI tools."]
+      answer: 1
+      why: "Training is part of it. The school also has to look at what it uses AI for."
+    - q: "You need help with a student who is often angry in class. What can you type?"
+      options: ["The student's name and class, so that the advice really fits.", "A photo from the last lesson that shows what happened.", "A general description, without a name or a class.", "The school doctor's report."]
+      answer: 3
+      why: "A general description gives you the same help and protects the student."
+    - q: "A language school wants AI to test new students and choose their level. What do you tell them?"
+      options: ["It is banned in the EU.", "It is high risk: a trained person must be able to overrule it.", "It is only a small test, so there are no rules for the school to follow.", "It is fine, because the students can take the test again next year."]
+      answer: 2
+      why: "Placement is on the high-risk list. The duties start in December 2027, and good schools can start now."
+    - q: "AI wrote a text about a festival for your A2 class. What do you check first?"
+      options: ["Are the facts true, and are the words A2?", "Is it longer than the book's text?", "Does it use the word \"festival\" at least five times?", "Does it sound like something a native speaker would write?"]
+      answer: 1
+      why: "Is it true, and is it the right level? Then look at the answers and at who is missing."
+    - q: "Ten-year-olds ask to use a chatbot on their own phones in class. What is the best answer?"
+      options: ["Yes, if they sit together and one of them is over 13.", "Yes, but only for homework.", "Yes, if they use an account that belongs to their parents.", "No, but tell me what to ask and I will type it here."]
+      answer: 4
+      why: "You drive, the class steers. The children still decide, and no child needs an account."
+    - q: "A student writes: \"I used ChatGPT to find arguments against my idea, and I rejected two of them.\" What do you do?"
+      options: ["Take some marks away, because the student used AI.", "Ask for a new essay by hand.", "Say thank you and ask why those two were weak.", "Send the essay to a detector to see if the student is honest."]
+      answer: 3
+      why: "This is honest use. A calm answer makes it normal to tell you."
+    - q: "Your prompt is: \"Make a grammar exercise.\" The answer does not fit your class. What do you add?"
+      options: ["The words \"please\" and \"very good\", because polite prompts work better.", "Role, level and age, task, format and limits.", "The names of your students and their last exam results.", "A second question about vocabulary, so that you get more."]
+      answer: 2
+      why: "With five parts, the first answer is much closer to your class."
+    - q: "A company offers your school a camera that shows who is happy or bored in the lesson. The company says it is legal with consent. What do you say?"
+      options: ["No. It is banned in EU schools, with or without consent.", "Yes, if every student and every parent signs a paper first.", "Yes, if the pictures are deleted every day.", "No, because a camera like this is too expensive for a language school."]
+      answer: 1
+      why: "Article 5 has only two exceptions: medical and safety reasons."
+
+about:
+  title: About this course
+  note: EU AI Act and sources
+  checked_text: The law was last checked on
+  intro: "This course is general information, not legal advice. It is not accredited, and it does not prove that a school follows the EU AI Act. For a real decision, ask your school or a lawyer."
+  act:
+    title: How it matches the EU AI Act
+    intro: "The European Commission names four steps that a school should think about when it plans AI training for its staff. Here is where you find them."
+    head: ["The Commission's step", "In this course"]
+    rows:
+      - ["Understand AI in general", "", "Module 1: how it works, good jobs and weak points"]
+      - ["Know your role", "", "Module 2: provider or deployer"]
+      - ["Know the risks of what you use", "", "Modules 2 and 3: the uses table, student data, choosing a tool"]
+      - ["Fit the training to people and context", "", "Modules 4, 5 and 6: prompts, activities and student writing for language teachers"]
+  unesco: "The modules also touch the five areas of UNESCO's AI framework for teachers: people first (modules 1 and 6), ethics (2 and 3), basics and use (1 and 4), teaching with AI (5 and 6) and your own learning (the notes in modules 2 and 5)."
+  origin: "The ideas come from the author's workshops and conference talks for language teachers in 2026: students think first, the book stays, one prompt in five parts, and the DELTA Draft. The six activities are new. Each prompt was tested once with an AI tool. They have not been tried in a class yet."
+  sources:
+    - { title: "EU AI Act, Article 4: AI literacy", by: European Commission, href: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4" }
+    - { title: "AI literacy: questions and answers", by: European Commission, href: "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers" }
+    - { title: "EU AI Act, Article 5: banned practices", by: European Commission, href: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5" }
+    - { title: "High-risk uses in education, with examples", by: European Commission, href: "https://ai-act-service-desk.ec.europa.eu/en/education-and-vocational-training" }
+    - { title: "EU AI Act, Articles 25, 26 and 50", by: European Commission, href: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26" }
+    - { title: "EU AI Act, Article 113: when each part starts", by: European Commission, href: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113" }
+    - { title: "Guidelines on the ethical use of AI and data in teaching and learning, 2026", by: European Commission, href: "https://education.ec.europa.eu/focus-topics/digital-education/actions/plan/ethical-guidelines-for-educators-on-using-artificial-intelligence" }
+    - { title: "Guide on generative AI and personal data, 2025 (in Turkish)", by: KVKK, href: "https://www.kvkk.gov.tr/Icerik/8547/uretken-yapay-zeka-ve-kisisel-verilerin-korunmasi-rehberi-15-soruda" }
+    - { title: "AI competency framework for teachers, 2024", by: UNESCO, href: "https://www.unesco.org/en/articles/ai-competency-framework-teachers" }
+    - { title: "Rules for generative AI in schools, 2023", by: UNESCO, href: "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools" }
+    - { title: "Your Brain on ChatGPT, 2025 (preprint)", by: MIT Media Lab, href: "https://www.media.mit.edu/publications/your-brain-on-chatgpt/" }
+    - { title: "GPT detectors are biased against non-native English writers, 2023", by: Liang and others, href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/" }
