@@ -1,0 +1,179 @@
+{#- The course itself: modules, quizzes, final test, certificate. Needs `c` (course.yml, ethics.yml or quizzes.yml). -#}
+{% from "partials/icons.njk" import icon %}
+{#- **bold** and [text](https://…) in the course file become HTML; everything else stays plain text. -#}
+{%- macro table(t) %}
+<div class="cr-table" role="table">
+  <div class="cr-tr cr-th" role="row">{% for h in t.head %}<span role="columnheader">{{ h }}</span>{% endfor %}</div>
+  {%- for r in t.rows %}
+  <div class="cr-tr" role="row"><b role="cell">{{ r[0] }}</b><span role="cell">{% if r[1] %}<i class="cr-tag" data-tag="{{ r[1] }}">{{ r[1] }}</i>{% endif %}{{ r[2] }}</span></div>
+  {%- endfor %}
+</div>
+{% endmacro -%}
+{%- macro question(q, n) %}
+<fieldset class="cr-q" data-q>
+  <legend>{% if n %}<span class="cr-qn">{{ n }}</span>{% endif %}{{ q.q }}</legend>
+  <div class="cr-opts">
+    {%- for o in q.options %}
+    <button type="button" class="cr-opt"{% if loop.index == q.answer %} data-ok{% endif %}>{{ o }}</button>
+    {%- endfor %}
+  </div>
+  <p class="cr-why" data-why="{{ q.why }}" role="status"></p>
+</fieldset>
+{% endmacro -%}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon(c.icon) }}</div>
+    <p class="eyebrow">Resources · Courses</p>
+    <h1 class="co-h1">{{ c.title }}</h1>
+    <p class="lead">{{ c.lead }}</p>
+  </div>
+</section>
+
+{%- set gate = site.account.open and site.account.firebase %}
+{%- if gate %}
+<section class="section cr-gate" data-ac-gate aria-labelledby="ac-door-title">
+  <div class="wrap">
+    {%- set gateTitle = "Sign in to open the course" %}{% set gateText = "The course is free. With your account you can stop on one device and continue on another, and you can always find your certificate again." %}
+    {% include "partials/sign-in-first.njk" %}
+  </div>
+</section>
+{%- endif %}
+<section class="section cr-section"{% if gate %} data-ac-locked{% endif %}>
+  <div class="wrap course" data-course="{{ c.storage }}">
+    <nav class="cr-nav" aria-label="Course modules">
+      <details class="cr-menu" open>
+        <summary><span data-cr-now>Modules</span>{{ icon("chev", "ico lp-chev") }}</summary>
+        <ol>
+          {%- for m in c.modules %}
+          <li><a href="#{{ m.id }}" data-cr-link="{{ m.id }}"><span class="cr-n" aria-hidden="true">{{ loop.index }}</span><span>{{ m.title }}<small data-cr-state></small></span></a></li>
+          {%- endfor %}
+          <li><a href="#final-test" data-cr-link="final-test"><span class="cr-n" aria-hidden="true">{{ icon("clipboard") }}</span><span>{{ c.final.title }}<small data-cr-state></small></span></a></li>
+          <li><a href="#about-course" data-cr-link="about-course"><span class="cr-n" aria-hidden="true">{{ icon("book") }}</span><span>{{ c.about.title }}<small>{{ c.about.note }}</small></span></a></li>
+        </ol>
+      </details>
+      <span class="cr-bar" aria-hidden="true"><i data-cr-bar></i></span>
+    </nav>
+
+    <div class="cr-body">
+      {%- if not gate %}
+      <noscript><p>The quizzes and the final test need JavaScript. You can read all the modules without it.</p></noscript>
+      {%- endif %}
+      {%- for m in c.modules %}
+      {%- set nr = loop.index %}
+      <article class="cr-part" id="{{ m.id }}" data-cr-part data-title="Module {{ nr }} of {{ c.modules.length }}" tabindex="-1">
+        <p class="cr-kicker">Module {{ nr }} of {{ c.modules.length }}</p>
+        <h2>{{ m.title }}</h2>
+        {%- for b in m.blocks %}
+        {%- if b.p %}
+        <p>{{ b.p | inlineText | safe }}</p>
+        {%- elif b.h %}
+        <h3>{{ b.h }}</h3>
+        {%- elif b.list %}
+        <ul class="cr-list">{% for i in b.list %}<li>{{ i | inlineText | safe }}</li>{% endfor %}</ul>
+        {%- elif b.table %}
+        {{ table(b.table) }}
+        {%- elif b.activities %}
+        <div class="cr-acts">
+          {%- for a in b.activities %}
+          <details class="cr-act">
+            <summary><span><b>{{ a.title }}</b><small>{{ a.meta }}</small></span>{{ icon("chev", "ico lp-chev") }}</summary>
+            <p class="lp-prompt">{{ a.prompt }}</p>
+            <div class="lp-actions"><button type="button" class="btn btn-ink btn-sm" data-copy="{{ a.prompt }}">{{ icon("copy", "ico ico-sm") }} Copy the prompt</button></div>
+            <p><strong>In class.</strong> {{ a.class }}</p>
+          </details>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+        {%- endfor %}
+        <h3>Try it</h3>
+        <p>{{ m.try.text }}</p>
+        <p class="lp-prompt">{{ m.try.copy }}</p>
+        <div class="lp-actions"><button type="button" class="btn btn-ink btn-sm" data-copy="{{ m.try.copy }}">{{ icon("copy", "ico ico-sm") }} {{ m.try.label }}</button></div>
+        <div class="cr-quiz" data-quiz="{{ m.id }}">
+          <h3>Check yourself</h3>
+          {%- for q in m.quiz %}{{ question(q, loop.index) }}{% endfor %}
+        </div>
+        <p class="cr-next">
+          {%- if loop.last %}<a class="btn btn-cyan" href="#final-test">Go to the final test {{ icon("arrow", "ico ico-sm") }}</a>
+          {%- else %}<a class="btn btn-cyan" href="#{{ c.modules[nr].id }}">Next: {{ c.modules[nr].title }} {{ icon("arrow", "ico ico-sm") }}</a>{% endif %}
+        </p>
+      </article>
+      {%- endfor %}
+
+      <article class="cr-part" id="final-test" data-cr-part data-title="{{ c.final.title }}" tabindex="-1">
+        <h2>{{ c.final.title }}</h2>
+        <p>{{ c.final.intro }}</p>
+        <div data-final data-max-wrong="2">
+          <p class="cr-left" data-final-locked hidden></p>
+          <p class="cr-status" data-final-status role="status" hidden></p>
+          <div class="cr-quiz" data-final-questions>
+            {%- for q in c.final.questions %}{{ question(q) }}{% endfor %}
+          </div>
+          <p class="cr-next" data-final-actions hidden><button type="button" class="btn btn-cyan" data-final-next>Next question</button></p>
+          <div data-final-result hidden>
+            <h3 data-final-title tabindex="-1"></h3>
+            <p data-final-text></p>
+            <form class="cr-name" data-cert-form hidden>
+              <label for="cr-name">Your name for the certificate</label>
+              <div><input id="cr-name" type="text" autocomplete="name" maxlength="60" required><button class="btn btn-ink" type="submit">Make my certificate</button></div>
+              <small data-cert-note>The name you type here is not saved. It is only on your certificate and in its QR code.</small>
+            </form>
+            <button type="button" class="btn btn-outline" data-final-again>Take the test again</button>
+          </div>
+        </div>
+        <div class="cr-cert-box"><div class="cr-cert" data-cert data-course-id="{{ c.id }}" data-check-url="{{ site.url }}/certificate.html" data-qr-src="assets/js/vendor/qrcode.js?v={{ buildId }}" hidden>
+          <img class="cr-cert-lines" src="assets/img/certificate-lines.svg?v=1" alt="" width="1123" height="230" loading="lazy">
+          <p class="cr-cert-brand"><img src="assets/img/logo.webp?v=3" alt="" width="46" height="46" loading="lazy">ELT<b>Future</b></p>
+          <div class="cr-cert-head">
+            <p class="cr-cert-title">Certificate of completion</p>
+            <p class="cr-cert-name" data-cert-name></p>
+            <p class="cr-cert-for">has finished the online course</p>
+            <p class="cr-cert-course">{{ c.title }}</p>
+          </div>
+          <ol>{% for m in c.modules %}<li><b aria-hidden="true">{{ loop.index }}</b><span>{{ m.title }}</span></li>{% endfor %}</ol>
+          <div class="cr-cert-foot">
+            <a class="cr-cert-qr" data-cert-qr target="_blank" rel="noopener" aria-label="Check this certificate"></a>
+            <p class="cr-cert-check"><b>Certificate <span data-cert-no></span></b><span class="cr-cert-scan">Scan the code to check it <br>on eltfuture.com</span></p>
+            <dl>
+              <div><dt>Date</dt><dd data-cert-date></dd></div>
+              <div><dt>Final test</dt><dd data-cert-score></dd></div>
+              <div><dt>Study time</dt><dd>{{ c.study_time }}</dd></div>
+              <div><dt>Course author, with AI</dt><dd>{{ site.sharing.author }}</dd></div>
+            </dl>
+          </div>
+          <small>Online self-study. Not official, not accredited and no legal value. Not proof that a person or a school follows the EU AI Act or any other law.</small>
+        </div></div>
+        <p class="cr-next cr-cert-save" data-cert-print hidden><button type="button" class="btn btn-cyan" data-print>Print or save as PDF</button><button type="button" class="btn btn-outline" data-cert-picture hidden>Save as picture</button></p>
+      </article>
+
+      <article class="cr-part" id="about-course" data-cr-part data-title="{{ c.about.title }}" tabindex="-1">
+        <h2>{{ c.about.title }}</h2>
+        <p>{{ c.about.intro }}</p>
+        <h3>{{ c.about.act.title }}</h3>
+        <p>{{ c.about.act.intro }}</p>
+        {{ table(c.about.act) }}
+        <p>{{ c.about.unesco }}</p>
+        <h3>Where the ideas come from</h3>
+        <p>{{ c.about.origin }}</p>
+        <h3>Sources</h3>
+        <p>{{ c.about.checked_text }} {{ c.checked }}.</p>
+        <ul class="cr-sources">
+          {%- for s in c.about.sources %}
+          <li><a href="{{ s.href }}" target="_blank" rel="noopener">{{ s.title }}</a><small>{{ s.by }}</small></li>
+          {%- endfor %}
+        </ul>
+        {% include "partials/credit.njk" %}
+      </article>
+    </div>
+  </div>
+</section>
+
+<dialog class="cr-notice" data-notice aria-labelledby="cr-notice-title">
+  <h2 id="cr-notice-title">{{ c.notice.title }}</h2>
+  <ul class="cr-list">
+    {%- for p in c.notice.points %}
+    <li>{{ p | inlineText | safe }}</li>
+    {%- endfor %}
+  </ul>
+  <div class="btn-row"><button class="btn btn-cyan" type="button" data-notice-ok autofocus>{{ c.notice.button }}</button><a class="btn btn-outline" href="{{ c.file }}">{{ c.notice.back }}</a></div>
+</dialog>

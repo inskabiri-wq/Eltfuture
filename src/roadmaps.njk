@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+permalink: roadmaps.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+{% from "partials/badge.njk" import badge %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("route") }}</div>
+    <p class="eyebrow">Projects · Roadmaps</p>
+    <h1>Roadmaps</h1>
+    <p class="lead">A roadmap shows what a unit wants to do in the year. Each unit writes its projects, dates and progress in its own sheet, and the roadmap turns it into a clear picture: what is planned, what is in progress and what is done.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="grid grid-2 grid-five rm-grid">
+      {%- for r in site.pages | where("parent", "roadmaps.html") %}
+      {%- set shot = apps[r.file].shot %}{% set size = shot | webpSize %}
+      <a class="card pcard" href="{{ r.file }}">
+        <img class="rm-shot" src="{{ shot }}" alt="" width="{{ size[0] }}" height="{{ size[1] }}"{% if loop.index > 2 %} loading="lazy"{% endif %}>
+        <div class="pcard-body">
+          <h2>{{ r.title }}</h2>
+          <p>{{ r.description }}</p>
+          <div class="pcard-lock">{{ badge(r) }}</div>
+          <span class="arrow-link">See the roadmap {{ icon("arrow") }}</span>
+        </div>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

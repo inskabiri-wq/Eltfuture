@@ -1,0 +1,79 @@
+{#- The page before a course: what it is, what it is not and how it works. Needs `c` (course.yml, ethics.yml or quizzes.yml). -#}
+{% from "partials/icons.njk" import icon %}
+{%- set l = c.landing -%}
+{%- set start %}<a class="btn btn-cyan btn-lg" href="{{ c.start }}">{{ l.button }} {{ icon("arrow", "ico ico-sm") }}</a>{% endset -%}
+{#- Links from before this page existed, such as short-course.html#rules, go on to the course. -#}
+<script>if (/^#({% for m in c.modules %}{{ m.id }}|{% endfor %}final-test|about-course)$/.test(location.hash)) location.replace("{{ c.start }}" + location.hash);</script>
+{#- Whoever starts from this page sees the pop-up again. "pageshow" also runs after the Back button. -#}
+<script>addEventListener("pageshow", () => { try { sessionStorage.removeItem("{{ c.storage }}-notice"); } catch {} });</script>
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon(c.icon) }}</div>
+    <p class="eyebrow">Resources · Courses</p>
+    <h1 class="co-h1">{{ c.title }}</h1>
+    <p class="lead">{{ l.lead }}</p>
+    <div class="tags ci-tags">{% for f in l.facts %}<span class="tag tag-ink">{{ f }}</span>{% endfor %}</div>
+    <div class="btn-row">{{ start | safe }}</div>
+    {%- if site.account.open and site.account.firebase %}
+    <p class="ci-signin">Free. You sign in with your Google account first.</p>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="section" aria-label="{{ l.good.title }}, {{ l.bad.title | lower }}">
+  <div class="wrap ci-cols">
+    {%- for c in [l.good, l.bad] %}
+    <div>
+      <h2 class="h-section">{{ c.title }}</h2>
+      <ul class="ci-list">{% for p in c.points %}<li>{{ p | inlineText | safe }}</li>{% endfor %}</ul>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section section-ink" aria-labelledby="ci-facts">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Broaden your horizon</p>
+      <h2 class="h-section" id="ci-facts" style="color:#fff">{{ l.facts_title }}</h2>
+    </div>
+    <div class="ci-facts">
+      {%- for f in l.surprises %}
+      <div>
+        <p class="ci-big">{{ f.big }}</p>
+        <p>{{ f.text }}</p>
+        <p class="ci-from">{{ f.from }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="ci-after">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Six modules</p>
+      <h2 class="h-section" id="ci-after">{{ l.after_title }}</h2>
+    </div>
+    <ol class="ci-mods">
+      {%- for m in c.modules %}
+      <li><span class="cr-n" aria-hidden="true">{{ loop.index }}</span><h3>{{ m.title }}</h3><p>{{ l.after[loop.index0] }}</p></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section-ink-2" aria-labelledby="ci-how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Free, and at your own speed</p>
+      <h2 class="h-section" id="ci-how" style="color:#fff">{{ l.how_title }}</h2>
+    </div>
+    <div class="steps">
+      {%- for h in l.how %}
+      <div class="step"><h3>{{ h.title }}</h3><p>{{ h.text }}</p></div>
+      {%- endfor %}
+    </div>
+    <div class="btn-row ci-end">{{ start | safe }}</div>
+  </div>
+</section>

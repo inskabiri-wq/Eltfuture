@@ -1,0 +1,36 @@
+{#- What teachers say about a page. A page gets this part with "comments": "…" in site.json (the words above the form).
+    Everybody can read the comments that are on the website (assets/js/comments.js). Signed-in people can write one
+    (assets/js/account.js). Nobody else sees it before the owner puts it on the website, on the account page. -#}
+{% from "partials/icons.njk" import icon %}
+{%- set cmPage = current.file | replace(".html", "") %}
+{%- set cmGate = current.signIn and current.file != "courses.html" %}
+<section class="section section-white cm" id="comments" aria-labelledby="cm-title" data-comments="{{ cmPage }}" data-src="https://firestore.googleapis.com/v1/projects/{{ site.account.firebase.projectId }}/databases/(default)/documents/comments/{{ cmPage }}">
+  <div class="wrap cm-wrap">
+    <div>
+      <p class="eyebrow">Comments</p>
+      <h2 class="h-section" id="cm-title">What teachers <em>say</em></h2>
+      <p class="cm-ask">{{ current.comments }}</p>
+      <a class="btn btn-ink when-out" href="{{ '#sign-in' if cmGate else 'account.html' }}"{% if not cmGate %} data-cm-sign{% endif %}>{{ icon("lock", "ico ico-sm") }} Sign in to write</a>
+      <form class="cm-form when-in" data-cm-form hidden>
+        <label>Your comment<textarea name="text" rows="4" minlength="10" maxlength="600" required></textarea></label>
+        <div class="cm-two">
+          <label>Name to show<input name="name" type="text" maxlength="60" autocomplete="name" required></label>
+          <label><span>Your job <small>(optional)</small></span><input name="job" type="text" maxlength="60" placeholder="English teacher, Izmir"></label>
+        </div>
+        <p class="cm-small">We read each comment first. Then everybody can see it here with this name. Your first name is enough. <a href="privacy.html#comments">Privacy</a></p>
+        <label class="cm-agree"><input name="agree" type="checkbox" required><span>I wrote this myself. It has no names of students or other people, no insults, no private information and no advertising.</span></label>
+        <button class="btn btn-ink" type="submit">Send</button>
+      </form>
+      <div class="cm-mine when-in" data-cm-mine hidden>
+        <p class="cm-state" data-cm-state role="status" tabindex="-1"></p>
+        <p class="cm-text" data-cm-text></p>
+        <button class="linkish" type="button" data-cm-delete>Delete my comment</button>
+      </div>
+      <p class="cm-msg" data-cm-msg role="status"></p>
+    </div>
+    <div class="cm-list">
+      <div data-cm-list><p class="cm-none" data-cm-none role="status">The comments are opening.</p></div>
+      <p class="cm-report" data-cm-report hidden>Is something wrong with a comment? <a href="index.html?report={{ cmPage }}#contact">Report a comment</a></p>
+    </div>
+  </div>
+</section>

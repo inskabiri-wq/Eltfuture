@@ -1,0 +1,99 @@
+---
+layout: layouts/base.njk
+permalink: events.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+{% from "partials/photo.njk" import photo %}
+{%- set e = text.event -%}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("mic") }}</div>
+    <p class="eyebrow">{{ e.kicker }}</p>
+    <h1>{{ e.title }}</h1>
+    <p class="lead">{{ e.subtitle }}</p>
+    <div class="btn-row">
+      <a class="btn btn-cyan btn-lg" href="#event">{{ e.siteLabel }} {{ icon("arrow", "ico ico-sm") }}</a>
+      <a class="btn btn-ghost btn-lg" href="workshops.html">{{ icon("calendar", "ico ico-sm") }} Workshops calendar</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="event" aria-labelledby="event-title">
+  <div class="wrap">
+    <figure class="ev-banner"><img src="assets/img/events/standardizing-ai-2025-banner.webp" alt="Standardizing AI in Higher Education: towards ethical, effective and consistent implementation. June 26–27, 2025." width="1200" height="318" loading="lazy"></figure>
+    <div class="section-head">
+      <p class="eyebrow">{{ e.when }}</p>
+      <h2 id="event-title" class="h-section">{{ e.title }}</h2>
+      <p class="lead">{{ e.intro }}</p>
+      <p class="muted" style="margin-top:10px">{{ e.partners }}</p>
+    </div>
+    <div class="grid grid-2">
+      {%- for o in e.objectives %}
+      <div class="card">
+        <div class="card-ico">{{ icon("target") }}</div>
+        <h3>{{ o.title }}</h3>
+        <ul class="ev-list">{% for pt in o.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="section-head" style="margin-top:56px">
+      <p class="eyebrow">Proposal tracks</p>
+      <h3 class="h-section">Six themes</h3>
+    </div>
+    <div class="tags">{% for t in e.tracks %}<span class="tag">{{ loop.index }} · {{ t }}</span>{% endfor %}</div>
+    <div class="ev-plenary ev-plenary-text">
+      <div>
+        <p class="eyebrow">Plenary speakers</p>
+        <ul class="ev-speakers">{% for pl in e.plenaries %}<li><b>{{ pl.name }}</b><span>{{ pl.title }}</span></li>{% endfor %}</ul>
+      </div>
+      <div>
+        <p class="eyebrow">Committee reports</p>
+        <p>{{ e.reportsIntro }}</p>
+        <ol class="ev-list">{% for r in e.reports %}<li>{{ r }}</li>{% endfor %}</ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Conference talks · 2025–2027</p>
+      <h2 class="h-section">Where we <em>present</em></h2>
+      <p class="lead">{{ e.talksIntro }}</p>
+    </div>
+    <div class="talks">
+      {%- for t in e.talks %}
+      {%- set w = workshops | findBy("id", t.id) if t.id else t %}{% set upcoming = t.id and not (w | isPast) %}
+      <article class="talk{% if upcoming %} talk-next{% endif %}{% if t.photo %} has-photo{% endif %}"{% if t.id %} id="{{ t.id }}"{% endif %}>
+        {%- if t.photo %}<figure class="talk-photo">{{ photo(photos[t.photo], t.photoAlt, "(min-width: 900px) 40vw, 100vw", false, t.photoPos) }}</figure>{% endif %}
+        <header class="talk-head">
+          <span class="talk-place">{{ t.place }}{% if upcoming %} <span class="talk-badge">Upcoming</span>{% endif %}</span>
+          <h3>{{ w.title }}</h3>
+          <p class="talk-meta">{{ t.meta }}</p>
+          {% if t.theme %}<p class="talk-theme">Theme: <em>{{ t.theme }}</em></p>{% else %}<p class="talk-theme">{{ t.note }}</p>{% endif %}
+        </header>
+        <ol class="talk-sessions">
+          {%- for s in w.sessions %}
+          <li><span class="talk-type">{{ s.type }}</span><span class="talk-title">{{ s.title }}</span></li>
+          {%- endfor %}
+        </ol>
+        <p class="talk-links">
+          {%- if t.id %}<a class="arrow-link" href="workshops.html#{{ t.id }}">See it in the calendar {{ icon("arrow") }}</a>{% endif %}
+          <a class="arrow-link" href="{{ t.href }}" target="_blank" rel="noopener">{{ "Conference website" if "eaquals" in t.href else "About the organiser" }} {{ icon("arrow") }}</a>
+        </p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="inline-links">
+      {%- for l in e.links %}<a href="{{ l.href }}" target="_blank" rel="noopener">{{ l.title }} ↗</a>{% endfor %}
+      <a href="./">ELT Future Resources</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+---
+layout: layouts/base.njk
+permalink: walk-me-through-your-draft-1.html
+bodyClass: dark-top
+---
+{#- One of our own articles. Title, date and short text for the lists: site.json. The big box on articles.html shows it. -#}
+{% from "partials/icons.njk" import icon %}
+{% from "partials/photo.njk" import photo %}
+{%- set me = site.pages | findBy("file", "walk-me-through-your-draft-1.html") -%}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("doc") }}</div>
+    <p class="eyebrow">Articles · AI and student writing</p>
+    <h1>{{ me.title }}</h1>
+    <p class="lead">An AI policy tells students what is allowed. In this article, I show how to turn it into something that teachers can say in a writing lesson.</p>
+    <p class="article-by">By {{ site.sharing.author }}, with AI<i> · </i><span>{{ me.date }} · {{ me.read }}</span></p>
+  </div>
+</section>
+
+<section class="section">
+  <article class="wrap-narrow prose article">
+    <figure>{{ photo(photos[me.photo], "Alireza Shahin Kabiriaslifar presenting his session overview at TESOL Türkiye in Bodrum", "(min-width: 900px) 720px, 100vw", true) }}<figcaption>My talk on this topic at TESOL Türkiye in Bodrum, May 2026</figcaption></figure>
+
+    <h2 class="h-section">The question on Monday morning</h2>
+    <p>AI is already in our students’ hands. The question for a teacher is practical. What do we do about it on Monday morning?</p>
+    <p>In our preparatory programme, AI arrived before the policy did. Some students handed in AI texts and did not tell us. Teachers were not sure how to react, and we had no shared language for it.</p>
+    <p>We wrote an AI handbook in language that students can follow. We added guidelines for different tasks, and teachers helped to shape the policy in workshops. For me, the policy was the beginning of the work.</p>
+
+    <h2 class="h-section">The GPS Brain</h2>
+    <p>Imagine a driver who follows the GPS without looking at the road. The GPS says turn left. The driver turns left and is now in a lake.</p>
+    <p>I call this the GPS Brain. In a writing class, it looks like a fluent essay with no voice. The student cannot explain the argument, because the thinking happened somewhere else.</p>
+    <p>Our answer was to change the tasks. The thinking of the student now has to be visible.</p>
+
+    <h2 class="h-section">The DELTA Draft</h2>
+    <p>On the Cambridge DELTA, teachers document their lessons. They write what they planned, what they did, what they changed and why. I use the same idea for student writing and I call it the DELTA Draft.</p>
+    <p>The student hands in five things.</p>
+    <ol>
+    <li><b>Draft 1.</b> Their own text, written without help.</li>
+    <li><b>AI log.</b> What they asked and what the AI answered.</li>
+    <li><b>Draft 2.</b> The new text, with notes on what they kept, what they changed and why.</li>
+    <li><b>Reflection.</b> Two or three sentences about how AI shaped their thinking.</li>
+    <li><b>Final text.</b> A text that they can explain and take responsibility for.</li>
+    </ol>
+    <p>For a short homework, Draft 1 and two sentences of reflection are enough.</p>
+
+    <h2 class="h-section">A detector is not proof</h2>
+    <p>An AI detector looks like an easy solution. In 2023, researchers tested fourteen detection tools. They concluded that the tools are “neither accurate nor reliable” (Weber-Wulff et al., 2023).</p>
+    <p>Imagine a student called Sara. She hands in an almost perfect essay and says that she used ChatGPT for “minor improvements”. With a detector, the result is unclear and Sara feels accused.</p>
+    <p>There is another way. You say, “Walk me through your Draft 1.” You read her log together and you ask which argument is hers. The process is now your evidence.</p>
+
+    <h2 class="h-section">From a rule to a sentence for class</h2>
+    <p>A good classroom sentence starts a conversation. Here are three rules and what I would say in class.</p>
+    <div class="cr-table" role="table">
+      <div class="cr-tr cr-th" role="row"><span role="columnheader">The rule</span><span role="columnheader">What I say in class</span></div>
+      <div class="cr-tr" role="row"><b role="cell">AI content must not be submitted as your own work.</b><span role="cell">Write your opening paragraph first. Ask AI to challenge one claim. Note what you kept and why.</span></div>
+      <div class="cr-tr" role="row"><b role="cell">Students must disclose any use of AI tools.</b><span role="cell">Where did AI shape your thinking? Where did you decide not to follow it?</span></div>
+      <div class="cr-tr" role="row"><b role="cell">This essay shows signs of AI generation.</b><span role="cell">Walk me through your Draft 1. What is yours?</span></div>
+    </div>
+    <p>In the CEFR, mediation means helping people to communicate and to make meaning. I see this work in the same way. The teacher mediates between the policy, the student and the AI tool.</p>
+
+    <h2 class="h-section">Try it this week</h2>
+    <p>Take one sentence from the AI policy of your school. Rewrite it as something that you can say in class. Then check it with three questions.</p>
+    <ul>
+    <li>What does it ask the student to do, think or show?</li>
+    <li>Would a B1 student understand it?</li>
+    <li>Does it start a conversation?</li>
+    </ul>
+    <p>If you are happy with the three answers, I guess you are ready for Monday morning.</p>
+
+    <footer class="article-end">
+      <p>This article is based on my talks at TESOL Türkiye in Bodrum (May 2026) and INGED in Tokat (November 2026).</p>
+      <h2>Sources</h2>
+      <ul>
+        <li>Weber-Wulff, D. and others (2023). Testing of detection tools for AI-generated text. <i>International Journal for Educational Integrity</i>, 19, 26. <a href="https://doi.org/10.1007/s40979-023-00146-z" target="_blank" rel="noopener">Read the study</a></li>
+        <li>Council of Europe. Mediation, in the Common European Framework of Reference for Languages. <a href="https://www.coe.int/en/web/common-european-framework-reference-languages/mediation" target="_blank" rel="noopener">Read the page</a></li>
+      </ul>
+      <p><a class="arrow-link" href="articles.html">All articles {{ icon("arrow") }}</a></p>
+    </footer>
+  </article>
+</section>

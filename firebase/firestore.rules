@@ -1,0 +1,75 @@
+rules_version = '2';
+// Prep AI: the accounts on eltfuture.com.
+// Each person can read, change and delete only their own record. The website's owner can also read the list.
+// Comments: what somebody writes can be read only by that person and the owner. The owner copies it to the website's list, which is open to all.
+// Files, such as the PDF with activities: everybody who is signed in can get them, only the owner can add or change them.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function google() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com'; }
+    function self(uid) { return google() && request.auth.uid == uid; }
+    // The owner is added by hand in the Firebase console: collection "admins", document id = the owner's user id.
+    function owner() { return google() && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+    function complete(d) {
+      return d.keys().hasOnly(['name', 'email', 'courses', 'plans', 'created', 'updated'])
+        && d.keys().hasAll(['name', 'email', 'courses', 'plans', 'created', 'updated'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 60
+        && d.email == request.auth.token.email
+        && d.courses is map && d.courses.size() <= 30
+        && d.plans is list && d.plans.size() <= 200
+        && d.updated == request.time;
+    }
+    match /users/{uid} {
+      allow get: if self(uid) || owner();
+      allow list: if owner();
+      allow create: if self(uid) && complete(request.resource.data) && request.resource.data.created == request.time;
+      allow update: if self(uid) && complete(request.resource.data) && request.resource.data.created == resource.data.created;
+      allow delete: if self(uid);
+    }
+    match /admins/{uid} { allow get: if self(uid); }
+    // What a person wrote about a page. The id is the page, "_" and the person's id, so there is one comment for each page.
+    match /voices/{id} {
+      function mine(page) { return google() && id == page + '_' + request.auth.uid; }
+      allow get: if owner() || (google() && id.matches('[a-z-]+_' + request.auth.uid));
+      allow list: if owner();
+      allow create: if mine(request.resource.data.page)
+        && request.resource.data.keys().hasOnly(['page', 'name', 'job', 'text', 'created'])
+        && request.resource.data.keys().hasAll(['page', 'name', 'job', 'text', 'created'])
+        && request.resource.data.page in ['lingualab', 'teacher-scheduler', 'ai-language-hub', 'classroom-companion-chatbot', 'courses', 'ai-lesson-plans', 'claude-power-vocabulary', 'useful-websites']
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+        && request.resource.data.job is string && request.resource.data.job.size() <= 60
+        && request.resource.data.text is string && request.resource.data.text.size() >= 10 && request.resource.data.text.size() <= 600
+        && request.resource.data.created == request.time
+        && exists(/databases/$(db)/documents/users/$(request.auth.uid));
+      // Only the owner, and only the mark that says where the comment is on the website.
+      allow update: if owner() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['shown'])
+        && request.resource.data.shown is string && request.resource.data.shown.size() <= 20;
+      // A comment that is on the website goes from there at the same time, so nothing stays behind.
+      function offWebsite() {
+        let page = /databases/$(db)/documents/comments/$(resource.data.page);
+        return resource.data.get('shown', '') == '' || !existsAfter(page) || !(resource.data.shown in getAfter(page).data.c);
+      }
+      allow delete: if (owner() || mine(resource.data.page)) && offWebsite();
+    }
+    // The comments on the website, one document for each page: { c: { id: { name, job, text, day } } }.
+    match /comments/{page} {
+      function shape() { return request.resource.data.keys().hasOnly(['c']) && request.resource.data.c is map && request.resource.data.c.size() <= 500; }
+      // A person can take off their own comment and nothing else.
+      function onlyMine() {
+        let id = get(/databases/$(db)/documents/voices/$(page + '_' + request.auth.uid)).data.shown;
+        return request.resource.data.c.diff(resource.data.c).affectedKeys().hasOnly([id]) && !(id in request.resource.data.c);
+      }
+      allow get: if true;
+      allow create: if owner() && shape();
+      allow update: if shape() && (owner() || (google() && onlyMine()));
+    }
+    match /files/{id} {
+      allow get: if google();
+      allow create, update: if owner()
+        && request.resource.data.keys().hasOnly(['name', 'data', 'updated'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 120
+        && request.resource.data.data is string && request.resource.data.data.size() <= 1000000
+        && request.resource.data.updated == request.time;
+      allow delete: if owner();
+    }
+  }
+}

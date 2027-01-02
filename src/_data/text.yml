@@ -1,0 +1,735 @@
+# Text content of the site. Edit here, commit, and the site rebuilds in about a minute.
+# Everything below comes from the original Google Site unless marked "# new".
+
+about: >-
+  We follow the latest developments in AI, test what works in our own classrooms, and give teachers
+  practical experience alongside the theory, so they can lead the change rather than react to it.
+
+# Home page "About" statement (new)
+aboutHome:
+  statement: We help teachers <em>lead</em> the change AI is bringing to the classroom.
+  lead: >-
+    ELT Future is a website that gives language teachers simple, practical ways to use AI: ready-made
+    prompts, lesson plans, classroom tools, AI news and a calendar of workshops.
+    It helps every teacher use AI with confidence, care and good judgement.
+  pillars:
+    - title: Learn
+      text: We follow the research and the newest tools, and share what is worth your time.
+    - title: Build
+      text: Prompt kits, apps and dashboards designed for our own classrooms and students.
+    - title: Lead
+      text: Training and clear guidelines for ethical, consistent use of AI in teaching and assessment.
+
+activities:
+  - icon: brain
+    title: Workshops & Training
+    description: We organize basic and advanced training sessions in artificial intelligence for teachers.
+  - icon: code
+    title: Projects
+    description: We develop innovative AI projects that enhance language learning.
+  - icon: chart
+    title: Events
+    description: We host seminars, workshops, and competitions with leading experts in the field.
+  - icon: users
+    title: Industry Networking
+    description: We provide opportunities to meet and network with teachers.
+
+# The three projects on the home page: only projects that visitors can use themselves
+homeProjects:
+  - title: AI Language Hub
+    description: Digital tools for language teaching, a bank of prompts to copy and ready-made artifacts.
+    tags: [Tools, Prompts, Artifacts]
+    href: ai-language-hub.html
+    shot: assets/img/apps/card-ai-language-hub.webp
+  - title: Classroom Companion
+    description: A chatbot that plans a lesson with you. Tell it the level, the aim and the time you have.
+    tags: [Lesson plans, Activities, Timing]
+    href: classroom-companion-chatbot.html
+    shot: assets/img/apps/card-classroom-companion.webp
+  - title: Teacher Scheduler
+    description: An app that builds the teaching timetable with you and shows every conflict at once.
+    tags: [Timetables, Rules, Substitutes]
+    href: teacher-scheduler.html
+    shot: assets/img/apps/card-teacher-scheduler.webp
+
+# The three projects at the top of the Projects page
+featuredProjects:
+  - title: Result Analysis
+    description: "A dashboard that shows every student's results in one place, so teachers see early who needs help."
+    tags: [Placement tests, LAT, Assignments]
+    href: result-analysis.html
+    shot: assets/img/apps/card-result-analysis.webp
+  - title: Prompt Toolkit
+    description: We have developed comprehensive toolkits and artifacts to help teachers save time and enhance learning.
+    tags: [prompts, artifacts, toolkits]
+    href: ai-language-hub.html
+    shot: assets/img/apps/card-ai-language-hub.webp
+  - title: Teacher Scheduler
+    description: An app that builds the teaching timetable with you and shows every conflict at once.
+    tags: [Timetables, Rules, Substitutes]
+    href: teacher-scheduler.html
+    shot: assets/img/apps/card-teacher-scheduler.webp
+
+blogPosts:
+  - title: "AI Ethics: Where Are We Headed?"
+    excerpt: As technology rapidly advances, the debate around AI ethics is heating up. In this article, we explore...
+    href: articles.html
+  - title: Introduction to AI
+    excerpt: For those looking to step into the world of AI in education, the basics of AI and its popular libraries are...
+    href: news.html
+
+contactText: Feel free to reach out with your questions, suggestions, or collaboration requests.
+
+team:
+  - name: Alireza Shahin Kabiriaslifar
+    role: EdTech & AI Coordinator
+    initials: AK
+    bio: DELTA and CELTA qualified teacher trainer with 17+ years in ELT. Leads AI integration in teaching, assessment and administration, and trains IELTS teachers for IDP Education.
+    contact: https://www.linkedin.com/in/alireza-shahin-kabiri-1327b1127/
+
+needToKnow:
+  - icon: target
+    title: Our Mission
+    description: Our goal is to prepare our teachers as future technology leaders by providing them with practical experience alongside theoretical knowledge.
+  - icon: loop
+    title: Our Approach
+    description: We follow an agile, iterative process focused on collaboration, user feedback, and continuous improvement to deliver impactful results.
+  - icon: hand
+    title: Get Involved
+    description: Interested in collaborating or learning more? Reach out to our team to discover how you can contribute to our innovative projects.
+
+handbooks:
+  - title: AI competency framework for teachers
+    by: UNESCO
+    href: https://www.unesco.org/en/articles/ai-competency-framework-teachers
+    type: WEB
+    audience: Teachers
+  - title: AI competency framework for students
+    by: UNESCO
+    href: https://www.unesco.org/en/articles/ai-competency-framework-students
+    type: WEB
+    audience: Students
+
+lessonPlans:
+  intro: >-
+    AI lesson plans for every skill: plans our teachers have already used in class, new plans not tested
+    in class yet, and our own lesson planner for writing your own.
+  note: These folders are only for our own team. They open with a university Google account. Signing in on this website does not open them.
+  categories:
+    - title: Reading
+      icon: book
+      description: Enhance comprehension with AI-selected articles and interactive exercises.
+      href: https://drive.google.com/drive/folders/1CxQOXz9mlYrtKim7OTCPVJWtNc3u1nzZ
+    - title: Listening
+      icon: headphones
+      description: Sharpen skills with real-world conversations, instant feedback, and lesson plans.
+      href: https://drive.google.com/drive/folders/12Ol3DrtOlA8KZQC53rgJbkMBX8MTXcuy
+    - title: Writing
+      icon: pen
+      description: Improve with AI-powered grammar checks, exercises, and structured activities.
+      href: https://drive.google.com/drive/folders/16ltNtbNfH1eHSp8-agU_SLxDeQ9PwUSa
+    - title: Speaking
+      icon: mic
+      description: Practice fluency with our advanced chatbots and in-class speaking activities.
+      href: https://drive.google.com/drive/folders/1rHvrrDutMKURu7DMAfotwFDKCkdgJXhH
+    - title: Vocabulary
+      icon: layers
+      description: Expand vocabulary knowledge with AI-oriented lesson plans and themed word banks.
+      href: https://drive.google.com/drive/folders/155OWcJLE1hBY_Dt8wJxYlN87mVpn8r2-
+    - title: Grammar
+      icon: puzzle
+      description: Master complex grammar rules through adaptive lessons, quizzes, and practices.
+      href: https://drive.google.com/drive/folders/121_wK8ase5NtH6TAOiFgYjna0BxA4B_7
+    - title: Pronunciation
+      icon: wave
+      description: Perfect your accent with detailed phonetic feedback and guided practice.
+      href: https://drive.google.com/drive/folders/155OWcJLE1hBY_Dt8wJxYlN87mVpn8r2-
+
+# AI Lesson Planner (Claude skill) on the AI Lesson Plans page (new)
+# Paste the share link of the Claude project or skill into "href". While it is empty,
+# the button asks teachers to e-mail the unit for access.
+planner:
+  title: ELT Future Lesson Planner
+  kicker: New · Claude skill
+  lead: >-
+    Our own AI lesson planner, built as a Claude skill. Give it a photo of your coursebook page, answer a few
+    questions, and it writes a full CELTA/DELTA-standard lesson plan as a Word file.
+  # The planner is one file. Signed-in people download it from the database (collection "files", document
+  # "lesson-planner"). The owner puts it there on account.html (All accounts). It is not in Git: this repository is public.
+  file: eltfuture-lesson-planner.md
+  how:
+    - Download the planner. It is one file.
+    - Open Claude, start a new chat, and attach the planner and a photo of the coursebook page.
+    - Write “Plan this lesson” and answer its questions.
+  steps:
+    - { title: Answer a few questions, text: "Level, unit, lesson type, timing, class profile and aims." }
+    - { title: Get the full plan, text: "Stages, timings, interaction patterns, anticipated problems and solutions." }
+    - { title: Add the extras, text: "Optional graded teacher script, rubric, materials pack and review stage." }
+    - { title: Download and teach, text: "A Word document, ready to print or share." }
+  features: [CELTA/DELTA standard, Word file (.docx), Teacher script]
+
+companion:
+  chatbot: https://chatgpt.com/g/g-698c2fb98c988191a9786ab25ba9af06-classroom-companion-lesson-planner
+  lead: >-
+    A chatbot that plans a lesson with you. Tell it the level, the aim and the time you have, and it writes a
+    plan with activities and timing. Then ask for changes, for example more support for weaker students.
+    Please read every plan before class, because AI can make mistakes.
+  demo:
+    - from: bot
+      text: Hi! I'm your Classroom Companion. Tell me the level, the coursebook unit and the lesson aim, and I'll build the lesson plan with you.
+    - from: user
+      text: I need a 50-minute B1 speaking lesson on giving opinions about city life.
+    - from: bot
+      text: Here's a plan with a lead-in, functional language for opinions, a controlled practice, a pair debate and an exit task. Shall I add support for weaker students?
+  steps:
+    - title: Open the Chatbot
+      text: Click the launch button to open Classroom Companion in ChatGPT — no installation needed.
+    - title: Describe Your Needs
+      text: Tell it the level, unit, lesson aim, timing and anything your class needs.
+    - title: Get Your Plan
+      text: Receive a fully structured lesson plan with objectives, activities, timing, and assessments.
+    - title: Refine & Customize
+      text: Ask follow-ups to tweak activities, add differentiation, or adjust for your classroom.
+
+needsAnalysis:
+  # A presentation only: the page has no link to the results. "Open the results" shows a "no permission" pop-up.
+  title: Needs Analysis 2025–26 for Teachers
+  lead: >-
+    Good training starts with a question: what do teachers need? In this survey our teachers answered
+    questions about their AI skills. The results show where the team is today and where training and support
+    will help most.
+  facts: [Private access, Teachers, 2025–26]
+  parts:
+    - icon: clipboard
+      title: The survey
+      text: Teachers answered questions on a set of educator AI skills.
+    - icon: chart
+      title: The results
+      text: Key trends and patterns across the team, skill by skill.
+    - icon: target
+      title: Next steps
+      text: The areas to improve, to guide training and support.
+  access: This page presents the needs analysis. The results are private and can’t be opened from this website.
+
+announcements:
+  title: No Announcements
+  text: No announcements at this time. Check back soon for updates on upcoming events and important notices.
+
+eaqualsBadge:
+  label: "Conference presenters · next: Seville, March 2027"
+  title: Eaquals International Conference
+  text: Our talks at Eaquals in Malta 2025 and Berlin 2026, and next in Seville 2027.
+  href: events.html
+
+articles:
+  - title: "Give teachers a stronger voice on AI policy: the new Cambridge report"
+    badge: Featured
+    meta: October 2026 · Cambridge · Teachers from 13 countries
+    href: https://www.cambridgeenglish.org/news/view/policymakers-must-give-teachers-a-stronger-voice-on-ai-policy-in-schools-new-cambridge-report-recommends/
+  - title: "Digital Education Outlook 2026: Effective Uses of Generative AI in Education"
+    badge: Research
+    meta: January 2026 · OECD
+    href: https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html
+  - title: "Guidelines on the Ethical Use of AI and Data in Teaching and Learning"
+    badge: Official Guide
+    meta: 2026 · European Commission
+    href: https://education.ec.europa.eu/focus-topics/digital-education/actions/plan/ethical-guidelines-for-educators-on-using-artificial-intelligence
+articlesMore:
+  title: Eaquals Conference 2026 Berlin, highlights and reflections
+  href: https://www.eaquals.org/2026/03/18/eaquals-conference-2026-berlin-recap/
+
+videos:
+  - title: "AI: Opportunities & Challenges for Teacher Educators"
+    source: British Council
+    meta: Nik Peachey · TeachingEnglish Webinar
+    href: https://www.teachingenglish.org.uk/news-and-events/webinars/webinars-teacher-educator/artificial-intelligence-opportunities-and
+  - title: ITI Train the Trainer — Become a Teacher Trainer
+    source: ITI Istanbul
+    meta: ITI Istanbul · Professional Certification
+    href: https://iti-istanbul.com/other-training-iti-train-the-trainer/
+  - title: AI for Learning — Personalisation, Assessment & Inclusive Practices
+    source: British Council
+    meta: September 2024 Mini-Event · 3 recorded sessions
+    href: https://www.teachingenglish.org.uk/news-and-events/webinars/webinars-teachers/ai-learning-mini-event
+videosMore:
+  title: British Council AI Resource Pack (43 Activities)
+  href: https://www.teachingenglish.org.uk/publications/resource-books/ai-activities-and-resources-english-language-teachers
+
+essentials:
+  - title: SL Books
+    meta: Beyond the Boundaries
+    href: https://slbookproject.sabanciuniv.edu/
+  - title: UNESCO AI Framework
+    meta: AI Competency Framework for Teachers · 2024-2025
+    href: https://www.unesco.org/en/articles/ai-competency-framework-teachers
+
+event:
+  kicker: EAQUALS Funded Event · June 2025
+  title: Standardizing AI in Higher Education
+  subtitle: Towards Ethical, Effective and Consistent Implementation
+  siteLabel: About the event
+  # The event's own content (from its website), shown on this page instead of linking to it
+  when: June 26–27, 2025 · Istanbul
+  intro: >-
+    The rapid impact of artificial intelligence on education has created an urgent need for standardized
+    policies, ethical guidelines and consistent implementation across Turkish universities. Many
+    institutions have begun adopting AI, but there is still a significant gap in comprehensive approaches
+    to its educational and administrative uses. This two-day event, funded by the Eaquals Member Event
+    Fund, brought experts, educators and administrators together to close that gap.
+  partners: Co-organised with MEF University and Özyeğin University, with the support of Eaquals and Macmillan Education.
+  objectives:
+    - title: Promote dialogue on AI standardization
+      points:
+        - Bring together experts, educators and administrators to discuss best practice
+        - Explore existing AI use in teaching, student support and administration
+        - Identify the areas that need systematic guidelines and regulation
+    - title: Address pedagogical and ethical challenges
+      points:
+        - Examine the critical issues around AI use in education
+        - Develop a roadmap for responsible AI implementation and use
+        - Ensure AI technologies are accessible and transparent
+  tracks:
+    - Ethical AI use
+    - Tools for AI-driven student engagement
+    - Professional development for AI adoption
+    - Data privacy and security
+    - AI and management in higher education
+    - Curriculum and assessment
+  plenaries:
+    - { name: Caroline Fell Kurban, title: The Essence of Technology Is By No Means Anything Technological }
+    - { name: Plenary speaker, title: Institutionalizing AI }
+    - { name: Dr Hakan Tarhan, title: From Partners to Participants }
+  reportsIntro: Five committees met during the event and wrote the booklet “Roadmap to AI Integration in Higher Education”.
+  reports:
+    - Academic integrity
+    - Student AI use in and beyond the class
+    - Teacher support and training, AI literacy
+    - AI's role in admin tasks and data protection
+    - AI in curriculum design and material development
+  conferencesIntro: Proud to have presented at two consecutive EAQUALS Annual International Conferences.
+  conferences:
+    - flag: 🇲🇹
+      place: Malta · 2025
+      title: EAQUALS International Conference 2025
+      meta: InterContinental Malta · 27–29 March 2025
+      cta: View Speakers
+      href: https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2025/speakers/
+    - flag: 🇩🇪
+      place: Berlin · 2026
+      title: EAQUALS International Conference 2026
+      meta: H4 Hotel Alexanderplatz · 12–14 March 2026
+      cta: View Event
+      href: https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/
+  talksIntro: Sessions our team has presented, or will present, at international ELT conferences.
+  # Conferences since 2026: the id points to the entry in workshops.yml, where the title, sessions and dates are kept.
+  talks:
+    - id: eaquals-seville-2027
+      place: Seville · March 2027
+      meta: Seville, Spain · 11–13 March 2027
+      note: Three sessions accepted
+      href: https://www.eaquals.org/
+    - id: inged-tokat-2026
+      place: Tokat · November 2026
+      photo: ai-in-the-lesson-talk
+      photoAlt: Alireza Shahin Kabiriaslifar presenting a session on AI in the lesson at INGED Tokat
+      photoPos: 30% center
+      meta: Tokat Gaziosmanpaşa University · 6–8 November 2026
+      theme: "Teaching Beyond the Machine: Humanity, Peace, Resilience, and Technology"
+      href: https://inged.org.tr/
+    - id: tesol-bodrum-2026
+      place: Bodrum · May 2026
+      photo: mediating-ai-talk
+      photoAlt: Alireza Shahin Kabiriaslifar presenting his session overview at TESOL Türkiye in Bodrum
+      photoPos: 25% center
+      meta: TED Bodrum College, Muğla · 15–16 May 2026
+      theme: Mediation in ELT for a Connected World
+      href: https://www.linkedin.com/in/tesol-turkiye/
+    - id: eaquals-berlin-2026
+      place: Berlin · March 2026
+      photo: eaquals-berlin
+      photoAlt: Alireza Shahin Kabiriaslifar presenting on grounding AI with retrieval at the Eaquals conference in Berlin
+      photoPos: 45% center
+      meta: H4 Hotel Alexanderplatz, Berlin · 12–14 March 2026
+      note: Second consecutive Eaquals presentation
+      href: https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/
+    - place: Malta · March 2025
+      title: Eaquals International Conference 2025
+      meta: InterContinental Malta · 27–29 March 2025
+      note: First Eaquals presentation
+      href: https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2025/speakers/
+      sessions:
+        - title: The Role of AI in IELTS Writing Task 2 Assessment
+          type: Presentation · hybrid AI/human evaluation model
+  links:
+    - { title: Eaquals 2026 Berlin, href: "https://www.eaquals.org/eaquals-events/event/eaquals-international-conference-2026-berlin/" }
+
+card:
+  name: Alireza Shahin Kabiriaslifar
+  title: EdTech & AI Coordinator
+  org: Artificial Intelligence Unit
+  unit: English Preparatory Program · Istanbul
+  tags: [AI in Education, EdTech, DELTA, IELTS, COIL]
+  email: akabiriaslifar@fsm.edu.tr
+  linkedin: https://www.linkedin.com/in/alireza-shahin-kabiri-1327b1127/
+  linkedinLabel: Alireza Shahin Kabiri
+  location: Istanbul, Türkiye
+  note: English Preparatory Program - AI in Education - DELTA - IELTS Teacher Trainer
+
+# About us – coordinator profile (from the CV, November 2026)
+profile:
+  name: Alireza Shahin Kabiriaslifar
+  role: EdTech & AI Coordinator · University Lecturer · IELTS Teacher Trainer
+  summary: >-
+    English-language educator with over 17 years of teaching and teacher-training experience,
+    combining a university faculty role with AI and EdTech coordination at a university in
+    Istanbul. Cambridge DELTA (Modules 1 and 3) and CELTA qualified, IELTS-certified
+    trainer with IDP Education, and Speexx coach. His focus is the ethical, effective integration of
+    generative AI into language education: classroom practice, assessment and administrative automation.
+  stats:
+    - { value: "17+", label: years in ELT & teacher training }
+    - { value: "DELTA", label: "Modules 1 & 3 · CELTA" }
+    - { value: "11", label: IELTS centre cities trained (IDP) }
+    - { value: "2025–26", label: consecutive Eaquals presenter }
+  expertise:
+    - { title: AI in Education, text: "Generative AI for assessment, lesson design and admin automation" }
+    - { title: Teacher Training, text: "DELTA and CELTA preparation, IDP IELTS trainer certification" }
+    - { title: Assessment, text: "IELTS Writing & Speaking examining, hybrid AI/human scoring" }
+    - { title: Curriculum Design, text: "Syllabus development, AI-assisted lesson planning, materials writing" }
+    - { title: Language Teaching, text: "EAP, IELTS, TOEFL, PTE, Business English, General English" }
+    - { title: EdTech Tools, text: "Firebase, Claude Code, SaaS; founder of the LinguaLab platform" }
+  experience:
+    - role: EdTech & AI Coordinator
+      org: University English Preparatory Program · Istanbul
+      when: 2025 – present
+      points:
+        - Leads the integration of generative AI into English teaching, assessment and administration.
+        - Designs AI-assisted lesson plans, materials and assessment workflows used by teaching staff.
+        - Co-organised the June 2025 Eaquals-funded event "Standardizing AI in Higher Education" with MEF and Özyeğin universities.
+    - role: Faculty Lecturer
+      org: University in Istanbul
+      when: 2022 – present
+      points:
+        - Teaches EAP and exam preparation (IELTS, TOEFL, PTE).
+        - Guest lecturer for COIL (SUNY Collaborative Online International Learning), 2024.
+    - role: Business English Coach
+      org: Speexx (remote)
+      when: 2025 – present
+      points:
+        - One-to-one business-English coaching for international professionals.
+    - role: IELTS Teacher Trainer & Academic Administrator
+      org: IDP Education
+      when: 2017 – present
+      points:
+        - Trains IELTS and PTE teachers across eleven test-centre cities and Doha, Qatar.
+        - Designs training materials and CPD for examiners and preparation teachers; 5-year collaboration honour (2021).
+  credentials:
+    - Cambridge DELTA Module 3 · 2026
+    - Cambridge DELTA Module 1 · 2025
+    - IELTS Train the Trainer · IDP · 2019
+    - Cambridge CELTA (Pass B) · 2018
+    - Cambridge TKT Module 3 · 2008
+    - MA & BA, English Literature · Islamic Azad University
+  research:
+    - title: The Role of AI in IELTS Writing Task 2 Assessment
+      meta: Eaquals International Conference 2025 · hybrid AI/human evaluation model
+  languages: English (IELTS 8) · Persian (native) · Turkish (working) · French (A2)
+
+lingualab:
+  url: https://lingualabenglish.com
+  lead: >-
+    An English practice app that we made for English learners. They practise vocabulary, grammar and all four
+    skills on any phone or computer. Teachers play live games with the class, give assignments and see who
+    needs help. Built by Alireza Shahin Kabiriaslifar, our EdTech & AI Coordinator, with the help of AI.
+  facts: [Used by about 400 students, Installs like an app, Built in-house]
+  skills:
+    - icon: book
+      title: Vocabulary
+      text: Matching, listening, spelling, pronunciation and word-order exercises for every unit.
+    - icon: puzzle
+      title: Grammar
+      text: Grammar practice for each level and unit of the course.
+    - icon: doc
+      title: Reading
+      text: Reading exams for each level, with questions on every passage.
+    - icon: headphones
+      title: Listening
+      text: Listening exams with a transcript that highlights line by line as the audio plays.
+    - icon: pen
+      title: Writing
+      text: AI-assisted feedback, plus teacher marking with comments right on the student's text.
+    - icon: mic
+      title: Speaking
+      text: Pronunciation practice that listens to the student, using speech recognition.
+    - icon: target
+      title: Placement & self-study
+      text: A placement test and self-study courses, so every student starts at the right level.
+    - icon: user
+      title: Self-evaluation
+      text: Short self-evaluations that help students reflect on their own progress.
+  games:
+    - title: Vocab Race
+      text: A fast vocabulary race for the whole class.
+    - title: The Heist
+      text: Right answers crack the vault and win coins for the team.
+    - title: Trust No One
+      text: A space mystery with crew meetings, played in English.
+    - title: Reading & Listening Exams
+      text: The teacher shows the text or plays the audio, students answer on their phones, then the teacher reveals the answers.
+  teachers:
+    - icon: clipboard
+      title: Assignments
+      text: Set work in any skill for a class, a level, a module or one student, with a deadline.
+    - icon: chart
+      title: Progress & reports
+      text: See who needs attention, compare classes and weeks, and download a PDF report.
+    - icon: pen
+      title: Writing feedback
+      text: Mark essays with comments on the text itself and a ready-made comment bank.
+  privacy: Each student sees only their own work. Teacher accounts are for university staff only.
+  story: >-
+    LinguaLab began as a gap we needed to close: the programme needed language-practice software and had no
+    developer to build it. So our EdTech & AI Coordinator, Alireza Shahin Kabiriaslifar, built it, using AI to
+    bridge the distance between knowing what good language-learning software should do and being able to code it.
+    It started as a vocabulary tool and grew into a full platform. We are evaluating it with a pre/post survey grounded in
+    Self-Determination Theory and the Technology Acceptance Model, and by tracking motivation over time
+    through usage data, because a tool teachers like is not the same as a tool that works.
+
+examtool:
+  # A presentation of the app only: the page has no link to it. "Open the app" shows a "no permission" pop-up.
+  lead: >-
+    On exam days teachers have different duties: some watch the exam, some mark the papers and some do the
+    speaking exams. The tool reads an Excel file, follows the assignment rules and suggests who does what. You
+    can change every duty by hand before you download the final list.
+  facts: [Private access, Excel in and out, English and Turkish]
+  shot: assets/img/apps/exam-assignment-tool.webp
+  shotAlt: "The Exam Assignment Tool summary: assigned and free teachers, overlaps, flags to review before export, and the teacher for each exam room."
+  shotNote: "Teachers’ names are blurred."
+  duties:
+    - icon: users
+      title: Invigilation
+      text: Teachers assigned to invigilate the exam sessions.
+    - icon: pen
+      title: Marking
+      text: Teachers assigned to mark the exam papers.
+    - icon: mic
+      title: Speaking exams
+      text: Teachers assigned to the speaking-exam sessions.
+  steps:
+    - title: Upload the Excel file
+      text: Start from the Excel file with the information for the exam.
+    - title: Let the rules assign
+      text: The tool makes the assignments, following the assignment rules.
+    - title: Check and edit
+      text: Review the result and change any assignment by hand.
+    - title: Export to Excel
+      text: Download the final assignments as an Excel file to share.
+  extras:
+    - icon: loop
+      title: History
+      text: Earlier assignments are kept, so you can look back at past exams.
+    - icon: globe
+      title: English and Turkish
+      text: Switch the whole tool between English and Turkish.
+  access: This page presents the app. The app itself is private and can’t be opened from this website.
+
+feedbackShowcase:
+  # A presentation only: the page has no link to the app. "Open the app" shows a "no permission" pop-up.
+  eyebrow: Projects · Student feedback
+  title: Feedback Dashboard
+  lead: >-
+    Our students fill in a short form and say what they like and what we can do better. The dashboard
+    turns the answers into simple charts, so the programme sees how satisfied students are and what changes
+    over time.
+  facts: [Private access, Password-protected, Live from Google Sheets]
+  cardsKicker: What it shows
+  cardsTitle: Student feedback at a glance
+  cards:
+    - icon: gauge
+      title: Satisfaction
+      text: Total responses and a satisfaction score, with the rating distribution and a weekly rating trend.
+    - icon: chat
+      title: Feedback types
+      text: Appreciation, improvements and recommendations, grouped by type and category.
+    - icon: chart
+      title: Timeline & languages
+      text: A 30-day response timeline and the languages students wrote in.
+  howTitle: From a student's answer to the dashboard
+  howLead: Students answer, the sheet collects, the dashboard updates.
+  steps:
+    - title: Students give feedback
+      text: Students fill in a short feedback form.
+    - title: Saved to a sheet
+      text: Every response goes into the programme's Google Sheet.
+    - title: The dashboard updates
+      text: The charts and the latest comments update from the sheet.
+    - title: Staff review
+      text: Authorised staff open the password-protected dashboard to review and act.
+  extras:
+    - icon: doc
+      title: Recent feedback
+      text: The latest comments, each with its type and category.
+    - icon: lock
+      title: Password-protected
+      text: Only staff with the dashboard password can see the results.
+  access: This page presents the dashboard. The dashboard itself is private and can’t be opened from this website.
+
+eapShowcase:
+  # A presentation only: the page has no link to the app. "Open the app" shows a "no permission" pop-up.
+  eyebrow: Projects · Course feedback
+  title: EAP Dashboard
+  lead: >-
+    Students of the EAP and ESP courses (English for academic and for specific purposes) in the Modern
+    Languages Faculty give marks from 1 to 5, without their names. The dashboard turns the answers into
+    averages, charts and comments, so teachers see what works and what to change.
+  facts: [Private access, EAP and ESP, English and Turkish]
+  cardsKicker: What students rate
+  cardsTitle: Four areas, rated from 1 to 5
+  cards:
+    - icon: book
+      title: Materials
+      text: Course books, booklets, materials and online platforms.
+    - icon: users
+      title: Teaching
+      text: Teaching techniques, methods and the learning process.
+    - icon: clipboard
+      title: Exams
+      text: Exams, projects and evaluation criteria.
+    - icon: chat
+      title: Other comments
+      text: Any other observations, ideas or suggestions.
+  howTitle: From the form to the teacher dashboard
+  howLead: Anonymous answers from students, clear results for teachers.
+  steps:
+    - title: Choose EAP or ESP
+      text: Students pick their programme, then enter their department, course and instructor.
+    - title: Rate and comment
+      text: Each area gets a rating from 1 to 5 and an optional comment. Responses are anonymous.
+    - title: Saved to a sheet
+      text: Every response goes into the faculty's Google Sheet.
+    - title: Teacher dashboard
+      text: Totals and averages per area, EAP vs ESP, by department and by instructor, with the open-ended comments.
+  extras:
+    - icon: grid
+      title: Filters
+      text: View all responses, EAP only or ESP only.
+    - icon: globe
+      title: English and Turkish
+      text: The form and the dashboard both switch between English and Turkish.
+  access: This page presents the dashboard. The dashboard itself is private and can’t be opened from this website.
+
+# "Start here" guide for teachers (start-here.html, linked from the home hero)
+startHere:
+  lead: >-
+    Free lesson plans, courses and AI tools for language teachers, made by ELT Future. Sign in once,
+    then pick what you want to do. Most tools take five minutes or less.
+  # the three steps at the top: sign in, subscribe, open the lesson plans, courses and tools
+  go:
+    eyebrow: Three steps
+    title: Open the lesson plans, courses and tools
+    sign:
+      title: Sign in
+      text: It is free. We use Google, so there is no new password to remember.
+      done: You are signed in.
+    sub:
+      title: Subscribe
+      text: One short email every week with AI news, lesson plans and workshops.
+    open:
+      title: Start
+      locked: These open when you are signed in.
+      text: "These are open for you now. After class, tell other teachers how it went: the comments are at the end of the lesson plans and the tools."
+  jobs:
+    - icon: layers
+      job: Plan a lesson
+      tool: Classroom Companion Chatbot
+      href: classroom-companion-chatbot.html
+      how: Tell it the level, the unit, the lesson aim and the timing. It writes a full plan you can then change by asking.
+      needs: You need a free ChatGPT account
+    - icon: spark
+      job: Get a CELTA-style lesson plan
+      tool: ELT Future Lesson Planner
+      href: ai-lesson-plans.html#lesson-planner
+      how: Download the planner, attach it in Claude with a photo of your coursebook page, and answer its questions. You get the plan as a Word file.
+      needs: You need a Claude account
+    - icon: terminal
+      job: Write better prompts
+      tool: Claude Power Vocabulary
+      href: claude-power-vocabulary.html
+      how: Pick a goal, tap a short phrase to copy it, and add it to your prompt. Or build a full prompt in four taps.
+      needs: Open for you
+    - icon: grid
+      job: Find ready-made prompts
+      tool: AI Language Hub
+      href: ai-language-hub.html
+      how: Search toolkits, the prompt bank and ready-made artifacts. Star the ones you like; they stay in your browser.
+      needs: Open for you
+    - icon: toolbox
+      job: Find websites for class
+      tool: Useful Websites
+      href: useful-websites.html
+      how: Browse games and quizzes, AI platforms and publisher platforms for every part of language teaching.
+      needs: Open for you
+    - icon: shield
+      job: Use AI fairly with students
+      tool: UNESCO AI Frameworks
+      href: handbook.html
+      how: Read what UNESCO says teachers and students should know about AI, and be able to do.
+      needs: Open for you
+    - icon: news
+      job: Keep up with AI news
+      tool: AI News
+      href: news.html
+      how: Short summaries of AI news for language teachers, with a link to every source. New stories every Monday.
+      needs: Open to everyone
+    - icon: flask
+      job: See our student app
+      tool: LinguaLab
+      href: lingualab.html
+      how: Our English practice app for English learners, with vocabulary, grammar, the four skills and classroom games.
+      needs: Teacher accounts are for our own staff
+  first:
+    - title: Find a prompt
+      text: Open the AI Language Hub and search for your next lesson's topic or skill.
+    - title: Make it better
+      text: Add one or two phrases from Claude Power Vocabulary, for example to set the level or the format.
+    - title: Plan the lesson
+      text: Ask the Classroom Companion or the ELT Future Lesson Planner to turn it into a full lesson plan.
+    - title: Check it
+      text: Read everything before class. AI makes mistakes, and you know your students best.
+  tips:
+    - title: Keep student data out
+      text: Don't paste students' names, grades or personal details into any AI tool.
+    - title: Check before you use
+      text: AI can sound sure and still be wrong. Check facts, answers and level before class.
+    - title: Agree the rules
+      text: Tell students when and how they may use AI. The UNESCO AI frameworks help you, and <a href="walk-me-through-your-draft-1.html">our article</a> shows what to say in class.
+
+# AI Language Hub: what everybody can use before signing in (copied from src/embed/ai-language-hub.html)
+hubExamples:
+  - title: "Grammar Explainer (Plain English)"
+    text: |-
+      Role: You are an expert language teacher who explains grammar clearly without jargon.
+
+      Task: Explain [GRAMMAR POINT] for a [CEFR LEVEL] learner whose first language is [L1].
+
+      Format:
+      1. One-sentence rule
+      2. Visual time-line or comparison table
+      3. Three clear example sentences (everyday context)
+      4. Common L1-interference mistakes for [L1] speakers
+      5. Mini self-check (3 fill-in-the-blanks with answer key)
+
+      Keep total length under 250 words. Use bold for the rule and italics for any technical term.
+  - title: "Error Correction with Why"
+    text: |-
+      Role: An ELT examiner who marks student writing.
+
+      Input sentence(s):
+      """
+      [PASTE STUDENT SENTENCE(S)]
+      """
+
+      Do the following:
+      1. Mark each error with a code (G = grammar, V = vocabulary, WO = word order, SP = spelling, P = punctuation).
+      2. Show the corrected version using the same words where possible.
+      3. Explain each correction in one short sentence the student can understand.
+      4. Identify the single most important pattern to study and link it to one practice activity.

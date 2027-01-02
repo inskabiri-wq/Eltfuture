@@ -1,0 +1,4 @@
+{#- One site photo (src/_data/photos.json gives size and placeholder colour). p = photos["name"] -#}
+{% macro photo(p, alt, sizes="100vw", eager=false, pos="") -%}
+<img src="assets/img/photos/{{ p.name }}-1024.webp" srcset="assets/img/photos/{{ p.name }}-640.webp 640w, assets/img/photos/{{ p.name }}-1024.webp 1024w, assets/img/photos/{{ p.name }}-1600.webp {{ p.w }}w" sizes="{{ sizes }}" width="{{ p.w }}" height="{{ p.h }}" alt="{{ alt }}" style="background-color:{{ p.color }}{% if pos %};object-position:{{ pos }}{% endif %}"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+{%- endmacro %}

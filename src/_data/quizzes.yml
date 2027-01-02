@@ -1,0 +1,387 @@
+# Tests and Quizzes with AI: "landing" is quizzes-with-ai.html (what the course is); the rest is quizzes-with-ai-start.html:
+# the pop-up, six modules with a quiz each, then a final test. Same shape as course.yml, same templates.
+# Quiz: "answer" is the number of the right option (first = 1). The page mixes the options by itself.
+# The questions of this course have three options on purpose: module 2 says why.
+id: quizzes
+file: quizzes-with-ai.html
+start: quizzes-with-ai-start.html
+storage: prepai-quizzes # progress in the visitor's browser
+icon: clipboard
+title: Tests and Quizzes with AI
+lead: A free course in six modules of about 10 minutes. Write a quiz with AI, find the bad questions and repair them before your students see them.
+checked: 2 January 2027
+study_time: About one hour # on the certificate
+card:
+  text: "How to write a short quiz with AI, find the bad questions and check the level. At the end you have one quiz that is ready for your class and a checklist for the next one."
+landing:
+  lead: "A free online course about writing good quizzes for your own class. AI writes fast, and you learn to see what is wrong. Then a test and a certificate."
+  facts: ["Six modules", "About 10 minutes each", "Final test", "Certificate"]
+  button: Take the course and the test
+  good:
+    title: What it is good for
+    points:
+      - "**Saving time** with small quizzes for your own class."
+      - "**Seeing bad questions**, from AI or from people."
+      - "**Keeping the level**, so that an A2 quiz is really A2."
+      - "**Marking fairly**, with a clear guide that you can explain."
+  bad:
+    title: What it is not good for
+    points:
+      - "**Official exams.** They need a team, trials with real students and statistics."
+      - "**Marks from a machine.** In this course, the teacher gives the mark."
+      - "**Your first steps with AI.** For those, take [AI for Language Teachers](short-course.html)."
+      - "**An official certificate.** Ours is for you. It has no legal value."
+  facts_title: Three facts worth knowing
+  surprises:
+    - big: "49%"
+      text: "Experts checked practice questions that ChatGPT wrote for medical students. About half of them had a problem in the way they were written."
+      from: "Advances in Physiology Education, 2025"
+      module: repair
+    - big: "222"
+      text: "So many classroom studies are in one big review of quizzes, with more than 48,000 students. On average, classes with quizzes learned more."
+      from: "Psychological Bulletin, 2021"
+      module: aim
+    - big: "3"
+      text: "Three answers are enough for most multiple-choice questions. You do not need to look for a fourth or a fifth."
+      from: "A review of 80 years of research, 2005"
+      module: kinds
+  after_title: What you can do after it
+  # one line for each module, in the same order
+  after:
+    - "Say in one sentence what your quiz should show."
+    - "Choose the right kind of question and see why a question is bad."
+    - "Get a text, questions and good wrong answers from AI, step by step."
+    - "Find two right answers, free answers and questions that do not need the text."
+    - "Check if the text and the questions are easy enough for your class."
+    - "Mark with a clear guide, and keep names and exams out of AI."
+  how_title: How it works
+  how:
+    - { title: Read the note, text: "A short message tells you what the course and the certificate are, and what they are not." }
+    - { title: Do six modules, text: "Each one has something to read, something to try and a few questions. Stop when you like: your account remembers where you were." }
+    - { title: Take the final test, text: "Ten situations from school life. With two mistakes or fewer, you pass and can print your certificate." }
+
+# The pop-up that opens before the course starts.
+notice:
+  title: Before you start
+  points:
+    - "**Self-study.** This is a free online course with an online test. You do it alone, and nobody checks who takes the test."
+    - "**Small quizzes, not exams.** The course is about quizzes for your own class. It is general information, not a training for exam writers."
+    - "**No legal value.** The test and the certificate are not official and not accredited. They do not prove that you or your school follow the law."
+    - "**Your data.** Your account keeps the modules you finished and your test result, not your answers. You can delete it at any time."
+  button: I understand, start
+  back: Go back
+
+modules:
+  - id: aim
+    title: What do I want to test?
+    blocks:
+      - p: "A quiz asks your students one thing: can you do this now? If you do not say what \"this\" is, AI cannot guess it. You get ten nice questions about nothing."
+      - h: Small quizzes help
+      - p: "In 2021, researchers put together 222 classroom studies with more than 48,000 students. On average, classes with quizzes learned more than classes without them. So a quiz is not only there to give a mark. It makes students remember what they learned."
+      - h: One sentence first
+      - p: "Before you open an AI tool, finish this sentence: \"After this lesson, my students can…\" The more exact it is, the better the questions are."
+      - table:
+          head: ["Too wide", "Clear"]
+          rows:
+            - ["The past simple", "", "They can say what they did last weekend, with ten common verbs."]
+            - ["The reading text", "", "They can find the time, the place and the problem in a short email."]
+            - ["The words of unit 4", "", "They can use eight food words when they order a meal."]
+      - h: One question, one thing
+      - p: "\"Listen and write the name of the day.\" This looks like listening. But a student who hears the right day and writes \"Wensday\" has a spelling problem, not a listening problem. Decide what you test. Then give the point for that."
+      - h: Test what you taught
+      - p: "Look at each question and ask: was this in my lesson? If a good student was there every day and can still fail, the quiz is about something else."
+    try:
+      text: "Write the aim of your next lesson in one sentence. Let AI suggest ways to check it. Do not ask for questions yet."
+      label: Copy the prompt
+      copy: "I am an English teacher. After my lesson, my [A2] students can [say what they did last weekend with ten common verbs]. Suggest four short ways to check this in ten minutes. For each one, say what it tests and what it does not test. Do not write the questions yet."
+    quiz:
+      - q: "Your quiz is about the past simple. One question is: \"Who won the World Cup in 2010?\" What does it test?"
+        options: ["The past simple", "Football knowledge", "Reading for details"]
+        answer: 2
+        why: "A student with perfect grammar can get it wrong, because the answer is not in the lesson."
+      - q: "You test listening. The answer is \"Tuesday\" and a student writes \"Tusday\". What is fair?"
+        options: ["No point, because the word is not spelled correctly.", "Half a point, because it is only half right.", "The point, because the student understood it."]
+        answer: 3
+        why: "The aim is listening. You can test spelling on another day."
+      - q: "Which aim helps AI most?"
+        options: ["Students can give a friend advice with \"should\".", "Students know the grammar of unit 6 in the coursebook.", "Students are good at B1 grammar and vocabulary."]
+        answer: 1
+        why: "It says what students do and with which words. AI does not know what is in unit 6."
+
+  - id: kinds
+    title: Good and bad questions
+    blocks:
+      - p: "There is no best kind of question. Each kind shows you something, and each kind has a trap."
+      - table:
+          head: ["Kind", "What to know"]
+          rows:
+            - ["Multiple choice", "", "Fast to mark and slow to write. The wrong answers must be good too."]
+            - ["Gaps", "", "Show if students can make the form. Often more than one word fits."]
+            - ["Matching", "", "Good for words. Add one or two extra answers, or the last one is free."]
+            - ["Short answers", "", "Show if students understand. Decide first which answers you accept."]
+            - ["Writing and speaking", "", "Show what students can really do. They take the most time to mark."]
+      - h: What is wrong here?
+      - p: "\"She ___ coffee every morning. a) drinks b) makes c) buys\""
+      - p: "All three answers are right. Only the writer knows which one is meant. Now look at this one: \"She ___ coffee every morning. a) drinks b) drink c) drinking\". Only one answer fits, and the question tests one thing: the form after \"she\"."
+      - h: Three answers are enough
+      - p: "Many teachers write four or five answers. A review of 80 years of research says that three are enough for most questions. The fourth one is often so strange that nobody takes it, and it costs you time. This is why the questions in this course have three."
+      - h: Signs that give the answer away
+      - list:
+          - "**Length.** The right answer is long and exact, and the others are short."
+          - "**Grammar.** The sentence says \"She is an ___\", and only one job starts with a vowel."
+          - "**Always and never.** Strong words like these are often in the wrong answers, and students know it."
+          - "**The same word.** One answer repeats a word from the question."
+          - "**The same place.** The right answer is a) again and again."
+      - p: "With these signs, a clever student can win without the English that you want to test."
+    try:
+      text: "Take one question that you wrote yourself, and let AI attack it."
+      label: Copy the prompt
+      copy: "Here is a quiz question that I wrote: \"[your question]\" The answers are: a) [answer] b) [answer] c) [answer]. The right one is [letter]. Try to show that another answer can be right too. Then tell me if something gives the right answer away, such as length or grammar. Do not write a new question."
+    quiz:
+      - q: "Which question has only one right answer?"
+        options: ["\"He ___ the bus. a) sees b) takes c) likes\"", "\"He goes ___. a) home b) out c) away\"", "\"He ___ to work by bus. a) goes b) go c) going\""]
+        answer: 3
+        why: "In the other two, every answer makes a good sentence."
+      - q: "Students match five words with five pictures. What is the trap?"
+        options: ["The last answer is free.", "Pictures are only for children.", "Five words are not enough for a quiz."]
+        answer: 1
+        why: "A student who knows four words gets the fifth one as a present. Add one or two extra pictures."
+      - q: "\"Where did Anna wait? a) At home. b) At the small café next to the old station. c) In the park.\" What gives the answer away?"
+        options: ["The name in the question", "The length of one answer", "The order of the answers"]
+        answer: 2
+        why: "Writers want the right answer to be exact, so it grows. Make all three about the same."
+
+  - id: write
+    title: Write questions with AI
+    blocks:
+      - p: "Now AI can help. Go step by step and read the result after each step. A list of twenty finished questions looks good, and this is where mistakes hide."
+      - table:
+          head: ["Step", "What you ask for"]
+          rows:
+            - ["1. The text", "", "A short text at your level. You can also use one that you wrote. Do not use a page from a coursebook."]
+            - ["2. The questions", "", "Only the questions, without answers. Delete the ones you do not like."]
+            - ["3. The right answers", "", "Each one with the sentence from the text that proves it."]
+            - ["4. The wrong answers", "", "Two for each question, close to the truth but clearly wrong."]
+      - h: Wrong answers that tell you something
+      - p: "A good wrong answer is a mistake that real students make. \"Yesterday I goed\" shows you that a student knows the rule but not this verb. \"Yesterday I banana\" shows you nothing."
+      - p: "You know these mistakes better than AI does. So tell it: \"My students often forget the -s\" or \"They mix up since and for\". Write about the mistake, never about the student."
+      - h: Three answers of the same kind
+      - p: "When we tested this course, an AI tool wrote this question: \"How long did Maria wait? a) two hours b) two books c) Monday\". Only one of them is a time, so nobody needs the text. Ask for three answers of the same kind: three times, three places or three people."
+      - p: "In the same quiz, a) was right in seven of nine questions. So ask the tool to mix the answers, and then count them yourself."
+      - h: Show one example
+      - p: "Do you have a question that works well? Put it into the prompt and write: \"Make the new ones like this.\" One example often helps more than a long explanation."
+      - h: Ask for more than you need
+      - p: "You need six questions. Ask for nine and throw away the weakest three. Choosing is faster than repairing."
+    try:
+      text: "Change the level and the topic and send it. Keep the result, because you need it for the next modules. This prompt does all four steps at once, so read it slowly."
+      label: Copy the prompt
+      copy: "You are an English teacher. Write a text of about 90 words for [A2 adults] about [a lost suitcase]. Use common words and short sentences. Then write nine multiple-choice questions about the text. Each question has three answers, and only one is right. The three answers are always the same kind of thing, for example three places, three times or three reasons. The wrong answers fit the question, but the text shows that they are wrong. All three answers have about the same length. Mix them, so that a, b and c are right equally often. At the end, give the key with the sentence from the text that proves each answer. No real people and no text from a book."
+    quiz:
+      - q: "\"Yesterday I ___ to the cinema.\" The right answer is \"went\". Which wrong answers are best?"
+        options: ["banana, blue", "walked, drove", "goed, go"]
+        answer: 3
+        why: "Students really make these mistakes. The words \"walked\" and \"drove\" are right too."
+      - q: "Why do you ask for the sentence that proves each answer?"
+        options: ["You can check the key quickly.", "Students can learn the sentences by heart.", "The quiz looks more serious."]
+        answer: 1
+        why: "When AI cannot show a sentence, the question is not about the text."
+      - q: "Your students often mix up \"since\" and \"for\". What do you type?"
+        options: ["Deniz and Ana still mix up \"since\" and \"for\".", "My learners often mix up \"since\" and \"for\".", "Here are the texts of my class. Find the mistakes."]
+        answer: 2
+        why: "AI needs the mistake. It does not need names or student work."
+
+  - id: repair
+    title: Find the bad ones
+    blocks:
+      - p: "In a study from 2025, ChatGPT wrote practice questions for medical students, and experts looked at them. 49% had a problem in the way they were written. 22% had something wrong in the content. English is not medicine, but the lesson is the same: the first version is a draft."
+      - h: Do it without the key
+      - p: "Cover the key and take your own quiz. The Council of Europe has a manual for people who write language tests, and it gives the same advice: answer first, then look. You quickly see unclear words and questions with two right answers."
+      - h: Do it without the text
+      - p: "Now take the text away and try again. If you can still answer, the question does not test reading. A study from 2024 found the main reason: such questions ask about things that many people already know. \"What is the capital of France?\" needs no text about Paris. \"Why does Leo miss his train?\" does."
+      - h: Four things to look for
+      - list:
+          - "**Two right answers.** Can a clever student defend another one?"
+          - "**No right answer.** Is the proof really in the text?"
+          - "**A free answer.** Does the length, the grammar or another question give it away?"
+          - "**A hidden test.** Do students need to know about golf, airports or one country to answer?"
+      - h: A second pair of eyes
+      - p: "AI can help you look, but it does not see everything. In a study from 2023, GPT-4 found 79% of the problems that people had found in multiple-choice questions. A simple program with fixed rules found 91%."
+      - p: "So ask a colleague too. Somebody who did not write the question sees more. If you work alone, wait a day and read it again."
+    try:
+      text: "Take the quiz from module 3. First do it yourself, without the key and then without the text. After that, send this in the same chat and compare."
+      label: Copy the prompt
+      copy: "Now look at this quiz as a strict editor. Make a table with one line for each question. Say: Can a second answer be right too? Can a person answer it without the text? Does the length or the grammar give the right answer away? Be honest if a question is fine. Do not correct anything yet."
+    quiz:
+      - q: "The text is about a weekend in Paris. One question is: \"What is the capital of France?\" What is the problem?"
+        options: ["The question is too short for a reading quiz.", "Students can answer it without the text.", "The names of cities are too difficult."]
+        answer: 2
+        why: "It tests geography. A question about what happens in the text needs the text."
+      - q: "AI says: \"I checked all nine questions, and they are perfect.\" What do you do?"
+        options: ["Do the quiz yourself, without the key.", "Print it for the class.", "Ask the AI to check it once more."]
+        answer: 1
+        why: "AI misses some problems. You see more when you answer the questions like a student."
+      - q: "Your key says c. A student explains why b is right too, and it makes sense. What do you do?"
+        options: ["Keep c, because all students had the same key.", "Take the question away from this student only.", "Accept both, and repair the question for next time."]
+        answer: 3
+        why: "The question is weak, not the student. This can happen to every writer."
+
+  - id: level
+    title: Check the level
+    blocks:
+      - p: "You ask for A2. You get a nice text with \"eventually\", \"baggage claim\" and a sentence of 25 words. To AI, \"A2\" is only a short label. You know the people behind it."
+      - h: Describe the level
+      - p: "In a study from 2024, the results came closer to the right level when the prompt said more about it. So do not write only the letter and the number."
+      - table:
+          head: ["Instead of", "Write"]
+          rows:
+            - ["A2 text", "", "Common words, at most ten words in a sentence, only present and past simple."]
+            - ["Easy questions", "", "The answer is in one sentence of the text."]
+            - ["Difficult questions", "", "Students must put together two different parts of the text."]
+      - h: Long chats move away
+      - p: "A study from 2025 looked at long chats in Spanish with smaller AI models. The level was right at the start and moved away later. So start a new chat for a new quiz and describe the level again."
+      - h: The text and the question
+      - p: "These are two different things. An easy text can have a difficult question, and the other way round. Check that the words in the question are not more difficult than the words in the text. If they are, you test the question."
+      - h: Let a few people try it
+      - p: "Exam writers try new questions with a small group first. You can do it too: ask a colleague, a friend or a student from a higher class. Where do they stop and read again? That is the place to repair."
+      - h: After the quiz
+      - list:
+          - "**Everybody is right.** They learned it well, or the question was too easy."
+          - "**Everybody is wrong.** Look at the question first, then teach it again."
+          - "**Good students are wrong and weaker students are right.** Check the key. Another answer may be right."
+    try:
+      text: "Check the text and the questions from module 3. Use only a text that you or the AI wrote, not a page from a book."
+      label: Copy the prompt
+      copy: "Here are a text and quiz questions for my [A2] students: \"[paste the text and the questions]\" First list the ten most difficult words and the three longest sentences. Then say for each question if the answer is in one sentence or in more than one. Then suggest easier words for the difficult ones. Do not change the questions."
+    quiz:
+      - q: "Which request gives you the best text for A2?"
+        options: ["Write an A2 text about a trip for my class.", "Write a really easy text about a trip, because my students are not strong.", "Use common words and at most ten words in a sentence."]
+        answer: 3
+        why: "The tool can follow exact limits. \"Easy\" can mean anything."
+      - q: "Your best students got question 7 wrong, and the weaker ones got it right. What do you check first?"
+        options: ["If the best students were tired that day", "If the key for question 7 is right", "If somebody copied the answers"]
+        answer: 2
+        why: "Good students often see a second right answer. It can also be a mistake in the key."
+      - q: "You have made quizzes in one long chat all week, and the texts get more and more difficult. What helps?"
+        options: ["Start a new chat and describe the level again.", "Go on, because the students also get better every week.", "Give the students a dictionary for the long words."]
+        answer: 1
+        why: "In a long chat, the level can move away. A new chat and exact limits bring it back."
+
+  - id: marking
+    title: Marking, and what stays out of AI
+    blocks:
+      - p: "At the end of a quiz there is often a number. A number can make somebody proud or sad, so this part stays with you."
+      - h: Write the marking guide first
+      - p: "Do it before the class takes the quiz. Then you treat the first paper and the last paper in the same way."
+      - list:
+          - "Which other answers do I accept? For example \"bike\" and \"bicycle\"."
+          - "Does spelling count?"
+          - "Is there half a point, and for what?"
+          - "What do I do when a student has a good answer that is not in my key? I add it, for everybody."
+      - h: A small guide for a short text
+      - table:
+          head: ["What I look at", "Points"]
+          rows:
+            - ["The task", "", "0 to 3. Did the student write about all three points?"]
+            - ["The language of the lesson", "", "0 to 3. Did the student use the past simple, and is it mostly right?"]
+            - ["Easy to understand", "", "0 to 2. Can I read it once and understand it?"]
+      - h: What AI may do
+      - p: "AI can help you write the guide. It can also suggest a friendly sentence about a typical mistake. It should not give the mark. In the EU, AI that gives marks that count is on the high-risk list, with strict duties for the school. You can learn more in [AI for Language Teachers](short-course.html)."
+      - h: What stays out
+      - list:
+          - "**Names and student work.** Type the mistake, not the student."
+          - "**Real exam questions.** What you type goes to a company. A secret exam stays out of the chat."
+          - "**Book pages and past papers.** They belong to the publisher."
+      - h: Tell your class
+      - p: "One sentence is enough: \"AI helped me to write this quiz. I checked every question, and I mark it myself.\""
+    try:
+      text: "Use this checklist for the quiz from module 3. Now you have one checked quiz and a list for the next one."
+      label: Copy the checklist
+      copy: "My quiz checklist\n1. I can say the aim in one sentence.\n2. Every question tests one thing.\n3. I did the quiz without the key.\n4. I tried it without the text.\n5. I know every right answer.\n6. Length and grammar do not give the answer away.\n7. The questions are not more difficult than the text.\n8. Another person tried it, or I waited a day.\n9. I know what gets a point.\n10. No names, no book pages and no exam questions in the chat."
+    quiz:
+      - q: "The exam for next week is ready. You want to know if the level is right. What do you do?"
+        options: ["Put it into a chatbot and delete the chat after it.", "Put only half of the questions into a chatbot.", "Ask a colleague, and keep it out of the chatbot."]
+        answer: 3
+        why: "You cannot be sure where the questions go. A colleague also knows your students."
+      - q: "The key says \"bicycle\". In a listening quiz, three students write \"bike\". What do you do?"
+        options: ["Add \"bike\" to the key, for everybody.", "Give the point only to the three who ask for it.", "Mark it wrong, because the key is the key."]
+        answer: 1
+        why: "They understood the text. A good key grows when students have good answers."
+      - q: "A mother asks how her son got his mark. Which answer is best?"
+        options: ["\"AI gave the mark, so it is the same for everybody.\"", "\"I marked it with this guide. Here are his points.\"", "\"AI and I each gave a mark, and we took the middle.\""]
+        answer: 2
+        why: "A person gave the mark and can show how."
+
+final:
+  title: Final test
+  intro: "Ten situations from school life. You pass with two mistakes or fewer. If it does not work the first time, read the modules again and try again when you like."
+  questions:
+    - q: "You want to know if your students can order food in a café. Which task shows it best?"
+      options: ["They match ten food words with ten pictures.", "They read a text about a famous cook.", "They order from a menu in a short role play."]
+      answer: 3
+      why: "The aim is to order, so they have to order. Words alone are a first step."
+    - q: "AI wrote: \"My sister ___ in a hospital. a) works b) sleeps c) waits\". What do you do?"
+      options: ["Write new wrong answers, because all three are right.", "Use it, because \"works\" is the most normal answer.", "Add a fourth answer, so that it is more difficult."]
+      answer: 1
+      why: "Every answer makes a good sentence. With \"work\" and \"working\" as wrong answers, only one fits."
+    - q: "In eight of your ten questions, the right answer is the longest one. Why is this bad?"
+      options: ["Students need more time to read the answers.", "Students can find it without the English.", "The quiz does not fit on one page any more."]
+      answer: 2
+      why: "Students see this very quickly. Make all the answers about the same length."
+    - q: "Your text is about a football match. You close it, and you can still answer five of the six questions. What now?"
+      options: ["Give the students less time.", "Keep it, because teachers always know more.", "Write new questions that need the text."]
+      answer: 3
+      why: "Students who like football get free points. The quiz should show who can read."
+    - q: "The AI key says that b is right. You look for it in the text and find nothing. What is the best step?"
+      options: ["Repair the question, or take it out of the quiz.", "Trust the key, because AI wrote the text too.", "Leave it in, and see what the students choose."]
+      answer: 1
+      why: "No proof in the text means no fair question. AI also makes mistakes in its own key."
+    - q: "A colleague tries your quiz and gets two questions wrong. What do you think first?"
+      options: ["My colleague was probably too fast.", "These two questions are perhaps not clear.", "The quiz is good, because it is not easy."]
+      answer: 2
+      why: "A colleague knows the language, so the problem is probably in the question."
+    - q: "Your A1 students understand the text, but not the questions. What do you change?"
+      options: ["The text, so that it is shorter and easier.", "The time, so that they can use a dictionary.", "The questions, with easier words from the text."]
+      answer: 3
+      why: "You want to test the text. The questions should be at least as easy."
+    - q: "AI wrote ten questions in ten seconds. Your lesson starts in five minutes. What is the best idea?"
+      options: ["Use all ten and tell the class that AI wrote them.", "Check three questions and use only these.", "Let the students check the key at the end."]
+      answer: 2
+      why: "Three good questions are better than ten that nobody has read. Telling the class is honest, but it repairs nothing."
+    - q: "You like an exercise in your coursebook and want five more questions like it. What do you do?"
+      options: ["Describe the exercise in your own words.", "Send AI a photo of the page.", "Copy the page, but not the name of the book."]
+      answer: 1
+      why: "The page belongs to the publisher. The idea of an exercise you can describe yourself."
+    - q: "Your students wrote short texts, and the mark goes into the school report. What may AI do here?"
+      options: ["Give the marks, if you take the names out first.", "Give the first mark, and you change it when it looks wrong.", "Help you to write the marking guide before you start."]
+      answer: 3
+      why: "The guide is a good job for AI. The texts stay with you, and so does the mark."
+
+about:
+  title: About this course
+  note: Manual and sources
+  intro: "This course is for small quizzes in your own class. It is general information. It is not accredited, and it is not a training for people who write official exams."
+  act:
+    title: How it matches the advice for test writers
+    intro: "In March 2026, the Council of Europe and ALTE, a group of language test makers, published a new manual for people who write tests. It is made for exams. These ideas from it also help with a small quiz."
+    head: ["The manual says", "In this course"]
+    rows:
+      - ["Know what the test should measure", "", "Module 1: one sentence first"]
+      - ["Answer the questions yourself, without the key", "", "Module 4: do it without the key"]
+      - ["Let somebody else check them", "", "Module 4: a second pair of eyes"]
+      - ["Look for bias and hidden knowledge", "", "Module 4: a hidden test"]
+      - ["Keep the words at the right level", "", "Module 5: the text and the question"]
+      - ["Try them with a small group", "", "Module 5: let a few people try it"]
+      - ["Add good answers that were not in the key", "", "Module 6: write the marking guide first"]
+      - ["People stay in control of the marking", "", "Module 6: what AI may do"]
+  unesco: "The manual is free to read. If you want to know more about real exams, it is a good next step."
+  origin: "The examples, the questions and the checklist were written for this course in January 2027, with AI. The prompts were tested with an AI tool, and the example about Maria comes from this test. The quiz questions and prompts have not been tried in a class yet. The numbers come from the sources below."
+  checked_text: The sources were last checked on
+  sources:
+    - { title: "New revised Manual for Language Test Development and Examining, 2026", by: "Council of Europe and ALTE", href: "https://rm.coe.int/new-revised-manual-for-language-test-development-and-examining-joint-p/48802cc30d" }
+    - { title: "Testing (quizzing) boosts classroom learning, 2021", by: "Yang and others, Psychological Bulletin", href: "https://doi.org/10.1037/bul0000309" }
+    - { title: "Three options are optimal for multiple-choice items, 2005", by: "Rodriguez, Educational Measurement: Issues and Practice", href: "https://doi.org/10.1111/j.1745-3992.2005.00006.x" }
+    - { title: "ChatGPT practice quizzes and item-writing flaws, 2025", by: "Advances in Physiology Education", href: "https://pubmed.ncbi.nlm.nih.gov/40516963/" }
+    - { title: "Assessing multiple-choice questions with GPT-4 and with fixed rules, 2023", by: "Moore and others", href: "https://arxiv.org/abs/2307.08161" }
+    - { title: "Reading comprehension test items with large language models, 2024", by: "Säuberli and Clematide", href: "https://arxiv.org/abs/2404.07720" }
+    - { title: "Controlling the language level of AI texts, 2024", by: "Malik and others", href: "https://arxiv.org/abs/2406.03030" }
+    - { title: "Alignment drift: when the level moves away in long chats, 2025", by: "Almasi and Kristensen-McLachlan", href: "https://arxiv.org/abs/2505.08351" }

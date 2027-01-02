@@ -1,0 +1,16 @@
+# "10 AI Activities for English Teachers": only what the website shows. The full text is in private/pack.yml, which is not in Git.
+title: 10 AI Activities for English Teachers
+file: 10-ai-activities-for-english-teachers.pdf # not on the website: the owner puts it into the database (account.html, All accounts)
+intro: Ten short activities for any English class. AI helps you prepare; your students do the talking, reading and writing.
+status: "New: the prompts were tried with AI, but the activities have not been tried in a class yet."
+activities:
+  - title: The wrong summary
+  - title: Guess the question
+  - title: Describe and draw
+  - title: The missing lines
+  - title: Odd one out
+  - title: Upgrade the sentence
+  - title: Would you rather?
+  - title: Interview a character
+  - title: The secret rule
+  - title: Exit questions

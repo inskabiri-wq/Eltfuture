@@ -1,0 +1,132 @@
+---
+layout: layouts/base.njk
+permalink: start-here.html
+title: Start here
+description: "New to ELT Future? Sign in once with Google and open the free lesson plans, courses and AI tools for language teachers. A short guide shows which tool to use for which job."
+bodyClass: dark-top
+account: true
+---
+{% from "partials/icons.njk" import icon %}
+{%- set sh = text.startHere -%}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("target") }}</div>
+    <p class="eyebrow">Start here · For teachers</p>
+    <h1>New here? <em>Start here</em></h1>
+    <p class="lead">{{ sh.lead }}</p>
+  </div>
+</section>
+{%- if site.account.open and site.account.firebase %}
+{%- set go = sh.go %}
+
+<section class="section" id="steps" aria-labelledby="go-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{{ go.eyebrow }}</p>
+      <h2 class="h-section" id="go-title">{{ go.title }}</h2>
+    </div>
+    <ol class="go">
+      <li class="go-step go-sign">
+        <span class="go-num" aria-hidden="true"><span class="when-out">1</span><span class="when-in">{{ icon("check") }}</span></span>
+        <div class="go-text"><h3>{{ go.sign.title }}</h3><p class="when-out">{{ go.sign.text }}</p><p class="when-in">{{ go.sign.done }} <a href="account.html">Open My learning</a></p></div>
+        <div class="go-do">
+          <div data-ac-gate>
+            {% include "partials/google-button.njk" %}
+            <p class="ac-msg" data-ac-msg role="status"></p>
+            <p class="sub-note">We keep your name, email, course results and saved plans. <a href="privacy.html#account">Privacy</a></p>
+            <noscript><p class="sub-note">Signing in needs JavaScript.</p></noscript>
+          </div>
+        </div>
+      </li>
+      {%- if site.newsletter.url %}
+      <li class="go-step" data-next-step>
+        <span class="go-num" aria-hidden="true">2</span>
+        <div class="go-text"><h3>{{ go.sub.title }}</h3><p>{{ go.sub.text }}</p></div>
+        <form class="go-do" action="{{ site.newsletter.url }}/subscribe" method="get" target="_blank" rel="noopener" data-sub-step>
+          <label class="sr-only" for="sub-email">Your email</label>
+          <div class="sub-row">
+            <input id="sub-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="Your email" required>
+            <button class="btn btn-cyan" type="submit">Subscribe</button>
+          </div>
+          <p class="sub-note" role="status" data-sub-note>You finish on Substack. You can skip this step. <a href="privacy.html#weekly-email">Privacy</a></p>
+        </form>
+      </li>
+      {%- endif %}
+      <li class="go-step">
+        <span class="go-num" aria-hidden="true">{{ 3 if site.newsletter.url else 2 }}</span>
+        <div class="go-text"><h3>{{ go.open.title }}</h3><p class="when-out">{{ go.open.locked }}</p><p class="when-in">{{ go.open.text }}</p></div>
+        <div class="go-do go-links">
+          <a href="ai-lesson-plans.html#plans"><span>Many lesson plans</span><span class="when-out">{{ icon("lock", "ico ico-sm") }}</span><span class="when-in">{{ icon("arrow", "ico ico-sm") }}</span></a>
+          {%- for c in [course, ethics, quizzes] %}
+          <a href="{{ c.file }}"><span>Course: {{ c.title }}</span><span class="when-out">{{ icon("lock", "ico ico-sm") }}</span><span class="when-in">{{ icon("arrow", "ico ico-sm") }}</span></a>
+          {%- endfor %}
+          {%- for f in ["ai-language-hub.html", "claude-power-vocabulary.html", "useful-websites.html"] %}{% set k = site.pages | findBy("file", f) %}
+          <a href="{{ k.file }}"><span>{{ k.title }}</span><span class="when-out">{{ icon("lock", "ico ico-sm") }}</span><span class="when-in">{{ icon("arrow", "ico ico-sm") }}</span></a>
+          {%- endfor %}
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What do you want to do?</p>
+      <h2 class="h-section">Pick a job, open the tool</h2>
+    </div>
+    <div class="grid grid-3 start-jobs">
+      {%- for j in sh.jobs %}
+      <a class="card start-job" href="{{ j.href }}">
+        <span class="card-ico">{{ icon(j.icon) }}</span>
+        <h3>{{ j.job }}</h3>
+        <p class="start-tool">Use <b>{{ j.tool }}</b></p>
+        <p>{{ j.how }}</p>
+        {%- set k = site.pages | findBy("file", j.href.split("#")[0]) %}
+        {%- if k.signIn %}
+        <span class="start-needs when-out">{{ icon("lock", "ico ico-sm") }} Sign in to open</span>
+        {%- endif %}
+        <span class="start-needs{% if k.signIn %} when-in{% endif %}">{{ j.needs }}</span>
+        <span class="arrow-link">Open {{ icon("arrow") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-ink-2">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Your first ten minutes after signing in</p>
+      <h2 class="h-section" style="color:#fff">From a blank page to a lesson plan</h2>
+    </div>
+    <div class="steps">
+      {%- for s in sh.first %}
+      <div class="step"><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Good to know</p>
+      <h2 class="h-section">Three rules before you start</h2>
+    </div>
+    <div class="steps start-tips">
+      {%- for t in sh.tips %}
+      <div class="step"><h3>{{ t.title }}</h3><p>{{ t.text | safe }}</p></div>
+      {%- endfor %}
+    </div>
+    <a class="banner start-cta" href="index.html#contact">
+      <div>
+        <small>Questions · Workshops</small>
+        <h2>Want a session for your school?</h2>
+        <p>Write to us if you need assistance with AI or want to work together.</p>
+      </div>
+      <span class="btn btn-cyan">{{ icon("mail", "ico ico-sm") }} Contact us</span>
+    </a>
+  </div>
+</section>

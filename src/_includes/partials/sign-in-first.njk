@@ -1,0 +1,10 @@
+{# Shown to people who are not signed in, in place of a course or the lesson plans (gateTitle, gateText, gateLevel).
+   This is a door, not a safe: the text behind it is in the page and on GitHub. #}
+<div class="ac-panel ac-door">
+  <{{ gateLevel or "h2" }} class="ac-door-title" id="ac-door-title">{{ gateTitle }}</{{ gateLevel or "h2" }}>
+  <p>{{ gateText }}</p>
+  {% include "partials/google-button.njk" %}
+  <p class="ac-msg" data-ac-msg role="status"></p>
+  <p class="ac-small">We keep your name, your email, your course results and your saved plans. You can delete them at any time. <a href="privacy.html#account">Privacy</a></p>
+  <noscript><p class="ac-small">Signing in needs JavaScript.</p></noscript>
+</div>

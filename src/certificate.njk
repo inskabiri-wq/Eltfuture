@@ -1,0 +1,46 @@
+---
+layout: layouts/base.njk
+permalink: certificate.html
+title: Check a certificate
+description: "Check a certificate from an ELT Future course for language teachers."
+bodyClass: dark-top
+noindex: true
+scripts: [certificate]
+---
+{% from "partials/icons.njk" import icon %}
+<section class="page-hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("shield") }}</div>
+    <p class="eyebrow">Courses</p>
+    <h1>Check a certificate</h1>
+    <p class="lead">Compare these details with the certificate in front of you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-narrow prose ck" data-check="{{ [course, ethics, quizzes] | titlesById | json }}">
+    <div data-check-view="ok" hidden>
+      <h2>ELT Future certificate</h2>
+      <dl class="ck-list">
+        <div><dt>Name</dt><dd data-check-name></dd></div>
+        <div><dt>Course</dt><dd data-check-course></dd></div>
+        <div><dt>Final test</dt><dd data-check-score></dd></div>
+        <div><dt>Date</dt><dd data-check-date></dd></div>
+        <div><dt>Certificate number</dt><dd data-check-no></dd></div>
+      </dl>
+      <p>If the name, the result, the date or the number is different on the certificate, somebody changed it.</p>
+    </div>
+    <div data-check-view="bad" hidden>
+      <h2>We cannot read this certificate</h2>
+      <p>The link is not complete, or somebody changed it. Scan the QR code on the certificate again.</p>
+    </div>
+    <div data-check-view="none">
+      <h2>Scan the QR code</h2>
+      <p>Open the camera on your phone and point it at the QR code on the certificate. This page then shows the details.</p>
+    </div>
+    <h3>What the certificate means</h3>
+    <p>{{ course.notice.meaning }}</p>
+    <p><a class="arrow-link" href="courses.html">See the courses {{ icon("arrow") }}</a></p>
+  </div>
+</section>

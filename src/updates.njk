@@ -1,0 +1,50 @@
+---
+layout: layouts/base.njk
+permalink: updates.html
+bodyClass: dark-top
+---
+{% from "partials/icons.njk" import icon %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("news") }}</div>
+    <p class="eyebrow">Nice to know</p>
+    <h1>News &amp; events</h1>
+    <p class="lead">AI news, workshops, conference talks and good articles to read.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    {%- set nice = [
+      { "title": "News", "href": "news.html", "icon": "news", "text": "AI news for language teachers, new every week: tools, research and education." },
+      { "title": "Events", "href": "events.html", "icon": "mic", "text": "Our Eaquals-funded event and every conference where we present." },
+      { "title": "Workshops", "href": "workshops.html", "icon": "calendar", "text": "A calendar of our workshops, sessions and conference talks, coming up and past." },
+      { "title": "Articles", "href": "articles.html", "icon": "doc", "text": "Featured articles, educational videos and essential resources." }
+    ] %}
+    <div class="grid grid-2">
+      {%- for n in nice %}
+      <a class="card" href="{{ n.href }}">
+        <div class="card-ico">{{ icon(n.icon) }}</div>
+        <h3>{{ n.title }}</h3>
+        <p>{{ n.text }}</p>
+        <span class="arrow-link">Open {{ icon("arrow") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" style="padding-top:0">
+  <div class="wrap">
+    <a class="banner" href="{{ text.eaqualsBadge.href }}">
+      <div>
+        <small>{{ text.eaqualsBadge.label }}</small>
+        <h2>{{ text.eaqualsBadge.title }}</h2>
+        <p>{{ text.eaqualsBadge.text }}</p>
+      </div>
+      <span class="btn btn-cyan">Our conference talks {{ icon("arrow", "ico ico-sm") }}</span>
+    </a>
+  </div>
+</section>
+
+{% include "partials/subscribe.njk" %}

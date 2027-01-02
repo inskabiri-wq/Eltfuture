@@ -1,0 +1,93 @@
+---
+layout: layouts/base.njk
+permalink: workshops.html
+bodyClass: dark-top
+firstScripts: [workshops]
+---
+{% from "partials/icons.njk" import icon %}
+<section class="page-hero has-crumbs">
+  <div class="wrap">
+    <div class="page-hero-icon">{{ icon("calendar") }}</div>
+    <p class="eyebrow">ELT Future · Workshops</p>
+    <h1>Workshops</h1>
+    <p class="lead">Our next workshops and talks, and the ones already given.</p>
+    <div class="btn-row"><a class="btn btn-cyan btn-lg" href="index.html#contact">{{ icon("mail", "ico ico-sm") }} Request assistance</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap ws" data-ws>
+    {% set calHead = "h2" %}{% include "partials/ws-calendar.njk" %}
+    <div class="ws-list">
+      <h2 class="ws-title">Coming up</h2>
+      {%- for w in workshops | soonestFirst %}{% if not (w | isPast) %}
+      <article class="ws-card" id="{{ w.id }}" data-ws-item="{{ w.id }}">
+        {%- if w.dates %}
+        <p class="ws-date"><b>{{ w.dates.length }}</b><span>dates, {{ w.datesIn }}</span></p>
+        {%- else %}
+        <p class="ws-date"><b>{{ w.day | dayRange(w.lastDay) }}</b><span>{{ w.day | monthYear }}</span></p>
+        {%- endif %}
+        <div class="ws-main">
+          <p class="talk-place">{{ w.type | hideNames | safe }}</p>
+          <h3>{{ w.title }}</h3>
+          <ul class="ws-facts">
+            {%- if w.time %}<li>{{ icon("clock", "ico ico-sm") }}{{ w.time }}</li>{% endif %}
+            <li>{{ icon("pin", "ico ico-sm") }}<span>{{ w.place | hideNames | safe }}</span></li>
+            <li>{{ icon("users", "ico ico-sm") }}<span>{{ w.audience | hideNames | safe }}</span></li>
+          </ul>
+          {%- if w.about %}<p class="ws-about">{{ w.about }}</p>{% endif %}
+          {%- if w.dates %}
+          <ol class="ws-sessions">
+            {%- for d in w.dates %}
+            <li><b>{{ d.label }}</b><span>{{ d.time }}</span></li>
+            {%- endfor %}
+          </ol>
+          {%- endif %}
+          {%- if w.sessions %}
+          <ol class="ws-sessions">
+            {%- for s in w.sessions %}
+            <li><b>{{ s.title }}</b><span>{{ s.when }}</span></li>
+            {%- endfor %}
+          </ol>
+          {%- endif %}
+          <div class="ws-actions">
+            <a class="ws-add" href="workshops/{{ w.id }}.ics" download="{{ w.id }}.ics">{{ icon("calendar", "ico ico-sm") }}Add to my calendar</a>
+            {%- if text.event.talks | findBy("id", w.id) %}<a class="arrow-link" href="events.html#{{ w.id }}">More on Events {{ icon("arrow") }}</a>{% endif %}
+            {%- if w.href %}<a class="arrow-link" href="{{ w.href }}" target="_blank" rel="noopener">{{ w.linkLabel }} {{ icon("arrow") }}</a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {%- endif %}{% endfor %}
+      <div class="ws-empty" data-ws-empty hidden>
+        <h3>No dates right now</h3>
+        <p>New workshops will appear here as soon as they are confirmed.</p>
+      </div>
+
+      <h2 class="ws-title ws-title-past">Past workshops</h2>
+      <div class="ws-box">
+        {%- for w in workshops | newestFirst %}
+        <article class="ws-row" data-ws-past="{{ w.id }}"{% if not (w | isPast) %} hidden{% endif %}>
+          <p class="ws-when"><b>{{ w.day | dayRange(w.lastDay) if not w.dates else w.dates.length + " dates" }}</b> <span>{{ w.day | monthYear }}</span></p>
+          <div>
+            <p class="talk-place">{{ w.type | hideNames | safe }}</p>
+            <h3>{{ w.title }}</h3>
+            {%- if w.sessions %}
+            <ul class="ws-talks">
+              {%- for s in w.sessions %}
+              <li>{{ s.title }}</li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+            <p class="ws-where">{{ w.place | hideNames | safe }} · {{ w.audience | hideNames | safe }}</p>
+            {%- set ev = text.event.talks | findBy("id", w.id) %}
+            {%- if ev %}
+            <a class="arrow-link" href="events.html#{{ w.id }}">{{ "Photos and details" if ev.photo else "More on Events" }} {{ icon("arrow") }}</a>
+            {%- endif %}
+          </div>
+        </article>
+        {%- endfor %}
+      </div>
+      <p class="ws-more">Our 2025 event and conference are on <a href="events.html">Events</a>.</p>
+    </div>
+  </div>
+</section>

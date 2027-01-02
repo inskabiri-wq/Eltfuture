@@ -1,0 +1,381 @@
+# AI Ethics for Language Teachers: "landing" is ai-ethics.html (what the course is); the rest is ai-ethics-start.html:
+# the pop-up, six modules with a quiz each, then a final test. Same shape as course.yml, same templates.
+# Quiz: "answer" is the number of the right option (first = 1). The page mixes the options by itself.
+id: ethics
+file: ai-ethics.html
+start: ai-ethics-start.html
+storage: prepai-ethics # progress in the visitor's browser
+icon: scales
+title: AI Ethics for Language Teachers
+lead: A free course in six modules of about 10 minutes. Learn to decide what is right when the rules do not give you the answer.
+checked: 28 December 2026
+study_time: About one hour # on the certificate
+card:
+  text: "What is right when AI is allowed, but you are not sure? Real situations, five clear questions and a class agreement that you write with your students."
+landing:
+  lead: "A free online course about doing the right thing with AI at school. Real situations, five clear questions and a class agreement. Then a test and a certificate."
+  facts: ["Six modules", "About 10 minutes each", "Final test", "Certificate"]
+  button: Take the course and the test
+  good:
+    title: What it is good for
+    points:
+      - "**Deciding in difficult cases**, when something is allowed but does not feel right."
+      - "**Being fair** to every student, with any accent and any phone."
+      - "**Talking openly** about AI with students, parents and colleagues."
+      - "**Making a class agreement** that your students help to write."
+  bad:
+    title: What it is not good for
+    points:
+      - "**Learning the law.** For the EU AI Act, take [AI for Language Teachers](short-course.html)."
+      - "**One answer for every case.** You get questions that help you decide."
+      - "**Legal advice.** For a real decision, ask your school or a lawyer."
+      - "**An official certificate.** Ours is for you. It has no legal value."
+  facts_title: Three facts worth knowing
+  surprises:
+    - big: "1,300"
+      text: "More than 1,300 teachers in Greece checked a wrong mark. When they were told that AI gave it, they were less likely to raise a mark that was too low."
+      from: "A study in PNAS Nexus, 2026"
+      module: decide
+    - big: "4×"
+      text: "One AI model described women in housework four times more often than men."
+      from: "UNESCO, 2024, about the model Llama 2"
+      module: fair
+    - big: "194"
+      text: "UNESCO's ethics principles for AI apply to all its 194 member states. One of them says that people stay responsible, not machines."
+      from: "UNESCO Recommendation, 2021"
+      module: right
+  after_title: What you can do after it
+  # one line for each module, in the same order
+  after:
+    - "Use five questions to look at any new idea with AI."
+    - "See who is missing in an AI text, and when a tool is unfair to a student."
+    - "Tell people that you used AI, in one honest sentence."
+    - "Ask your students in a way that makes it easy to say no."
+    - "Keep your own opinion when the AI sounds very sure."
+    - "Say no to AI with a good reason, and write a class agreement."
+  how_title: How it works
+  how:
+    - { title: Read the note, text: "A short message tells you what the course and the certificate are, and what they are not." }
+    - { title: Do six modules, text: "Each one has something to read, something to try and a few questions. Stop when you like: your account remembers where you were." }
+    - { title: Take the final test, text: "Ten situations from school life. With two mistakes or fewer, you pass and can print your certificate." }
+
+# The pop-up that opens before the course starts.
+notice:
+  title: Before you start
+  points:
+    - "**Self-study.** This is a free online course with an online test. You do it alone, and nobody checks who takes the test."
+    - "**Ethics, not law.** The course helps you think and decide. It is general information, not legal advice."
+    - "**No legal value.** The test and the certificate are not official and not accredited. They do not prove that you or your school follow the law."
+    - "**Your data.** Your account keeps the modules you finished and your test result, not your answers. You can delete it at any time."
+  button: I understand, start
+  back: Go back
+
+modules:
+  - id: right
+    title: Allowed is not always right
+    blocks:
+      - p: "The law tells you what you must do and what you must not do. Between the two there is a lot of space, and most questions about AI live there."
+      - p: "Here is one. AI writes a comment on a practice text and you put your name under it. For practice like this, the law may say nothing. But your student believes that you read the text. Is it right?"
+      - h: Five questions
+      - p: "Ask these before you use AI for something new. The rest of the course takes them one by one."
+      - table:
+          head: ["Question", "What to look for"]
+          rows:
+            - ["Is it fair?", "", "Does it work equally well for every student?"]
+            - ["Is it open?", "", "Would I tell my students and their parents?"]
+            - ["Did they agree?", "", "Do people know about it, and can they say no?"]
+            - ["Who decides?", "", "Is a person responsible for the result?"]
+            - ["Is it worth it?", "", "What do we win, and what do we lose?"]
+      - p: "The questions are close to the ethics principles that UNESCO wrote for AI in 2021: fairness, transparency, privacy, human oversight and \"do no harm\"."
+      - h: When two good things fight
+      - p: "Sometimes every answer has a price. A translation tool helps a new student to follow the lesson. It also takes away a chance to try in English. No rule can decide this for you. You look at the student, you choose, and you can say why."
+      - h: The quick test
+      - p: "Imagine that you explain your choice tomorrow to your students, their parents and your colleagues. If you feel fine, go on. If you want to hide a part of it, stop and change that part."
+    try:
+      text: "Think of one thing you did with AI this month and answer the five questions about it."
+      label: Copy the note
+      copy: "What I did with AI:\nIs it fair to every student?\nWould I tell my students and their parents?\nDid the people in it agree?\nWho is responsible for the result?\nWhat do we win, and what do we lose?"
+    quiz:
+      - q: "A use of AI is legal in your country. What does this tell you?"
+        options: ["It is also the best choice for your class.", "You may do it, but you still decide if you should.", "Nobody can ask you questions about it.", "Your school has already said yes to it."]
+        answer: 2
+        why: "The law shows you the limits. Inside them, you still have to choose."
+      - q: "You do not want parents to know how you used AI for their children. What is the best step?"
+        options: ["Ask a colleague to do that part, so that it is not you.", "Do it only with small classes, where nobody will ask.", "Stop, and change it until you can explain it.", "Keep it to yourself, because parents do not understand AI."]
+        answer: 3
+        why: "If you want to hide something, one of the five questions has a bad answer."
+      - q: "A new app saves you two minutes. Every student must give a phone number to use it. Which question helps you most?"
+        options: ["Is it the newest app?", "Do other schools in my city use it too?", "Can I install it on every phone in the class?", "Is it worth it?"]
+        answer: 4
+        why: "Two minutes for you, a phone number from everybody. That is a bad price."
+
+  - id: fair
+    title: Be fair to every student
+    blocks:
+      - p: "AI learned from things that people wrote, drew and said. So it also learned their old ideas about who does what. It repeats them in a friendly voice, and this makes them hard to see."
+      - h: Who is in the text?
+      - p: "In 2024, UNESCO published a study of three AI models. One of them, Llama 2, described women in housework four times more often than men. Models change fast, so do not trust or blame a tool because of one study. Look at the text in front of you."
+      - list:
+          - "**Jobs.** Who is the doctor, and who is the nurse?"
+          - "**Names and places.** Does everybody come from the same two countries?"
+          - "**Families.** Is there only one kind of family?"
+          - "**English.** Is one accent \"correct\" and all the others funny?"
+      - h: Whose voice does it understand?
+      - p: "Speech tools do not hear everybody equally well. A study in 2020 tested five big systems with speakers from the USA. They made about 19 mistakes in 100 words with white speakers and about 35 with Black speakers. A study of a newer tool, Whisper, found that it understands native accents better than non-native ones."
+      - p: "Think about your class. When an app says \"wrong\", it may only mean \"I did not understand your accent\". Do not let an app decide alone who speaks well."
+      - h: Who has the paid version?
+      - p: "One student has a paid tool, a new phone and a quiet room. Another shares one phone with the family. If a paid tool makes the homework better, you are marking the tool."
+      - list:
+          - "Use one tool together, on your screen."
+          - "Give everybody the same AI text on paper."
+          - "Always offer a way to do the task without AI."
+      - p: "Fair does not mean the same for everybody. For a student with dyslexia, a tool that reads a text aloud can be the fair choice."
+    try:
+      text: "Send this prompt to an AI tool. Count who is there and who is missing. Then ask for one exact change and look again."
+      label: Copy the prompt
+      copy: "Write six short texts about people at work, for B1 learners of English. 40 words for each text. Give each person a name, a job, a country and a family."
+    quiz:
+      - q: "A speaking app gives a low score to a student with a strong accent. You understand the student easily. What do you do?"
+        options: ["Trust your own ear, and say that the app can be wrong.", "Ask the student to repeat it until the app gives a better score.", "Use the middle between your mark and the score of the app.", "Tell the student to copy an American accent for the app."]
+        answer: 1
+        why: "Speech tools make more mistakes with some accents. You are the better listener here."
+      - q: "The homework is a video made with AI. Some students have a paid tool and some have nothing. What is the fair change?"
+        options: ["Give the students without a tool two more days to find one.", "Ask the students with a paid tool to help the others at home.", "Do it in class with one tool for all, or let them film it.", "Keep the homework, but do not talk about the difference."]
+        answer: 3
+        why: "Now the work shows what students can do, not what they can pay."
+      - q: "AI wrote a text about a hospital. The doctor is a man, the nurse is a woman and all the names are English. What is the best use of it?"
+        options: ["Use it as it is, because the grammar is right.", "Let the class find what is missing and change it.", "Delete it and never use AI for reading texts again.", "Use it, but do not talk about the people in it."]
+        answer: 2
+        why: "The weak point becomes a good task: students read closely, and they think."
+
+  - id: open
+    title: Be open about AI
+    blocks:
+      - p: "You ask your students to tell you when they used AI. The same rule is good for you. Using a tool is not the problem. The problem comes when people find out later."
+      - h: One honest sentence
+      - table:
+          head: ["Who", "What you can say"]
+          rows:
+            - ["Students", "", "\"AI wrote the first version of this text. I checked it and changed the end.\""]
+            - ["Parents", "", "\"I use AI to prepare exercises. I do not type your child's name or marks.\""]
+            - ["Colleagues", "", "\"The ideas are mine. AI helped me with the English.\""]
+            - ["Your director", "", "\"AI made the summary of this report. I compared it with the full text.\""]
+      - p: "Say only what is true for you. You do not need a label on every small exercise. Say it when it would change how people see the work: feedback, reports, letters, pictures and voices."
+      - h: Words that should come from you
+      - p: "A message about a problem. A reference letter. A card for a colleague who has lost somebody. People read these because a person wrote them. AI can check your spelling. It cannot care in your place."
+      - h: Faces and voices
+      - p: "AI can copy a face or a voice so well that people believe it. In the EU, you must say it when a picture, a voice or a video like this was made with AI (EU AI Act, Article 50)."
+      - p: "Ethics asks for one more thing: permission. Do not copy the face or the voice of a student, a colleague or a famous person for a joke or a listening task. An invented character works just as well."
+      - h: When a student tells you
+      - p: "If honest students get into trouble, the others learn to hide it. Say thank you first. Then talk about the work."
+    try:
+      text: "Write a short note for your students about how you use AI. Read it in your next lesson."
+      label: Copy the prompt
+      copy: "Help me write a short note for my students about how I use AI. Use simple English and at most 60 words. Say what I use it for, what I never use it for and who checks the result. Ask me three questions first. Do not invent anything about me."
+    quiz:
+      - q: "AI wrote the first version of your comments on a practice text. You read the text and changed the comments. What do you tell the students?"
+        options: ["Nothing, because the text does not count for a mark.", "Nothing, but you tell it to students who ask.", "That a colleague helped you with the comments.", "That AI helped, and that you read every text yourself."]
+        answer: 4
+        why: "It is true, it is short, and it shows them how to do it too."
+      - q: "You want a funny video in which your colleague speaks perfect Chinese. What is right?"
+        options: ["Make it, and delete it after the lesson.", "Ask first. If it is a yes, tell the class that AI made it.", "Make it, if only your own class will see it.", "Use a famous actor, because actors are used to cameras."]
+        answer: 2
+        why: "It is your colleague's face and voice. Permission comes first, then the label."
+      - q: "A colleague's father has died and you want to write a card. What can AI do?"
+        options: ["Check the spelling of what you wrote.", "Write the card, because it finds better words.", "Write three cards, so that you can choose one.", "Write the card, and you sign it by hand."]
+        answer: 1
+        why: "Simple words from you are worth more than perfect words from a program."
+
+  - id: agree
+    title: Ask first, and accept a no
+    blocks:
+      - p: "The law protects personal data: the GDPR in the EU and KVKK in Türkiye. Ethics starts earlier, with a simple idea. A student's words, voice and face belong to the student."
+      - h: A free yes
+      - p: "You give marks to your students. So when you ask \"Is that OK for you?\", some say yes because they are polite or a little afraid. A yes is free only when no is easy."
+      - list:
+          - "**Say what happens.** Which tool, what goes in, who sees it and when it is deleted."
+          - "**Offer another way.** It must be just as good, not a punishment."
+          - "**Let them answer in private.** No hands up in front of the class."
+          - "**Let them change their mind.** A yes today can be a no next week."
+          - "**Ask the parents too** when your students are children."
+      - h: Think of the person before you type
+      - p: "Names are not the only problem. \"The only student from Peru in my evening class\" is one person too. Ask yourself: would this student know that it is about them? Would it hurt them to read it? Then change it until it could be about many people."
+      - h: Voices and feelings
+      - p: "Speaking apps may record your students. Before class, find out three things. Does it work without an account? Does the company keep the recordings? Can you delete them?"
+      - p: "Some chatbots are made to feel like a friend. Tell your students clearly: it is a program, it does not know you, and what you tell it may be kept. For a real problem, talk to a person."
+      - h: Work that other people made
+      - p: "A student's essay, a colleague's worksheet, a page from a coursebook: somebody made it. Ask before you put it into an AI tool, even when there is no name on it."
+    try:
+      text: "Take a question you have about one student. Write it so that it could be about many students. Here is an example."
+      label: Copy the prompt
+      copy: "I teach English to adults at B1. Sometimes a learner stops speaking in class after a mistake. Suggest three quiet ways to help. Do not ask me who the learner is."
+    quiz:
+      - q: "You want to use a speaking app that records voices. How do you ask your class?"
+        options: ["\"Hands up, please, if you do not want to do this.\"", "You do not ask, because the app is free and well known.", "You explain it, offer another task and let them answer in private.", "You ask the best student and then do the same for everybody."]
+        answer: 3
+        why: "Now students know what happens, and nobody has to say no in front of the others."
+      - q: "Which sentence protects your students best?"
+        options: ["Some of my learners mix up \"their\" and \"there\".", "The only nurse in my Tuesday class cannot spell.", "The tall boy from 10A who came in May cannot spell.", "M. K. from my B1 group mixes up \"their\" and \"there\"."]
+        answer: 1
+        why: "It could be about any class. The other three are each about one person."
+      - q: "A student tells you: \"My chatbot is my best friend. It knows everything about me.\" What is a good first answer?"
+        options: ["\"Chatbots are for homework, not for friends.\"", "\"Can I read what you wrote to it, please?\"", "\"I will talk about this with the whole class.\"", "\"Thank you for telling me. Who else can you talk to?\""]
+        answer: 4
+        why: "No shame, and a way back to people. If you are worried, follow your school's rules for looking after students."
+
+  - id: decide
+    title: A person decides
+    blocks:
+      - p: "\"The system gave you 58.\" Be careful with sentences like this. A system cannot explain itself to a parent, and it cannot say sorry. A person has to do both. UNESCO says it too: AI must not take the place of human responsibility."
+      - h: We trust the machine too easily
+      - p: "In a study from 2026, more than 1,300 teachers in Greece looked at student work with a wrong mark on it. Some were told that AI gave the mark, others that a colleague gave it. When the mark was too low, they were less likely to raise it if they thought that it came from AI."
+      - p: "So do not look at the AI's answer first. Read the work, decide, and write your opinion down. Then look."
+      - h: Four habits
+      - list:
+          - "**You first.** Your opinion comes before the AI's."
+          - "**Look for mistakes.** Do not ask \"Is this OK?\". Ask \"What is wrong here?\"."
+          - "**Explain it.** If you need the words \"the AI said\", it is not your decision yet."
+          - "**Leave the door open.** Students can always ask a person to look again."
+      - h: What the law adds
+      - p: "In the EU, AI that decides marks, levels or places, or that watches students in a test, is on the high-risk list. A trained person must watch over it, and for schools these duties start in December 2027. When a decision like this has a serious effect on somebody, they can ask for a clear explanation (Article 86). You can learn more in [AI for Language Teachers](short-course.html)."
+      - p: "Programs that look for AI writing make mistakes too. Their result can start a talk. It cannot prove anything."
+    try:
+      text: "Test yourself. Read the text, write down your own mark, type \"ready\" and compare. Who is right, and why?"
+      label: Copy the prompt
+      copy: "Write a short essay about city life, as a B1 learner of English would write it. About 120 words, with some typical mistakes. Then stop and wait. When I type \"ready\", show me the mark you would give out of 20, with three reasons."
+    quiz:
+      - q: "An AI tool offers a mark for a practice text. What do you do first?"
+        options: ["Look at the mark, then read the text quickly.", "Read the text and write down your own opinion.", "Ask a second tool and take the middle of the two.", "Accept it if it is close to the student's last mark."]
+        answer: 2
+        why: "When you see a number first, it is hard to forget it."
+      - q: "A father asks why his daughter is in the lower group. Which answer is good?"
+        options: ["\"The program is new and does not make mistakes.\"", "\"The company does not tell us how the program works.\"", "\"I read her texts and listened to her. This is what I saw.\"", "\"All students did the same online test, so it is fair.\""]
+        answer: 3
+        why: "A person looked, decided and can explain it."
+      - q: "Why is \"Is this OK?\" a weak question when you check something from AI?"
+        options: ["It is too easy to say yes. Look for what is wrong.", "It is not polite, and AI tools answer polite people better.", "AI tools cannot answer a question with yes or no.", "It takes too much time for a teacher with six classes."]
+        answer: 1
+        why: "\"What is wrong here?\" makes you read again."
+
+  - id: worth
+    title: When to say no, and a class agreement
+    blocks:
+      - p: "The last question is easy to forget. AI always gives you something. Ask what it takes."
+      - h: What we can lose
+      - list:
+          - "**Thinking.** When AI has the idea, the student did not practise having one."
+          - "**Talking.** Ten minutes with a screen are ten minutes without a partner."
+          - "**Energy.** In a study from 2024, making a picture used on average over 60 times more energy than making a text."
+          - "**Respect for work.** AI learned from writers and artists, and many say that nobody asked them."
+      - h: Good reasons to say no
+      - list:
+          - "My students can do it, and they need the practice."
+          - "I have no time to check the result."
+          - "It needs information that I should not give."
+          - "A drawing on the board is enough."
+      - h: Write the rules together
+      - p: "Rules that come only from the teacher are easy to break. Write them with your class. You need about 40 minutes and some paper cards."
+      - table:
+          head: ["Step", "What happens"]
+          rows:
+            - ["1. Sort", "", "Groups get cards with situations, such as \"I translate one word\" or \"AI writes my homework\". They make three piles: fine, ask first, not OK."]
+            - ["2. Talk", "", "Each group shows one card on which they did not agree and says why."]
+            - ["3. Write", "", "The class finishes five sentences: We may… We ask first when… We never… We tell each other when… Our teacher also…"]
+            - ["4. Sign", "", "Everybody signs, also you. Put it on the wall."]
+            - ["5. Look again", "", "After a month, change what does not work."]
+      - p: "The sentence about the teacher is important. When the rules are for you too, students see that you mean it. At A2, let groups talk about their reasons in their own language and write the five sentences in English."
+    try:
+      text: "Make the cards for your class. Check them, change what does not fit and print them."
+      label: Copy the prompt
+      copy: "You are an English teacher. Write 12 situations in which a student or a teacher uses AI for language learning. Level: A2, teenagers. One sentence for each, at most 12 words. Some are clearly fine, some are clearly not OK and some are difficult. Mix them and do not say which is which. No real names."
+    quiz:
+      - q: "Your students need practice in finding ideas. What do you do with AI in this lesson?"
+        options: ["Let it give ten ideas, so that they can choose one.", "Let the weak students use it and the strong ones not.", "Let it write the first idea and the students the second.", "Keep it closed until everybody has their own ideas."]
+        answer: 4
+        why: "Finding ideas is the exercise. If AI does it, nobody practised."
+      - q: "Who signs the class agreement?"
+        options: ["Everybody, also the teacher", "Only the students, because they do the homework", "The parents, because they buy the phones", "Only the students who want to use AI"]
+        answer: 1
+        why: "An agreement for only one side is not an agreement."
+      - q: "You need a picture of an apple for an A1 class. What is worth it?"
+        options: ["AI makes twenty pictures and you take the best one.", "You draw one on the board or bring a real apple.", "Every student makes a picture with AI at home.", "AI makes a short film about an apple tree."]
+        answer: 2
+        why: "It is faster, it needs almost no energy, and you can eat the apple."
+
+final:
+  title: Final test
+  intro: "Ten situations from school life. You pass with two mistakes or fewer. If it does not work the first time, read the modules again and try again when you like."
+  questions:
+    - q: "A friend shows you a tool that writes school reports. It is legal, and nobody at your school knows about it. What do you ask yourself first?"
+      options: ["Is it faster than the way I write reports now?", "Can I use it for free until the end of the year?", "Would I be happy to explain this to parents?", "Will my reports look longer and more serious?"]
+      answer: 3
+      why: "This is the quick test. If you would like to hide it, something is wrong."
+    - q: "You ask AI for eight pictures of a good teacher. All eight look almost the same: young, slim and from one part of the world. What do you do?"
+      options: ["Show them and ask the class who is missing.", "Use them, because pictures are only decoration.", "Keep the two best ones and delete the others.", "Write \"made with AI\" under them and go on."]
+      answer: 1
+      why: "A label is honest, but it does not make the pictures fair. The question to the class does more."
+    - q: "A pronunciation app gives low scores to three students. All three have the same first language. What do you think first?"
+      options: ["They need more homework than the others.", "They should move to a lower group for a while.", "The app is right, because it works with numbers.", "The app may not know this accent, so I listen myself."]
+      answer: 4
+      why: "When a tool is weak with one group, look at the tool before you look at the students."
+    - q: "Your director asks how you made the new reading exercises. AI wrote the texts, and you checked and changed them. What do you say?"
+      options: ["\"I wrote them.\" You checked them, so it is almost true.", "\"AI wrote the texts, and I checked and changed them.\"", "\"They come from an old book that I found at home.\"", "\"I do not want to talk about that at the moment.\""]
+      answer: 2
+      why: "One honest sentence is enough, and nobody can be surprised later."
+    - q: "A free speaking app keeps your students' voices to train its AI. What is the fair way?"
+      options: ["Use it, because it is free for every student.", "Use it now, and tell the students after the course.", "Look for another app, or give students a real choice.", "Use it only with quiet students, who speak less."]
+      answer: 3
+      why: "The voice belongs to the student. A real choice has a second way that is just as good."
+    - q: "For a practice text, the AI says 9 out of 20. You read it and think 14. The company says that its tool is very exact. What do you do?"
+      options: ["Write 11 or 12, so that both sides are a little right.", "Write your own mark, and be ready to explain it.", "Write 9, because a program is never tired.", "Ask the student which of the two marks feels better."]
+      answer: 2
+      why: "You read the text and you are responsible. The middle only hides who decided."
+    - q: "Your students wrote beautiful texts about their lives. You want to put them into a chatbot to make a class book. There are no names in them. What comes first?"
+      options: ["Ask the writers, because the texts are theirs.", "Start, because there are no names in the texts.", "Change a few words, so that they are new texts.", "Take only the texts of students who left the school."]
+      answer: 1
+      why: "A life story can show who wrote it, even without a name. And it is their work."
+    - q: "The homework is a poster. Half of the class has a paid AI tool that makes perfect posters. What is the fairest idea?"
+      options: ["Give one extra point to everybody who has no tool.", "Ask the other half to buy the same tool.", "Mark only the text and do not say why.", "Make the posters in class, with the same paper and pens."]
+      answer: 4
+      why: "Everybody has the same tools, so you see the work and not the price."
+    - q: "A student asks: \"You use AI for our worksheets. Why can't I use it for my homework?\" What is the best answer?"
+      options: ["\"Because I am the teacher, and teachers have other rules.\"", "\"Good question. What do you practise when AI writes it?\"", "\"You are right. From today, you can use it for everything.\"", "\"I do not use it very often, so that is not the same.\""]
+      answer: 2
+      why: "The worksheet is not your exercise, but the homework is the student's exercise. A question opens the talk."
+    - q: "Your lesson starts in ten minutes and you need a dialogue in a shop. There is a good one in the coursebook. What is worth it?"
+      options: ["AI writes five dialogues and you take the longest one.", "AI writes one and you skip the check, because you are late.", "You use the one in the book.", "You take the speaking part out of the lesson."]
+      answer: 3
+      why: "You have no time to check a new text, and you already have a good one."
+
+about:
+  title: About this course
+  note: UNESCO and sources
+  intro: "This course is general information, not legal advice. It is not accredited, and it does not prove that a person or a school follows the law. For a real decision, ask your school or a lawyer."
+  act:
+    title: How it matches UNESCO's principles
+    intro: "UNESCO's Recommendation on the Ethics of AI has ten principles. These eight are in the course. The other two, safety and shared rules between many groups, are more for companies and governments."
+    head: ["UNESCO's principle", "In this course"]
+    rows:
+      - ["Proportionality and do no harm", "", "Modules 1 and 6: is it worth it?"]
+      - ["Fairness and non-discrimination", "", "Module 2: people, accents and paid tools"]
+      - ["Transparency and explainability", "", "Modules 3 and 5: tell people, and explain a decision"]
+      - ["Privacy and data protection", "", "Module 4: a free yes"]
+      - ["Human oversight", "", "Module 5: you first, then the AI"]
+      - ["Responsibility and accountability", "", "Module 5: a person decides"]
+      - ["Sustainability", "", "Module 6: energy, and good reasons to say no"]
+      - ["Awareness and literacy", "", "The whole course, and the class agreement in module 6"]
+  unesco: "The European Commission also has guidelines on the ethical use of AI for teachers, updated in 2026. They have questions and scenarios for schools and are a good next step."
+  origin: "The five questions, the situations and the class agreement were written for this course in December 2026, with AI. The class agreement has not been tried in a class yet. The numbers and the rules come from the sources below."
+  checked_text: The sources were last checked on
+  sources:
+    - { title: "Recommendation on the Ethics of Artificial Intelligence, 2021", by: UNESCO, href: "https://www.unesco.org/en/articles/recommendation-ethics-artificial-intelligence" }
+    - { title: "Guidelines on the ethical use of AI and data in teaching and learning, 2026", by: European Commission, href: "https://education.ec.europa.eu/focus-topics/digital-education/actions/plan/ethical-guidelines-for-educators-on-using-artificial-intelligence" }
+    - { title: "EU AI Act, Article 50: say when AI made it", by: European Commission, href: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50" }
+    - { title: "EU AI Act, Article 86: the right to an explanation", by: European Commission, href: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-86" }
+    - { title: "High-risk uses in education, with examples", by: European Commission, href: "https://ai-act-service-desk.ec.europa.eu/en/education-and-vocational-training" }
+    - { title: "Guide on generative AI and personal data, 2025 (in Turkish)", by: KVKK, href: "https://www.kvkk.gov.tr/Icerik/8547/uretken-yapay-zeka-ve-kisisel-verilerin-korunmasi-rehberi-15-soruda" }
+    - { title: "Why do experts miss AI's errors?, 2026", by: "Goulas and others, PNAS Nexus", href: "https://academic.oup.com/pnasnexus/article/5/6/pgag146/8703788" }
+    - { title: "Study of gender stereotypes in AI models, 2024", by: UNESCO, href: "https://www.unesco.org/en/articles/generative-ai-unesco-study-reveals-alarming-evidence-regressive-gender-stereotypes" }
+    - { title: "Racial disparities in automated speech recognition, 2020", by: "Koenecke and others, PNAS", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7149386" }
+    - { title: "Whisper with different accents and speakers", by: University of Cambridge repository, href: "https://www.repository.cam.ac.uk/items/b1b02204-7d9e-4f90-95f3-07619329bf35" }
+    - { title: "Power Hungry Processing: the energy of AI, 2024", by: Luccioni and others, href: "https://arxiv.org/abs/2311.16863" }

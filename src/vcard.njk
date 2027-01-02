@@ -1,0 +1,17 @@
+---
+permalink: ali-reza-kabiri.vcf
+eleventyExcludeFromCollections: true
+---
+{%- set c = text.card -%}
+BEGIN:VCARD
+VERSION:3.0
+N:Kabiriaslifar;Alireza Shahin;;;
+FN:{{ c.name }}
+ORG:Artificial Intelligence Unit
+TITLE:{{ c.title }}
+EMAIL;TYPE=WORK,INTERNET:{{ c.email }}
+URL:{{ site.url }}/
+URL:{{ c.linkedin }}
+ADR;TYPE=WORK:;;Istanbul;;;Turkey;
+NOTE:{{ c.note }}
+END:VCARD
