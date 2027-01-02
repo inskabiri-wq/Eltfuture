@@ -501,6 +501,9 @@ examtool:
     speaking exams. The tool reads an Excel file, follows the assignment rules and suggests who does what. You
     can change every duty by hand before you download the final list.
   facts: [Private access, Excel in and out, English and Turkish]
+  shot: assets/img/apps/exam-assignment-tool.webp
+  shotAlt: "The Exam Assignment Tool summary: assigned and free teachers, overlaps, flags to review before export, and the teacher for each exam room."
+  shotNote: "Teachers’ names are blurred."
   duties:
     - icon: users
       title: Invigilation

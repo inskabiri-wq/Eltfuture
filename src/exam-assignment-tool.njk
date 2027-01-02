@@ -21,6 +21,13 @@ bodyClass: dark-top
     <div class="tags" style="margin-top:24px">{% for f in fx.facts %}<span class="tag tag-ink">{{ f }}</span>{% endfor %}</div>
   </div>
 </section>
+{%- if fx.shot %}
+<section class="section-tight app-shot-wrap">
+  <div class="wrap">
+    <figure class="app-shot">{% set size = fx.shot | webpSize %}<img src="{{ fx.shot }}" alt="{{ fx.shotAlt }}" width="{{ size[0] }}" height="{{ size[1] }}" loading="lazy">{% if fx.shotNote %}<figcaption>{{ fx.shotNote }}</figcaption>{% endif %}</figure>
+  </div>
+</section>
+{%- endif %}
 
 <section class="section-tight">
   <div class="wrap">
